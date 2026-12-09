@@ -72,6 +72,31 @@ h1 span:nth-child(2) i{animation-delay:.12s} h1 span:nth-child(3) i{animation-de
 .card .go:hover{background:#000;color:#FF8A33}
 .decor{left:0;top:calc(var(--u)*1950);width:100%;height:calc(var(--u)*626);overflow:visible;pointer-events:none}
 
+
+/* ---------- top navigation (desktop) ---------- */
+.site{position:sticky;top:0;z-index:30;height:78px;margin-bottom:-78px;display:none;background:rgba(212,213,215,.86);-webkit-backdrop-filter:blur(8px) saturate(.6);backdrop-filter:blur(8px) saturate(.6);border-bottom:4px solid var(--black)}
+.site .in{max-width:1320px;height:100%;margin:0 auto;padding:0 28px;display:flex;align-items:center;gap:30px}
+.site .brand{display:flex;align-items:center;gap:12px;font:800 25px/1 var(--head);letter-spacing:-.03em;flex:none}
+.site .brand svg{width:32px;height:32px}
+.site nav{display:flex;gap:24px;font:600 15.5px var(--body);white-space:nowrap}
+.site nav a{position:relative;padding:6px 0}
+.site nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--orange);transform:scaleX(0);transform-origin:left;transition:transform .2s}
+.site nav a:hover::after,.site nav a[aria-current="page"]::after{transform:none}
+.site .act{margin-left:auto;display:flex;align-items:center;gap:10px;flex:none}
+.site .lang{position:relative}
+.site .lang>button,.site .acc{height:42px;padding:0 16px;border:2.5px solid var(--black);border-radius:999px;background:transparent;font:600 15px var(--body);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.site .lang>button:hover,.site .acc:hover{background:var(--black);color:#fff}
+.site .lang ul{position:absolute;right:0;top:calc(100% + 8px);list-style:none;background:var(--black);color:#fff;border-radius:18px;padding:8px;min-width:170px;display:none}
+.site .lang.open ul{display:block}
+.site .lang li a{display:block;padding:8px 12px;border-radius:10px;font:600 15px var(--body)}
+.site .lang li a:hover,.site .lang li a[aria-current="true"]{background:#222;color:var(--orange)}
+.site .find{height:42px;padding:0 20px;border-radius:999px;background:var(--black);color:var(--orange);font:700 15.5px var(--head);display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.site .find:hover{background:#000;color:#FF8A33}
+@media (min-width:1100px){
+  .site{display:block}
+  .poster .logo,.poster .burger,.poster .rule,.poster .menu{display:none}
+}
+
 /* ---------- content below ---------- */
 .below{position:relative;background:linear-gradient(180deg,#D3D4D6,#C9CBCE 40%,#D9DADC);background-image:var(--grain),linear-gradient(180deg,#D3D4D6,#C9CBCE 40%,#D9DADC);background-size:256px,auto}
 .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
@@ -115,6 +140,31 @@ footer a:hover{color:var(--orange)}
 </style>
 </head>
 <body>
+<header class="site">
+  <div class="in">
+    <a class="brand" href="#" aria-label="fahrschulescope Startseite"><svg viewBox="0 0 80 80" fill="none" stroke="#0B0B0B" stroke-width="6" stroke-linecap="round" aria-hidden="true"><path d="M4 22V10a6 6 0 0 1 6-6h12M58 4h12a6 6 0 0 1 6 6v12M76 58v12a6 6 0 0 1-6 6H58M22 76H10a6 6 0 0 1-6-6V58"/><circle cx="40" cy="40" r="17"/><circle cx="40" cy="40" r="4" fill="#0B0B0B"/><path d="M23 40h13M44 40h13M40 44v13"/></svg>fahrschulescope</a>
+    <nav aria-label="Hauptnavigation">
+      <a href="https://dekareswork-jpg.github.io/suche.html">Kurs Bul</a>
+      <a href="https://dekareswork-jpg.github.io/kod95.html">Kod 95</a>
+      <a href="https://dekareswork-jpg.github.io/dokumente.html">Dokümanlar</a>
+      <a href="https://dekareswork-jpg.github.io/wissen.html">Bilgi Bankası</a>
+      <a href="https://dekareswork-jpg.github.io/service-center.html">Hizmet Merkezi</a>
+      <a href="https://dekareswork-jpg.github.io/fahrschulen.html">Kurslar İçin</a>
+    </nav>
+    <div class="act">
+      <div class="lang" id="lang">
+        <button type="button" aria-expanded="false" aria-controls="langList" aria-label="Dil seç">TR <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m6 9 6 6 6-6"/></svg></button>
+        <ul id="langList">
+          <li><a href="https://dekareswork-jpg.github.io/" hreflang="de">Deutsch</a></li>
+          <li><a href="#" hreflang="tr" aria-current="true">Türkçe</a></li>
+          <li><a href="https://dekareswork-jpg.github.io/" hreflang="en">English</a></li>
+        </ul>
+      </div>
+      <a class="acc" href="https://dekareswork-jpg.github.io/mein-bereich.html">Hesabım</a>
+      <a class="find" href="https://dekareswork-jpg.github.io/suche.html">Sürücü Kursu Bul <svg width="16" height="16" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 24h38M26 8l16 16-16 16"/></svg></a>
+    </div>
+  </div>
+</header>
 <main>
   <div class="hero" id="hero">
     <canvas id="bg" aria-hidden="true"></canvas>
@@ -125,11 +175,14 @@ footer a:hover{color:var(--orange)}
       </a>
       <button class="burger" id="burger" type="button" aria-label="Menü" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
       <nav class="menu" id="menu" aria-label="Hauptmenü">
-        <a href="https://dekareswork-jpg.github.io/suche.html">Kurs bul</a>
+        <a href="https://dekareswork-jpg.github.io/suche.html">Kurs Bul</a>
         <a href="https://dekareswork-jpg.github.io/kod95.html">Kod 95</a>
-        <a href="https://dekareswork-jpg.github.io/kosten.html">Maliyet hesapla</a>
-        <a href="https://dekareswork-jpg.github.io/fahrschulen.html">Sürücü kursları için</a>
-        <a href="https://dekareswork-jpg.github.io/mein-bereich.html">Giriş yap</a>
+        <a href="https://dekareswork-jpg.github.io/dokumente.html">Dokümanlar</a>
+        <a href="https://dekareswork-jpg.github.io/wissen.html">Bilgi Bankası</a>
+        <a href="https://dekareswork-jpg.github.io/service-center.html">Hizmet Merkezi</a>
+        <a href="https://dekareswork-jpg.github.io/fahrschulen.html">Kurslar İçin</a>
+        <a href="https://dekareswork-jpg.github.io/mein-bereich.html">Hesabım</a>
+        <a href="https://dekareswork-jpg.github.io/">Deutsch</a>
       </nav>
       <div class="rule" aria-hidden="true"></div>
 
@@ -211,6 +264,11 @@ footer a:hover{color:var(--orange)}
   /* ---------- menu ---------- */
   $("burger").addEventListener("click", () => { const o = $("menu").classList.toggle("open"); $("burger").setAttribute("aria-expanded", String(o)); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") { $("menu").classList.remove("open"); $("burger").setAttribute("aria-expanded", "false"); } });
+
+  const lang = $("lang"), lb = lang.querySelector("button");
+  lb.addEventListener("click", (e) => { e.stopPropagation(); const o = lang.classList.toggle("open"); lb.setAttribute("aria-expanded", String(o)); });
+  document.addEventListener("click", () => { lang.classList.remove("open"); lb.setAttribute("aria-expanded", "false"); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") { lang.classList.remove("open"); lb.setAttribute("aria-expanded", "false"); } });
 
   /* ---------- AI prompt ---------- */
   const EX = ["Duisburg B197 Türkçe kurs öner...", "Köln'de hafta sonu motosiklet kursu...", "Berlin'de en hızlı başlayan kurs...", "Essen Kod 95 kamyon ehliyeti..."];
