@@ -1,0 +1,240 @@
+/* =====================================================================
+   Wegweiser-Thema: deutsche Verkehrsbeschilderung als Gestaltungssprache.
+   Wird nach app.css geladen und überschreibt nur Farben, Schrift und Formen.
+   ===================================================================== */
+:root {
+  --bg: #F3F4F2;
+  --surface: #FFFFFF;
+  --surface-soft: #F6F7F5;
+  --ink: #16191E;
+  --muted: #4E5560;
+  --subtle: #6B717B;
+  --line: #D9DCDE;
+  --line-soft: #E8EAEA;
+  --line-strong: #B9BEC4;
+  --primary: #0A5BA8;          /* Verkehrsblau (Wegweiser) */
+  --primary-hover: #07457F;
+  --primary-soft: #E6EEF7;
+  --sign-yellow: #F7B500;      /* Vorfahrt / Ortstafel */
+  --sign-yellow-hover: #FFC72C;
+  --asphalt: #24282F;
+  --asphalt-2: #33383F;
+  --emerald: #1B7A46;
+  --emerald-soft: #E5F3EA;
+  --radius: 10px;
+  --radius-lg: 14px;
+  --shadow-sm: 0 1px 2px rgba(22, 25, 30, 0.05);
+  --shadow-md: 0 1px 2px rgba(22, 25, 30, 0.05), 0 14px 30px -18px rgba(22, 25, 30, 0.35);
+  --shadow-lg: 0 2px 4px rgba(22, 25, 30, 0.05), 0 30px 60px -28px rgba(22, 25, 30, 0.45);
+  --road: repeating-linear-gradient(90deg, #fff 0 22px, transparent 22px 44px);
+}
+
+body { font-family: "Overpass", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 16px; word-spacing: 0.05em; }
+h1, h2, h3, .school-title, .plan-price, .brand { font-family: inherit; }
+h1, .hero-headline-clean { font-weight: 900; letter-spacing: -0.035em; }
+h2 { font-weight: 900; letter-spacing: -0.03em; }
+:focus-visible { outline: 3px solid var(--sign-yellow); outline-offset: 2px; }
+
+/* ---------- Kopfzeile: Asphalt mit Wegweiser-Logo ---------- */
+.navbar { background: var(--asphalt); border-bottom: 0; box-shadow: inset 0 -3px 0 var(--sign-yellow); }
+.brand { gap: 10px; font-weight: 800; letter-spacing: -0.01em; }
+.brand::before {
+  content: ""; width: 28px; height: 28px; flex: none; border-radius: 6px;
+  background: var(--primary) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='4' fill='none' stroke='white' stroke-width='2'/%3E%3Cpath d='M16 24V10m-5 5 5-5 5 5' stroke='white' stroke-width='3' fill='none'/%3E%3C/svg%3E") center / 100% no-repeat;
+}
+.brand span b { color: var(--sign-yellow); }
+.site-footer .brand span b { color: var(--primary); }
+.nav-links { color: #C9CED6; }
+.nav-links a.active::after { background: var(--sign-yellow); height: 3px; }
+.lang-btn, .mob-toggle { border-radius: 8px; }
+.mob-search-btn { background: var(--sign-yellow); color: var(--ink); border-color: transparent; }
+.mob-drawer { background: var(--asphalt); }
+
+/* ---------- Schaltflächen ---------- */
+.btn { border-radius: 8px; padding-top: 12px; padding-bottom: 8px; font-weight: 800; }
+.btn-sm { padding-top: 8px; padding-bottom: 5px; border-radius: 7px; }
+.btn-primary { background: var(--primary); }
+.btn-primary:hover { background: var(--primary-hover); }
+.btn-coral { background: var(--ink); }
+.btn-coral:hover { background: #000; }
+.btn-soft { border-width: 2px; border-color: var(--ink); }
+.btn-soft:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+.btn-ghost-dark { border-radius: 8px; }
+
+/* ---------- Hero: Video bleibt, Suche wird zum blauen Wegweiser ---------- */
+.hero-video-scrim {
+  background:
+    linear-gradient(96deg, rgba(18, 21, 26, 0.82) 0%, rgba(18, 21, 26, 0.5) 50%, rgba(18, 21, 26, 0.15) 100%),
+    linear-gradient(180deg, rgba(18, 21, 26, 0.35) 0%, transparent 30%, rgba(18, 21, 26, 0.75) 100%);
+}
+.stage-wrap { border-bottom: 0; }
+.stage-wrap::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; z-index: 2; background: var(--road) 0 2px / 44px 2px repeat-x, var(--asphalt); }
+.hero-headline-clean { font-size: clamp(2.4rem, 4.6vw, 4rem); line-height: 1; }
+.hl-emerald { text-decoration-color: var(--sign-yellow); text-decoration-thickness: 5px; }
+.hm-num.hm-emerald { color: var(--sign-yellow); }
+.hero-metric-strip { border-bottom-color: rgba(255, 255, 255, 0.22); }
+.trust-strip svg { color: var(--sign-yellow); }
+
+.hero-search-bezel { background: var(--primary); padding: 7px; border-radius: 16px; box-shadow: 0 26px 60px -18px rgba(0, 0, 0, 0.65); }
+.hero-search-card,
+.hero-search-card[data-step="2"],
+.hero-search-card[data-step="3"],
+.hero-search-card[data-step="4"] {
+  background: transparent; color: #fff; color-scheme: dark;
+  border: 3px solid #fff; border-radius: 10px;
+}
+.ft-card-tabs { background: transparent; border-bottom: 0; border-radius: 0; gap: 6px; padding: 14px 16px 0; display: flex; }
+.ft-card-tab { flex: 1; border-radius: 7px; border: 2px solid rgba(255, 255, 255, 0.5); color: #fff; padding: 10px 10px 7px; font-size: 0.86rem; }
+.ft-card-tab:hover { color: #fff; border-color: #fff; }
+.ft-card-tab.is-active { background: #fff; color: var(--primary); border-color: #fff; }
+.ft-plz-box { border: 0; border-radius: 8px; padding: 9px 14px 7px; }
+.ft-plz-box:focus-within { box-shadow: 0 0 0 3px var(--sign-yellow); border-color: transparent; }
+.ft-plz-badge { color: var(--primary); }
+.hero-search-card .ft-plz-box input { font-size: 1.05rem; }
+.hero-search-card .ft-bl-field select { background-color: #fff; border: 0; color: var(--ink); height: 36px; border-radius: 7px; }
+.ft-radius-lbl { color: #fff; font-weight: 700; }
+.ft-km-pill { background: transparent; border: 2px solid rgba(255, 255, 255, 0.55); color: #fff; border-radius: 7px; }
+.ft-km-pill:hover { border-color: #fff; color: #fff; }
+.ft-km-pill.is-on { background: #fff; border-color: #fff; color: var(--primary); }
+.hero-search-card .hero-search-submit,
+.hero-search-card .hero-next-btn,
+.hero-search-card .hero-finish-btn {
+  background: var(--sign-yellow); color: var(--ink); border-radius: 8px; box-shadow: none; height: 50px; padding-top: 4px; font-size: 1.02rem;
+}
+.hero-search-card .hero-search-submit:hover,
+.hero-search-card .hero-next-btn:hover,
+.hero-search-card .hero-finish-btn:hover { background: var(--sign-yellow-hover); box-shadow: none; }
+/* Schritte 2–4: weiße Zusatztafel im Schild */
+.hero-search-card .hero-step:not(.hero-step-1) { background: #fff; color: var(--ink); border-radius: 7px; margin: 12px; padding: 16px; color-scheme: light; }
+.hero-search-card .hero-back-btn { border: 2px solid var(--ink); background: #fff; color: var(--ink); border-radius: 8px; }
+.hero-search-card .lic-pill.active,
+.hero-search-card .lang-pick-pill.active,
+.hero-search-card .opt4-card.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary-hover); box-shadow: 0 0 0 1px var(--primary); }
+.hero-search-card .lic-icon-box, .hero-search-card .opt4-ic { color: var(--primary); }
+.hero-search-card .hero-step-badge, .hero-search-card .hero-step-badge.is-ready { color: var(--primary); }
+.hero-search-card .hero-step-summary { background: var(--primary-soft); border-color: #BFD3EA; color: var(--primary-hover); }
+.hero-search-card .suggest-item:hover { background: var(--primary-soft); color: var(--primary-hover); }
+
+.gw-composer { border-radius: 14px; }
+.gw-composer:focus-within { border-color: var(--sign-yellow); box-shadow: 0 0 0 3px rgba(247, 181, 0, 0.45); }
+.gw-glow-tr, .gw-glow-bl { display: none; }
+.gw-send.ready { background: var(--primary); box-shadow: none; }
+.gw-chip.on { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+
+/* ---------- Abschnittsköpfe ---------- */
+.sec-kicker { color: var(--primary); font-weight: 800; font-size: 0.92rem; }
+h2 { font-size: clamp(1.8rem, 3.2vw, 2.7rem); line-height: 1.04; }
+
+/* ---------- Karten als Schilder ---------- */
+.card, .hub-card, .panel, .plan-card, .wizard-shell, details.faq-item, .results-bar, .table-wrap, .command-card { border-radius: var(--radius-lg); }
+.hub-card { border: 3px solid var(--primary); box-shadow: none; }
+.hub-card:hover { box-shadow: 0 14px 30px -18px rgba(10, 91, 168, 0.6); border-color: var(--primary); transform: translateY(-2px); }
+.hub-card h3 { font-size: 1.2rem; font-weight: 800; }
+.hub-tag { display: inline-block; width: fit-content; padding: 4px 9px 2px; border-radius: 5px; background: var(--primary); color: #fff; font-weight: 800; font-size: 0.8rem; }
+
+/* Tarife: Basic = weiße Tafel, Pro = blauer Wegweiser, Ultra = Asphalt */
+.plan-card { border: 2px solid var(--ink); box-shadow: none; }
+.plan-card.is-popular { background: var(--primary); color: #fff; border: 3px solid #fff; outline: 7px solid var(--primary); outline-offset: -1px; box-shadow: var(--shadow-lg); }
+.plan-card.is-popular .plan-list, .plan-card.is-popular .plan-list li { color: #E6EEF7; }
+.plan-card.is-popular [style*="color:var(--primary)"], .plan-card.is-popular .plan-sub { color: #fff !important; }
+.plan-card.is-popular .sec-kicker { color: #fff; }
+.plan-card.is-popular .btn-primary { background: var(--sign-yellow); color: var(--ink); }
+.plan-card.is-popular .btn-primary:hover { background: var(--sign-yellow-hover); }
+.plan-card.is-ultra { background: var(--asphalt); border-color: var(--asphalt); }
+.plan-card.is-ultra .btn-coral { background: var(--sign-yellow); color: var(--ink); }
+.plan-price { font-weight: 900; }
+
+/* 4 Schritte als Ausfahrten an einer Straße */
+.process-grid { position: relative; padding-top: 30px; }
+.process-grid::before { content: ""; position: absolute; left: 0; right: 0; top: 8px; height: 14px; border-radius: 7px; background: var(--road) 0 6px / 44px 2px repeat-x, var(--asphalt); }
+.proc-card { overflow: visible; border: 2px solid var(--line); }
+.proc-card .proc-num { position: absolute; top: -32px; left: 16px; min-width: 44px; height: 32px; display: grid; place-items: center; padding: 4px 8px 0; border-radius: 6px; background: var(--primary); color: #fff; font-size: 1.05rem; font-weight: 900; box-shadow: 0 0 0 3px var(--bg); }
+.proc-top { min-height: 34px; justify-content: flex-end; }
+.proc-card:hover .proc-ic { background: var(--sign-yellow); color: var(--ink); transform: none; }
+.proc-card h3 { font-size: 1.12rem; }
+
+/* Fahrschul-Karten */
+.school-card { border: 2px solid var(--line); border-radius: var(--radius-lg); }
+.school-card:hover { border-color: var(--primary); box-shadow: 0 14px 30px -18px rgba(10, 91, 168, 0.5); }
+.school-card.is-featured { border: 3px solid var(--primary); box-shadow: none; }
+.badge-featured { background: var(--sign-yellow); color: var(--ink); border: 0; border-radius: 5px; padding: 4px 8px 2px; }
+.sc-focus { color: var(--primary); font-weight: 800; }
+.slot-badge { border-radius: 5px; padding: 4px 8px 2px; }
+.sc-bot-zone { background: var(--surface-soft); border-top: 2px solid var(--line-soft); }
+.sc-price-main strong { font-weight: 900; }
+.flag-chip { border-radius: 5px; }
+.f-pill { border-width: 2px; border-radius: 7px; padding-top: 7px; padding-bottom: 4px; }
+.f-pill.on { background: var(--primary); border-color: var(--primary); }
+
+/* Rechner & Checkliste: Asphalt-Tafel und weiße Zusatztafel */
+.calc-card { background: var(--asphalt); color: #fff; border: 0; }
+.calc-card .sec-kicker { color: var(--sign-yellow); }
+.calc-card h3, .calc-card label, .calc-card .slider-top { color: #fff; }
+.calc-card [style*="color:var(--primary)"], .calc-card output { color: var(--sign-yellow) !important; }
+.calc-card input[type="range"] { accent-color: var(--sign-yellow); }
+.calc-card [style*="color:var(--subtle)"], .calc-card small { color: #B9BFC8 !important; }
+.calc-card .btn-primary { background: var(--sign-yellow); color: var(--ink); }
+.calc-card .calc-total { color: var(--sign-yellow); font-size: 2.2rem; font-weight: 900; }
+.calc-card .calc-legend { color: #C3C8CF; }
+.calc-card .calc-bars { background: var(--asphalt-2); }
+.calc-card .calc-bars > div:nth-child(1), .calc-card .calc-legend span:nth-child(1) .lg-dot { background: #FFFFFF !important; }
+.calc-card .calc-bars > div:nth-child(2), .calc-card .calc-legend span:nth-child(2) .lg-dot { background: var(--sign-yellow) !important; }
+.calc-card .calc-bars > div:nth-child(3), .calc-card .calc-legend span:nth-child(3) .lg-dot { background: #5EA0E0 !important; }
+.calc-card .calc-bars > div:nth-child(4), .calc-card .calc-legend span:nth-child(4) .lg-dot { background: #8B93A0 !important; }
+.guide-card { background: #fff; border: 2px solid var(--ink); }
+.cm-row { border: 0; border-top: 2px solid var(--line-soft); border-radius: 0; padding-left: 0; padding-right: 0; }
+.cm-row:hover { transform: none; }
+
+/* Platz-Alarm-Assistent */
+.wizard-shell { border: 2px solid var(--ink); box-shadow: none; }
+.step-num { border-radius: 6px; padding-top: 3px; }
+.step-item.active { background: var(--primary-soft); border-color: transparent; }
+.w-prog-fill { background: var(--primary); }
+.choice-btn { border-width: 2px; border-radius: 10px; }
+.choice-btn.on { border-color: var(--primary); box-shadow: none; }
+
+/* Fahrschul-Band: gelb wie ein Vorfahrtschild */
+.partner-band { background: var(--sign-yellow); color: var(--ink); box-shadow: none; border-radius: var(--radius-lg); }
+.partner-band p, .partner-band li { color: #2A2D33 !important; }
+.partner-band h2, .partner-band h3 { color: var(--ink) !important; }
+.partner-band .badge, .partner-band [class*="kicker"] { background: var(--ink) !important; color: #fff !important; }
+.partner-band .btn-coral { background: var(--ink); color: #fff; }
+.partner-band .btn-ghost-dark { background: transparent; color: var(--ink); border: 2px solid var(--ink); }
+.pricing-mini { background: #fff; border: 0; color: var(--ink); backdrop-filter: none; }
+.pricing-mini ul { color: var(--ink); }
+.pricing-mini [style*="color:#93C5FD"], .pricing-mini [style*="color: #93C5FD"] { color: var(--primary) !important; }
+
+/* FAQ mit kräftigen Linien */
+.faq-grid { gap: 0 32px; }
+details.faq-item { border: 0; border-top: 2px solid var(--ink); border-radius: 0; background: transparent; padding: 18px 0; }
+details.faq-item summary { font-size: 1.08rem; font-weight: 800; }
+details.faq-item summary::after { color: var(--ink); font-weight: 400; }
+
+/* Unterseiten-Kopf: Asphalt mit Fahrbahnmarkierung */
+.page-hero { position: relative; background: var(--asphalt); border-bottom: 0; padding-bottom: 40px; }
+.page-hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 14px; height: 2px; background: var(--road) 0 0 / 44px 2px repeat-x; opacity: 0.7; }
+.page-hero .sec-kicker { color: var(--sign-yellow); }
+.page-hero h1 .grad, .page-hero h1 span.grad { background: none; -webkit-text-fill-color: var(--sign-yellow); color: var(--sign-yellow); }
+
+.total-box { background: var(--asphalt); border-radius: var(--radius-lg); }
+.total-box strong { color: var(--sign-yellow); font-weight: 900; }
+
+/* Formulare */
+.field input, .field select, .field textarea { border-width: 2px; border-radius: 8px; background: #fff; }
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+th { background: var(--surface-soft); }
+.quote-bar { background: var(--asphalt); border-radius: 12px; box-shadow: 0 0 0 3px var(--sign-yellow), 0 20px 50px rgba(0, 0, 0, 0.4); }
+
+/* Fußzeile */
+footer.site-footer { border-top: 0; box-shadow: inset 0 3px 0 var(--asphalt); }
+.foot-h { font-weight: 800; }
+
+@media (max-width: 640px) {
+  .ft-card-tab { font-size: 0.78rem; padding: 9px 6px 6px; }
+}
+@media (max-width: 980px) {
+  .process-grid { padding-top: 0; gap: 26px; }
+  .process-grid::before { display: none; }
+  .proc-card .proc-num { position: static; box-shadow: none; }
+  .proc-top { justify-content: space-between; }
+}

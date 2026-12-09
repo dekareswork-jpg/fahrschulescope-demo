@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <script>window.__FS_PREVIEW_DATE__="2026-12-09"</script><script src="/preview-shim.js"></script>
+  <meta charset="utf-8" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fahrschule finden in Deutschland — Umkreissuche &amp; Vergleich | Fahrschulescope</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/app.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/fahrschulescope-demo/v6/wegweiser.css" />
+<script>
+(function () {
+  var PAGES = ["index.html","suche.html","fahrschule.html","kurs.html","kosten.html","klassen.html","fahrschulen.html","fuehrerschein.html","platz-alarm.html","kod95.html"], PREFIX = "/fahrschulescope-demo/v6/";
+  function fix(root) {
+    (root.querySelectorAll ? root.querySelectorAll("a[href]") : []).forEach(function (a) {
+      var u = new URL(a.getAttribute("href"), location.origin + "/");
+      if (u.origin !== location.origin || u.pathname.indexOf(PREFIX) === 0) return;
+      var p = u.pathname === "/" ? "index.html" : u.pathname.replace(/^\//, "");
+      if (PAGES.indexOf(p) !== -1) a.setAttribute("href", PREFIX + p + u.search + u.hash);
+    });
+  }
+  new MutationObserver(function (ms) { ms.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.nodeType === 1) { fix(n); if (n.matches && n.matches("a[href]")) fix(n.parentNode); } }); }); })
+    .observe(document.documentElement, { childList: true, subtree: true });
+  document.addEventListener("DOMContentLoaded", function () { fix(document); });
+})();
+</script>
+</head>
+<body>
+  <header id="siteHeader"></header>
+
+  <main>
+    <div class="page-hero">
+      <div class="container">
+        <div class="sec-kicker">Deutschlandweite Suche · Vergleich &amp; Filter</div>
+        <h1>Fahrschulen vergleichen in deiner Nähe</h1>
+        <p class="lead">Suche nach Bundesland, Stadt, Stadtteil oder 5-stelliger PLZ im gewünschten Umkreis.</p>
+
+        <div class="command-card" id="searchCard" data-step="1" style="margin-top:22px;">
+          <form class="hero-step" id="searchForm" data-step-panel="1" novalidate>
+            <div class="command-grid">
+              <div class="field">
+                <label for="fBl">Bundesland</label>
+                <select id="fBl" name="bl"><option value="">Alle 16 Bundesländer</option></select>
+              </div>
+              <div class="field">
+                <label for="fCity">Ort, Stadtteil oder PLZ</label>
+                <input id="fCity" name="stadt" placeholder="z. B. Berlin, Duisburg, 80331..." autocomplete="off" />
+              </div>
+              <div class="field">
+                <label for="fRadius">Umkreis</label>
+                <select id="fRadius" name="umkreis">
+                  <option value="5">5 km</option>
+                  <option value="10">10 km</option>
+                  <option value="15" selected>15 km</option>
+                  <option value="20">20 km</option>
+                  <option value="25">25 km</option>
+                  <option value="50">50 km</option>
+                </select>
+              </div>
+              <button class="btn btn-primary" type="submit" data-i18n="search_btn">Suchen</button>
+            </div>
+
+            <div class="active-cls-bar" id="activeClsBar" hidden>
+              <span class="active-cls-label">Gewählte Filter:</span>
+              <span class="active-cls-chips" id="activeClsChips" data-no-i18n></span>
+              <span class="active-cls-chips" id="activeLangChips"></span>
+              <span class="active-cls-chips" id="activeExtraChips"></span>
+              <button type="button" class="active-cls-edit" id="openStep2Btn">Klassen ändern</button>
+              <button type="button" class="active-cls-edit" id="openStep3Btn">Sprache ändern</button>
+              <button type="button" class="active-cls-edit" id="openStep4Btn">Optionen ändern</button>
+              <button type="button" class="active-cls-clear" id="clearClsBtn">Zurücksetzen</button>
+            </div>
+          </form>
+
+          <div class="hero-step" id="searchStep2" data-step-panel="2" hidden>
+            <div class="hero-step-head">
+              <span class="hero-step-summary" id="searchStepSummary" data-no-i18n>15 km</span>
+              <span class="hero-step-badge">Schritt 2 / 4</span>
+            </div>
+
+            <div class="hero-step-title-row">
+              <span class="hero-step-title">Führerscheinklasse wählen</span>
+              <span class="hero-step-hint">Mehrfachauswahl möglich</span>
+            </div>
+
+            <div class="lic-list" id="searchLicList" role="group" aria-label="Führerscheinklassen"></div>
+
+            <div class="hero-step-error" id="searchStep2Err" hidden>Bitte wähle mindestens eine Führerscheinklasse.</div>
+
+            <div class="hero-step-actions">
+              <button class="hero-back-btn" type="button" id="searchStep2Back">&larr; Zurück</button>
+              <button class="btn btn-primary hero-next-btn" type="button" id="searchStep2Next">
+                <span data-i18n="step_next">Weiter</span>
+                <span id="searchStep2Count" data-no-i18n></span>
+                <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-step" id="searchStep3" data-step-panel="3" hidden>
+            <div class="hero-step-head">
+              <span class="hero-step-summary" id="searchStep3Summary" data-no-i18n>15 km</span>
+              <span class="hero-step-badge">Schritt 3 / 4</span>
+            </div>
+
+            <div class="hero-step-title-row">
+              <span class="hero-step-title">Unterrichtssprache wählen</span>
+              <span class="hero-step-hint">Eine der gewählten reicht</span>
+            </div>
+
+            <div class="lang-grid-pick" id="searchLangList" role="group" aria-label="Unterrichtssprache"></div>
+
+            <div class="hero-step-actions">
+              <button class="hero-back-btn" type="button" id="searchStep3Back">&larr; Zurück</button>
+              <button class="btn btn-primary hero-next-btn" type="button" id="searchStep3Next">
+                <span data-i18n="step_next">Weiter</span>
+                <span id="searchStep3Count" data-no-i18n></span>
+                <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-step" id="searchStep4" data-step-panel="4" hidden>
+            <div class="hero-step-head">
+              <span class="hero-step-summary" id="searchStep4Summary" data-no-i18n>15 km</span>
+              <span class="hero-step-badge is-ready">Schritt 4 / 4</span>
+            </div>
+
+            <div class="hero-step-title-row">
+              <span class="hero-step-title">Ausbildung &amp; Getriebe</span>
+              <span class="hero-step-hint">Optional wählen</span>
+            </div>
+
+            <div class="opt4-wrap" id="searchStage4Opts"></div>
+
+            <div class="hero-step-actions">
+              <button class="hero-back-btn" type="button" id="searchStep4Back">&larr; Zurück</button>
+              <button class="btn hero-finish-btn" type="button" id="searchStep4Finish">
+                <span data-i18n="find_schools_btn">Fahrschulen finden</span>
+                <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section style="padding-top:28px;">
+      <div class="container">
+        <div class="results-bar">
+          <div>
+            <strong id="resultSummary">Suche wird geladen…</strong>
+            <span id="centerSummary" style="color:var(--subtle); font-size:0.88rem; margin-left:8px;"></span>
+          </div>
+          <a class="btn btn-coral btn-sm" href="/platz-alarm.html">Platz-Alarm einrichten &rarr;</a>
+        </div>
+
+        <div class="eh-tip-banner" id="ehTipBanner" hidden></div>
+
+        <div class="school-grid" id="searchGrid"></div>
+
+        <div style="text-align:center;margin-top:22px;" id="moreWrap" hidden>
+          <button class="btn btn-soft" type="button" id="moreBtn">Weitere Fahrschulen laden</button>
+        </div>
+
+        <details class="panel" style="margin-top:26px;padding:18px 22px;">
+          <summary style="cursor:pointer;font-weight:800;">So sortieren wir</summary>
+          <p style="margin-top:8px;color:var(--muted);font-size:0.9rem;">
+            Fahrschulen mit Business Ultra-Paket erscheinen in ihren gewählten Städten mit transparenter Kennzeichnung („Empfohlen · Gesponsert“) ganz oben. Danach folgen aktive Business Pro-Fahrschulen mit gepflegten Preisen, freien Plätzen und Terminen (sortiert nach Starttermin oder deiner Wahl), gefolgt von über 8.700 Basis-Kontakteinträgen in ganz Deutschland.
+          </p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter"></footer>
+
+  <script src="/js/data.js"></script>
+  <script src="/js/i18n.js"></script>
+  <script src="/js/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const { DATA, esc, attachGeoAutocomplete, wireLicensePicker, wireLanguagePicker, wireStage4Picker, saveSearchPrefs, renderSchoolCard, rememberSchools, trackFunnel } = window.FS;
+
+      const blSel = document.getElementById("fBl");
+      Object.entries(DATA.bundeslaender).forEach(([k, v]) => {
+        const opt = document.createElement("option");
+        opt.value = k; opt.textContent = v;
+        blSel.appendChild(opt);
+      });
+
+      const state = {
+        stadt: "", bl: "", umkreis: 15, klasse: "", sprache: "",
+        automatik: false, antrag: "", getriebe: "", erstehilfe: "",
+        slots: false, prices: false, ums: false, fast: 0,
+        sort: "start", limit: 24, lat: null, lon: null,
+        lastList: [], lastCenter: null
+      };
+
+      const qp = new URLSearchParams(location.search);
+      if (qp.get("stadt")) state.stadt = qp.get("stadt");
+      if (qp.get("bl")) state.bl = qp.get("bl").toUpperCase();
+      if (qp.has("klasse")) state.klasse = qp.get("klasse") || "";
+      if (qp.get("umkreis")) state.umkreis = Number(qp.get("umkreis")) || 15;
+      if (qp.get("sprache")) state.sprache = qp.get("sprache");
+      if (qp.get("automatik") === "1") { state.automatik = true; state.getriebe = "automatik"; }
+      else if (qp.get("getriebe") === "manuell") { state.getriebe = "manuell"; }
+      if (qp.get("erstehilfe") === "ja" || qp.get("erstehilfe") === "nein") state.erstehilfe = qp.get("erstehilfe");
+      if (qp.get("slots") === "1") state.slots = true;
+      if (qp.get("prices") === "1") state.prices = true;
+      if (qp.get("ums") === "1") { state.ums = true; state.antrag = "ums"; }
+      else if (qp.get("antrag") === "neu") { state.antrag = "neu"; }
+      if (qp.get("fast")) state.fast = Number(qp.get("fast")) || 0;
+      if (qp.get("sort")) state.sort = qp.get("sort");
+      if (qp.get("lat") && qp.get("lon")) {
+        state.lat = Number(qp.get("lat"));
+        state.lon = Number(qp.get("lon"));
+        state.stadt = "Mein Standort";
+      }
+
+      document.getElementById("fCity").value = state.stadt;
+      document.getElementById("fRadius").value = String(state.umkreis);
+      document.getElementById("fBl").value = state.bl;
+
+      const searchCard = document.getElementById("searchCard");
+      const searchForm = document.getElementById("searchForm");
+      const searchStep2 = document.getElementById("searchStep2");
+      const searchStep3 = document.getElementById("searchStep3");
+      const searchStep4 = document.getElementById("searchStep4");
+      const searchStepSummary = document.getElementById("searchStepSummary");
+      const searchStep3Summary = document.getElementById("searchStep3Summary");
+      const searchStep4Summary = document.getElementById("searchStep4Summary");
+      const searchStep2Err = document.getElementById("searchStep2Err");
+      const activeClsBar = document.getElementById("activeClsBar");
+      const activeClsChips = document.getElementById("activeClsChips");
+      const activeLangChips = document.getElementById("activeLangChips");
+      const activeExtraChips = document.getElementById("activeExtraChips");
+
+      const selectedClasses = new Set(
+        String(state.klasse || "").split(",").map((c) => c.trim()).filter(Boolean)
+      );
+      const selectedLanguages = new Set(
+        String(state.sprache || "").split(",").map((l) => l.trim()).filter(Boolean)
+      );
+      const step4State = { antrag: state.antrag, getriebe: state.getriebe, erstehilfe: state.erstehilfe };
+
+      const picker = wireLicensePicker(document.getElementById("searchLicList"), {
+        selectedSet: selectedClasses,
+        countEl: document.getElementById("searchStep2Count"),
+        errEl: searchStep2Err
+      });
+
+      const langPicker = wireLanguagePicker(document.getElementById("searchLangList"), {
+        selectedSet: selectedLanguages,
+        countEl: document.getElementById("searchStep3Count")
+      });
+
+      const stage4Picker = wireStage4Picker(document.getElementById("searchStage4Opts"), {
+        stateObj: step4State
+      });
+
+      function syncActiveClsBar() {
+        const clsList = String(state.klasse || "").split(",").map((c) => c.trim()).filter(Boolean);
+        const langList = String(state.sprache || "").split(",").map((l) => l.trim()).filter(Boolean);
+        const extras = [];
+        if (state.ums) extras.push("Umschreibung");
+        else if (state.antrag === "neu") extras.push("Ersterwerb");
+        if (state.automatik) extras.push("Automatik / B197");
+        else if (state.getriebe === "manuell") extras.push("Schaltwagen");
+        if (state.erstehilfe === "ja") extras.push("Erste Hilfe: Ja, mit Kurs");
+        else if (state.erstehilfe === "nein") extras.push("Erste Hilfe vorhanden");
+        if (!activeClsBar || !activeClsChips || !activeLangChips || !activeExtraChips) return;
+        activeClsBar.hidden = clsList.length === 0 && langList.length === 0 && extras.length === 0;
+        activeClsChips.innerHTML = clsList.map((c) => `<span class="active-cls-chip">${esc(c)}</span>`).join("");
+        activeLangChips.innerHTML = langList.map((l) => `<span class="active-cls-chip is-lang">${esc(l)}</span>`).join("");
+        activeExtraChips.innerHTML = extras.map((x) => `<span class="active-cls-chip is-opt">${esc(x)}</span>`).join("");
+      }
+
+      function syncSearchStepSummary() {
+        const stadtVal = document.getElementById("fCity").value.trim();
+        const blVal = document.getElementById("fBl").value;
+        const radVal = document.getElementById("fRadius").value || "15";
+        const blLabel = blSel && blSel.selectedOptions && blSel.selectedOptions[0]
+          ? blSel.selectedOptions[0].textContent.trim()
+          : "";
+        const parts = [];
+        if (stadtVal) {
+          if (blVal) parts.push(blVal);
+          parts.push(stadtVal);
+        } else if (blLabel) {
+          parts.push(blLabel);
+        }
+        parts.push(`${radVal} km`);
+        const baseText = parts.filter(Boolean).join(" · ");
+        const clsList = [...selectedClasses];
+        const clsText = clsList.length ? `${baseText} · ${clsList.join(", ")}` : baseText;
+        if (searchStepSummary) searchStepSummary.textContent = baseText;
+        if (searchStep3Summary) searchStep3Summary.textContent = clsText;
+        if (searchStep4Summary) {
+          const langList = [...selectedLanguages];
+          searchStep4Summary.textContent = langList.length ? `${clsText} · ${langList.join(", ")}` : clsText;
+        }
+      }
+
+      function setSearchStep(step) {
+        if (searchCard) searchCard.dataset.step = String(step);
+        if (searchForm) searchForm.hidden = step !== 1;
+        if (searchStep2) searchStep2.hidden = step !== 2;
+        if (searchStep3) searchStep3.hidden = step !== 3;
+        if (searchStep4) searchStep4.hidden = step !== 4;
+        if (searchStep2Err) searchStep2Err.hidden = true;
+        if (step === 2) {
+          picker.sync();
+          syncSearchStepSummary();
+        } else if (step === 3) {
+          langPicker.sync();
+          syncSearchStepSummary();
+        } else if (step === 4) {
+          stage4Picker.sync();
+          syncSearchStepSummary();
+        }
+      }
+
+      syncActiveClsBar();
+      function persistSearchPrefs() {
+        if (!saveSearchPrefs) return;
+        saveSearchPrefs({
+          stadt: document.getElementById("fCity").value.trim(),
+          bl: document.getElementById("fBl").value,
+          umkreis: document.getElementById("fRadius").value || "15",
+          klasse: state.klasse,
+          sprache: state.sprache,
+          antrag: state.antrag,
+          getriebe: state.getriebe,
+          erstehilfe: state.erstehilfe
+        });
+      }
+      persistSearchPrefs();
+      attachGeoAutocomplete(document.getElementById("fCity"), () => { state.lat = null; state.lon = null; state.limit = 24; persistSearchPrefs(); runSearch(); });
+
+      async function runSearch() {
+        state.stadt = document.getElementById("fCity").value.trim();
+        state.bl = document.getElementById("fBl").value;
+        state.umkreis = Number(document.getElementById("fRadius").value) || 15;
+
+        const p = new URLSearchParams();
+        if (state.stadt && state.stadt !== "Mein Standort") p.set("stadt", state.stadt);
+        if (state.bl) p.set("bl", state.bl);
+        if (state.lat != null && state.lon != null && state.stadt === "Mein Standort") {
+          p.set("lat", String(state.lat)); p.set("lon", String(state.lon));
+        }
+        p.set("umkreis", String(state.umkreis));
+        if (state.klasse) p.set("klasse", state.klasse);
+        if (state.sprache) p.set("sprache", state.sprache);
+        if (state.automatik) p.set("automatik", "1");
+        if (state.slots) p.set("slots", "1");
+        if (state.prices) p.set("prices", "1");
+        if (state.ums) p.set("ums", "1");
+        if (state.getriebe === "manuell" && !state.automatik) p.set("getriebe", "manuell");
+        if (state.fast) p.set("fast", String(state.fast));
+        p.set("sort", state.sort);
+        p.set("limit", String(state.limit));
+
+        const res = await fetch("/api/schools?" + p.toString()).then((r) => r.json());
+        if (!res.ok) return;
+
+        state.lastList = res.schools || [];
+        state.lastCenter = res.center || null;
+        rememberSchools(state.lastList);
+
+        document.getElementById("resultSummary").innerHTML = `<b>${Number(res.total || 0).toLocaleString("de-DE")}</b> <span>Fahrschulen gefunden</span>` +
+          (res.richCount ? ` · <span style="color:var(--emerald);">${res.richCount} mit Online-Anfrage &amp; Preisen</span>` : "");
+        document.getElementById("centerSummary").textContent = res.center
+          ? `im Umkreis von ${state.umkreis} km um ${res.center.label}`
+          : (state.bl ? DATA.bundeslaender[state.bl] : "Ganz Deutschland");
+
+        renderResults();
+        syncErsteHilfeBanner(res.center ? res.center.city || state.stadt : state.stadt);
+        document.getElementById("moreWrap").hidden = state.lastList.length >= res.total;
+        if (window.FS_I18N && window.FS_I18N.translateElement) {
+          window.FS_I18N.translateElement(document.getElementById("resultSummary"));
+          window.FS_I18N.translateElement(document.getElementById("centerSummary"));
+          window.FS_I18N.translateElement(document.getElementById("searchGrid"));
+        }
+      }
+
+      async function syncErsteHilfeBanner(cityHint) {
+        const box = document.getElementById("ehTipBanner");
+        if (!box) return;
+        if (state.erstehilfe !== "ja") {
+          box.hidden = true;
+          box.innerHTML = "";
+          return;
+        }
+        const city = (cityHint || "").trim();
+        let aidText = "DRK, Malteser, Johanniter & ASB bieten 9-UE-Tageskurse meist inkl. Sehtest (ca. 50–60 €).";
+        if (city && city !== "Mein Standort") {
+          const g = await fetch("/api/guide?city=" + encodeURIComponent(city)).then((r) => r.json()).catch(() => null);
+          if (g && g.ok && Array.isArray(g.aid) && g.aid.length) {
+            aidText = g.aid.slice(0, 2).map((a) => a.price ? `${a.name} (${a.price})` : a.name).join(" · ");
+          }
+        }
+        box.innerHTML = `
+          <div>
+            <b>Erste-Hilfe-Kurs + Sehtest eingeplant</b>
+            <span>${esc(aidText)}</span>
+          </div>
+          <a class="btn btn-emerald btn-sm" href="/fuehrerschein.html${city ? `?stadt=${encodeURIComponent(city)}` : ""}">Erste-Hilfe-Stellen ansehen &rarr;</a>
+        `;
+        box.hidden = false;
+      }
+
+      function renderResults() {
+        const grid = document.getElementById("searchGrid");
+        if (!state.lastList.length) {
+          grid.innerHTML = `<div style="grid-column:1/-1;background:#fff;border:1px solid var(--line);border-radius:16px;padding:30px;text-align:center;">
+            <b>Keine passende Fahrschule im Umkreis gefunden.</b>
+            <p style="color:var(--muted);margin:8px 0 16px;">Vergrößere den Umkreis oder starte einen kostenlosen Platz-Alarm für diese Region.</p>
+            <a class="btn btn-primary" href="/platz-alarm.html?stadt=${encodeURIComponent(state.stadt)}&klasse=${encodeURIComponent(state.klasse)}">Platz-Alarm für ${esc(state.stadt || "deine Stadt")} einrichten</a>
+          </div>`;
+        } else {
+          grid.innerHTML = state.lastList.map((s) => renderSchoolCard(s, state.klasse)).join("");
+        }
+      }
+
+      document.getElementById("searchForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        state.lat = null;
+        state.lon = null;
+        state.limit = 24;
+        setSearchStep(2);
+        if (trackFunnel) trackFunnel("search_step_2", { stadt: document.getElementById("fCity").value.trim(), bl: document.getElementById("fBl").value });
+        runSearch();
+      });
+
+      document.getElementById("searchStep2Back").addEventListener("click", () => setSearchStep(1));
+      document.getElementById("openStep2Btn").addEventListener("click", () => setSearchStep(2));
+      document.getElementById("openStep3Btn").addEventListener("click", () => setSearchStep(3));
+      document.getElementById("openStep4Btn").addEventListener("click", () => setSearchStep(4));
+      document.getElementById("clearClsBtn").addEventListener("click", () => {
+        selectedClasses.clear();
+        selectedLanguages.clear();
+        step4State.antrag = "";
+        step4State.getriebe = "";
+        step4State.erstehilfe = "";
+        state.klasse = "";
+        state.sprache = "";
+        state.ums = false;
+        state.automatik = false;
+        state.antrag = "";
+        state.getriebe = "";
+        state.erstehilfe = "";
+        state.limit = 24;
+        picker.sync();
+        langPicker.sync();
+        stage4Picker.sync();
+        syncActiveClsBar();
+        persistSearchPrefs();
+        const u = new URLSearchParams(location.search);
+        ["klasse", "sprache", "ums", "automatik", "antrag", "getriebe", "erstehilfe"].forEach((k) => u.delete(k));
+        history.replaceState(null, "", u.toString() ? "?" + u.toString() : location.pathname);
+        runSearch();
+      });
+      document.getElementById("searchStep2Next").addEventListener("click", () => {
+        if (!selectedClasses.size) {
+          if (searchStep2Err) searchStep2Err.hidden = false;
+          return;
+        }
+        setSearchStep(3);
+        if (trackFunnel) trackFunnel("search_step_3", { klasse: [...selectedClasses].join(",") });
+      });
+      document.getElementById("searchStep3Back").addEventListener("click", () => setSearchStep(2));
+      document.getElementById("searchStep3Next").addEventListener("click", () => {
+        setSearchStep(4);
+        if (trackFunnel) trackFunnel("search_step_4", { sprache: [...selectedLanguages].join(",") });
+      });
+      document.getElementById("searchStep4Back").addEventListener("click", () => setSearchStep(3));
+      document.getElementById("searchStep4Finish").addEventListener("click", async () => {
+        state.klasse = [...selectedClasses].join(",");
+        state.sprache = [...selectedLanguages].join(",");
+        state.antrag = step4State.antrag || "";
+        state.ums = step4State.antrag === "ums";
+        state.getriebe = step4State.getriebe || "";
+        state.automatik = step4State.getriebe === "automatik";
+        state.erstehilfe = step4State.erstehilfe || "";
+        state.limit = 24;
+        syncActiveClsBar();
+        const u = new URLSearchParams();
+        const cityVal = document.getElementById("fCity").value.trim();
+        const blVal = document.getElementById("fBl").value;
+        const radVal = document.getElementById("fRadius").value || "15";
+        if (cityVal) u.set("stadt", cityVal);
+        if (blVal) u.set("bl", blVal);
+        u.set("umkreis", radVal);
+        if (state.klasse) u.set("klasse", state.klasse);
+        if (state.sprache) u.set("sprache", state.sprache);
+        if (state.ums) u.set("ums", "1");
+        else if (state.antrag === "neu") u.set("antrag", "neu");
+        if (state.automatik) u.set("automatik", "1");
+        else if (state.getriebe === "manuell") u.set("getriebe", "manuell");
+        if (state.erstehilfe) u.set("erstehilfe", state.erstehilfe);
+        persistSearchPrefs();
+        history.replaceState(null, "", "?" + u.toString());
+        await runSearch();
+        setSearchStep(1);
+        const resBar = document.getElementById("resultSummary");
+        if (resBar) resBar.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+
+      ["fRadius", "fBl"].forEach((id) => document.getElementById(id).addEventListener("change", () => { state.limit = 24; persistSearchPrefs(); runSearch(); }));
+
+      document.getElementById("moreBtn").addEventListener("click", () => { state.limit += 24; runSearch(); });
+
+      document.addEventListener("fs:selection-changed", renderResults);
+      window.addEventListener("fs:langchange", () => {
+        if (searchCard && Number(searchCard.dataset.step) >= 2) syncSearchStepSummary();
+      });
+      runSearch();
+    });
+  </script>
+</body>
+</html>

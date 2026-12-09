@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <script>window.__FS_PREVIEW_DATE__="2026-12-09"</script><script src="/preview-shim.js"></script>
+  <meta charset="utf-8" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dein Weg zum Führerschein: Sehtest, Erste Hilfe &amp; Antrag | Fahrschulescope</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/app.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/fahrschulescope-demo/v6/wegweiser.css" />
+<script>
+(function () {
+  var PAGES = ["index.html","suche.html","fahrschule.html","kurs.html","kosten.html","klassen.html","fahrschulen.html","fuehrerschein.html","platz-alarm.html","kod95.html"], PREFIX = "/fahrschulescope-demo/v6/";
+  function fix(root) {
+    (root.querySelectorAll ? root.querySelectorAll("a[href]") : []).forEach(function (a) {
+      var u = new URL(a.getAttribute("href"), location.origin + "/");
+      if (u.origin !== location.origin || u.pathname.indexOf(PREFIX) === 0) return;
+      var p = u.pathname === "/" ? "index.html" : u.pathname.replace(/^\//, "");
+      if (PAGES.indexOf(p) !== -1) a.setAttribute("href", PREFIX + p + u.search + u.hash);
+    });
+  }
+  new MutationObserver(function (ms) { ms.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.nodeType === 1) { fix(n); if (n.matches && n.matches("a[href]")) fix(n.parentNode); } }); }); })
+    .observe(document.documentElement, { childList: true, subtree: true });
+  document.addEventListener("DOMContentLoaded", function () { fix(document); });
+})();
+</script>
+</head>
+<body>
+  <header id="siteHeader"></header>
+
+  <main>
+    <div class="page-hero">
+      <div class="container">
+        <div class="sec-kicker">Dein Weg zum Führerschein</div>
+        <h1>Alles, was du vor der ersten Fahrstunde erledigen musst.</h1>
+        <p class="lead">Wähle deine Stadt oder Gemeinde in Deutschland. Du siehst sofort geprüfte Erste-Hilfe-Kurse, deine zuständige Führerscheinstelle und deine 6-Schritte-Checkliste.</p>
+
+        <div class="command-card guide-top-grid" style="margin-top:22px;">
+          <div class="field">
+            <label for="gCity">Deine Stadt in Deutschland wählen</label>
+            <select id="gCity"></select>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:0.86rem;font-weight:700;margin-bottom:6px;">
+              <span>Dein Fortschritt</span>
+              <span id="gpText" style="color:var(--primary);">0 von 6 Schritten</span>
+            </div>
+            <div class="w-prog" style="margin:0;"><div class="w-prog-fill" id="gpFill" style="width:0%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6-STEP OFFICIAL CHECKLIST + DYNAMIC LOCAL RESULTS -->
+    <section style="padding-top:28px;">
+      <div class="container" style="display:grid; gap:18px;" id="guideChecklist">
+        <div class="sec-head" style="margin-bottom:4px;">
+          <div>
+            <div class="sec-kicker">6-Schritte-Checkliste</div>
+            <h2 id="gCityHeading" style="font-size:1.5rem;">Erste Hilfe &amp; Führerscheinstelle für <span class="gCitySpan">deine Stadt</span></h2>
+          </div>
+          <a class="btn btn-coral btn-sm" id="gSearchBtn" href="/suche.html">Fahrschulen vergleichen &rarr;</a>
+        </div>
+        <div class="panel">
+          <div class="guide-step-head">
+            <div>
+              <span class="badge-free">Schritt 1</span>
+              <h3 style="font-size:1.25rem;margin-top:4px;">Fahrschule aussuchen</h3>
+            </div>
+            <label class="check-pill"><input type="checkbox" data-done="fahrschule" /> Erledigt</label>
+          </div>
+          <p style="color:var(--muted);margin-top:8px;">Mach das zuerst: Für den Antrag beim Amt brauchst du den Namen deiner Fahrschule. Vergleiche Preise, freie Plätze und Sprachen in deiner Nähe.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
+            <a class="btn btn-primary btn-sm" id="gSearchStepBtn" href="/suche.html">Fahrschulen in deiner Stadt vergleichen</a>
+            <a class="btn btn-soft btn-sm" href="/platz-alarm.html">Platz-Alarm einrichten</a>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="guide-step-head">
+            <div>
+              <span class="badge-free">Schritt 2</span>
+              <h3 style="font-size:1.25rem;margin-top:4px;">Sehtest machen</h3>
+            </div>
+            <label class="check-pill"><input type="checkbox" data-done="sehtest" /> Erledigt</label>
+          </div>
+          <p style="color:var(--muted);margin-top:8px;">Bei fast jedem Optiker oder Augenarzt (ca. 6–10 €). Nimm deinen Ausweis mit. Die Bescheinigung darf beim Antrag höchstens 2 Jahre alt sein.</p>
+        </div>
+
+        <div class="panel">
+          <div class="guide-step-head">
+            <div>
+              <span class="badge-free">Schritt 3</span>
+              <h3 style="font-size:1.25rem;margin-top:4px;">Erste-Hilfe-Kurs in <span class="gCitySpan">deiner Stadt</span></h3>
+            </div>
+            <label class="check-pill"><input type="checkbox" data-done="erstehilfe" /> Erledigt</label>
+          </div>
+          <p style="color:var(--muted);margin-top:8px;">Ein Tag, 9 Unterrichtseinheiten (gilt für alle Klassen und läuft nicht ab; reine Online-Kurse werden nicht anerkannt):</p>
+          <div class="grid-3" id="gAid" style="margin-top:14px;"></div>
+        </div>
+
+        <div class="panel">
+          <div class="guide-step-head">
+            <div>
+              <span class="badge-free">Schritt 4</span>
+              <h3 style="font-size:1.25rem;margin-top:4px;">Biometrisches Passfoto</h3>
+            </div>
+            <label class="check-pill"><input type="checkbox" data-done="foto" /> Erledigt</label>
+          </div>
+          <p style="color:var(--muted);margin-top:8px;">35 &times; 45 mm, aktuell, ohne Kopfbedeckung – beim Fotografen, im Drogeriemarkt oder direkt am Fotoautomaten im Bürgeramt.</p>
+          <p id="gFotoNote" hidden class="form-msg" style="background:var(--coral-soft);color:#9A3412;"></p>
+        </div>
+
+        <div class="panel">
+          <div class="guide-step-head">
+            <div>
+              <span class="badge-free">Schritt 5</span>
+              <h3 style="font-size:1.25rem;margin-top:4px;">Antrag bei der Führerscheinstelle stellen</h3>
+            </div>
+            <label class="check-pill"><input type="checkbox" data-done="antrag" /> Erledigt</label>
+          </div>
+          <p style="color:var(--muted);margin-top:8px;">Du brauchst: Ausweis, Sehtest, Erste-Hilfe-Bescheinigung, Passfoto und den Namen deiner Fahrschule. Stell den Antrag früh – die Bearbeitung dauert oft mehrere Wochen.</p>
+          <div id="gOffice" style="margin-top:14px;"></div>
+        </div>
+
+        <div class="panel">
+          <div class="guide-step-head">
+            <div>
+              <span class="badge-free">Schritt 6</span>
+              <h3 style="font-size:1.25rem;margin-top:4px;">Theorie und Fahrstunden</h3>
+            </div>
+            <label class="check-pill"><input type="checkbox" data-done="los" /> Erledigt</label>
+          </div>
+          <p style="color:var(--muted);margin-top:8px;">Deine Fahrschule meldet dich zur Theorie- und später zur Praxisprüfung an.</p>
+          <div style="margin-top:12px;"><a class="btn btn-soft btn-sm" href="/kosten.html">Führerschein-Kosten ausrechnen &rarr;</a></div>
+        </div>
+
+        <p style="font-size:0.84rem;color:var(--subtle);" id="gChecked"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter"></footer>
+
+  <script src="/js/data.js"></script>
+  <script src="/js/i18n.js"></script>
+  <script src="/js/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      const { esc } = window.FS;
+      const citySel = document.getElementById("gCity");
+
+      // Load German guide index (curated cities + 396 Gemeinden)
+      const idx = await fetch("/api/guide").then((r) => r.json());
+      const curated = idx.curatedCities || [];
+      const gems = (idx.gemeinden || []).filter((g) => !curated.includes(g.name));
+
+      citySel.innerHTML =
+        `<optgroup label="Städte mit direkten Adressen">${curated.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join("")}</optgroup>` +
+        `<optgroup label="Weitere Städte & Gemeinden in Deutschland">${gems.map((g) => `<option value="${esc(g.name)}">${esc(g.name)}${g.kreis ? " (" + esc(g.kreis) + ")" : ""}</option>`).join("")}</optgroup>`;
+
+      const qpCity = new URLSearchParams(location.search).get("stadt");
+      let savedCity = "";
+      try { savedCity = localStorage.getItem("fs-guide-city") || ""; } catch {}
+      const initialCity = qpCity || savedCity || curated[0] || "Duisburg";
+      if ([...citySel.options].some((o) => o.value === initialCity)) citySel.value = initialCity;
+
+      // Checklist progress
+      let done = {};
+      try { done = JSON.parse(localStorage.getItem("fs-guide") || "{}") || {}; } catch {}
+      function renderProgress() {
+        const boxes = document.querySelectorAll("[data-done]");
+        let n = 0;
+        boxes.forEach((b) => { b.checked = !!done[b.getAttribute("data-done")]; if (b.checked) n++; });
+        document.getElementById("gpFill").style.width = Math.round((n / boxes.length) * 100) + "%";
+        document.getElementById("gpText").textContent = n === boxes.length ? "Alles erledigt – gute Fahrt!" : `${n} von ${boxes.length} Schritten erledigt`;
+      }
+      document.getElementById("guideChecklist").addEventListener("change", (e) => {
+        const cb = e.target.closest("[data-done]");
+        if (!cb) return;
+        done[cb.getAttribute("data-done")] = cb.checked;
+        try { localStorage.setItem("fs-guide", JSON.stringify(done)); } catch {}
+        renderProgress();
+      });
+
+      async function loadCityGuide() {
+        const city = citySel.value;
+        try { localStorage.setItem("fs-guide-city", city); } catch {}
+        document.querySelectorAll(".gCitySpan").forEach((el) => { el.textContent = city; });
+        document.getElementById("gSearchBtn").href = "/suche.html?stadt=" + encodeURIComponent(city);
+        document.getElementById("gSearchStepBtn").href = "/suche.html?stadt=" + encodeURIComponent(city);
+
+        const data = await fetch("/api/guide?city=" + encodeURIComponent(city)).then((r) => r.json());
+        if (!data.ok) return;
+
+        document.getElementById("gCityHeading").textContent = `${data.city}: Erste Hilfe, Führerscheinstelle & Checkliste`;
+        document.getElementById("gChecked").textContent = `Geprüfte Angaben (${data.checked}). Preise und Bearbeitungszeiten können sich ändern – bitte direkt beim Anbieter prüfen.`;
+
+        // Render Erste-Hilfe cards
+        document.getElementById("gAid").innerHTML = (data.aid || []).map((a) => `
+          <div style="background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:6px;">
+            <b>${esc(a.name)}</b>
+            <span style="font-size:0.86rem;color:var(--muted);">${esc(a.addr || "")}</span>
+            <small style="color:var(--subtle);font-weight:600;">${[a.price, a.phone, a.note].filter(Boolean).map(esc).join(" · ")}</small>
+            ${a.url ? `<a href="${esc(a.url)}" target="_blank" rel="noopener" style="color:var(--primary);font-weight:700;font-size:0.86rem;">Termine &amp; Anmeldung &#8599;</a>` : ""}
+          </div>
+        `).join("");
+
+        // Render Führerscheinstelle card
+        const o = data.office || {};
+        document.getElementById("gOffice").innerHTML = `
+          <div style="background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:6px;">
+            <b style="font-size:1.05rem;">${esc(o.name || "")}</b>
+            <span style="color:var(--muted);">${esc(o.how || "")}</span>
+            <small style="color:var(--subtle);font-weight:700;">${[o.fee ? "Gebühr " + o.fee : "", o.time ? "Bearbeitung " + o.time : "", o.phone].filter(Boolean).map(esc).join(" · ")}</small>
+            ${o.url ? `<a href="${esc(o.url)}" target="_blank" rel="noopener" style="color:var(--primary);font-weight:700;font-size:0.88rem;">Infos &amp; Terminbuchung &#8599;</a>` : ""}
+          </div>
+        `;
+        const fn = document.getElementById("gFotoNote");
+        fn.hidden = !o.photo;
+        fn.textContent = o.photo || "";
+      }
+
+      citySel.addEventListener("change", loadCityGuide);
+      renderProgress();
+      loadCityGuide();
+    });
+  </script>
+</body>
+</html>

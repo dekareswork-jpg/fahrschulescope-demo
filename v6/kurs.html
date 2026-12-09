@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <script>window.__FS_PREVIEW_DATE__="2026-12-09"</script><script src="/preview-shim.js"></script>
+  <meta charset="utf-8" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fahrschul-Profil — Fahrschulescope</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/app.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/fahrschulescope-demo/v6/wegweiser.css" />
+<script>
+(function () {
+  var PAGES = ["index.html","suche.html","fahrschule.html","kurs.html","kosten.html","klassen.html","fahrschulen.html","fuehrerschein.html","platz-alarm.html","kod95.html"], PREFIX = "/fahrschulescope-demo/v6/";
+  function fix(root) {
+    (root.querySelectorAll ? root.querySelectorAll("a[href]") : []).forEach(function (a) {
+      var u = new URL(a.getAttribute("href"), location.origin + "/");
+      if (u.origin !== location.origin || u.pathname.indexOf(PREFIX) === 0) return;
+      var p = u.pathname === "/" ? "index.html" : u.pathname.replace(/^\//, "");
+      if (PAGES.indexOf(p) !== -1) a.setAttribute("href", PREFIX + p + u.search + u.hash);
+    });
+  }
+  new MutationObserver(function (ms) { ms.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.nodeType === 1) { fix(n); if (n.matches && n.matches("a[href]")) fix(n.parentNode); } }); }); })
+    .observe(document.documentElement, { childList: true, subtree: true });
+  document.addEventListener("DOMContentLoaded", function () { fix(document); });
+})();
+</script>
+</head>
+<body>
+  <header id="siteHeader"></header>
+
+  <main id="profileMain">
+    <div class="container" style="padding:60px 20px;"><div class="panel">Fahrschule wird geladen…</div></div>
+  </main>
+
+  <footer id="siteFooter"></footer>
+
+  <script src="/js/data.js"></script>
+  <script src="/js/i18n.js"></script>
+  <script src="/js/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      const { esc, eur, clsName, fmtSlot, renderSchoolCard, rememberSchools } = window.FS;
+      const id = new URLSearchParams(location.search).get("id");
+      const main = document.getElementById("profileMain");
+      if (!id) {
+        main.innerHTML = `<div class="container" style="padding:60px 20px;"><div class="panel"><h2>Keine Fahrschule gewählt</h2><a class="btn btn-primary" style="margin-top:12px;" href="/suche.html">Zur Suche</a></div></div>`;
+        return;
+      }
+
+      const res = await fetch("/api/schools/" + encodeURIComponent(id)).then((r) => r.json()).catch(() => ({ ok: false }));
+      if (!res.ok || !res.school) {
+        main.innerHTML = `<div class="container" style="padding:60px 20px;"><div class="panel"><h2>Fahrschule nicht gefunden</h2><a class="btn btn-primary" style="margin-top:12px;" href="/suche.html">Alle Fahrschulen</a></div></div>`;
+        return;
+      }
+
+      const s = res.school;
+      const nearby = res.nearby || [];
+      rememberSchools([s, ...nearby]);
+      document.title = `${s.name} (${s.city}) — Fahrschulescope`;
+
+      const p = s.profile || {};
+      const planBadge = s.businessPlan === "business_ultra"
+        ? '<span class="badge-featured">&#9733; Empfohlen · Business Ultra</span>'
+        : (s.partner ? '<span class="badge-partner">&#10003; Business Pro · Verifiziert</span>' : '<span class="badge-free">Business Basic · Nur Kontaktdaten</span>');
+      const badgeCode = `<a href="${location.origin}/kurs.html?id=${encodeURIComponent(s.id)}" style="display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;background:#2563EB;color:#fff;font-family:sans-serif;font-weight:700;text-decoration:none;">Fahrschulescope &middot; ${s.name}</a>`;
+
+      const campaignsHtml = Array.isArray(p.campaigns) && p.campaigns.length
+        ? `<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">${p.campaigns.map((c) => `<span class="badge" style="background:var(--emerald-soft);color:var(--emerald);padding:6px 12px;"><b>${esc(c.badge || "Aktion")}:</b> ${esc(c.title)}${c.valid_until ? ` (bis ${esc(c.valid_until)})` : ""}</span>`).join("")}</div>`
+        : "";
+
+      const branchesHtml = Array.isArray(p.branches) && p.branches.length
+        ? `<div class="panel"><div class="sec-kicker">Standorte &amp; Filialen (${p.branches.length})</div><div style="display:grid;gap:10px;">${p.branches.map((b) => `<div style="padding:10px 12px;border:1px solid var(--line-soft);border-radius:12px;"><b>${esc(b.name)}</b><br><small style="color:var(--muted);">${esc([b.street, [b.zip, b.city].filter(Boolean).join(" ")].filter(Boolean).join(", "))}${b.phone ? " · Tel: " + esc(b.phone) : ""}</small></div>`).join("")}</div></div>`
+        : "";
+
+      const instructorsHtml = Array.isArray(p.instructors) && p.instructors.length
+        ? `<div class="panel"><div class="sec-kicker">Team &amp; Fahrlehrer</div><div style="display:grid;gap:10px;">${p.instructors.map((ins) => `<div style="padding:10px 12px;border:1px solid var(--line-soft);border-radius:12px;"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><b>${esc(ins.name)}</b>${ins.female ? '<span class="badge-female">Fahrlehrerin</span>' : ""}</div><small style="color:var(--muted);">${(ins.langs || []).join(", ")}${(ins.classes || []).length ? " · Klassen: " + ins.classes.join(", ") : ""}</small>${ins.bio ? `<p style="font-size:0.84rem;color:var(--muted);margin-top:4px;">${esc(ins.bio)}</p>` : ""}</div>`).join("")}</div></div>`
+        : "";
+
+      const intensiveHtml = Array.isArray(p.intensive_courses) && p.intensive_courses.length
+        ? `<div class="panel"><div class="sec-kicker">Intensivkurse / Schnellkurse</div><div style="display:grid;gap:8px;">${p.intensive_courses.map((ic) => `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line-soft);border-radius:12px;"><div><b>${esc(ic.title)}</b><br><small style="color:var(--muted);">Start: ${esc(ic.start_date || "Auf Anfrage")} · ${esc(ic.duration || "")}</small></div><div style="text-align:right;"><b>${ic.price_eur ? eur(ic.price_eur) : "Paket"}</b><br><small style="color:var(--emerald);">${ic.seats ? ic.seats + " Plätze" : ""}</small></div></div>`).join("")}</div></div>`
+        : "";
+
+      const code95Html = Array.isArray(p.code95_offerings) && p.code95_offerings.length
+        ? `<div class="panel"><div class="sec-kicker">Code 95 (Berufskraftfahrer)</div><div style="display:grid;gap:8px;">${p.code95_offerings.map((c) => `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line-soft);border-radius:12px;"><div><b>${esc(c.title)}</b> <span class="badge">${esc(c.module || "Code 95")}</span><br><small style="color:var(--muted);">Nächster Termin: ${esc(c.next_date || "auf Anfrage")}</small></div><div style="text-align:right;"><b>${c.price_eur ? eur(c.price_eur) : "auf Anfrage"}</b></div></div>`).join("")}</div></div>`
+        : "";
+
+      const mediaHtml = (p.video_url || (Array.isArray(p.gallery_urls) && p.gallery_urls.length))
+        ? `<div class="panel"><div class="sec-kicker">Einblicke &amp; Medien</div>${Array.isArray(p.gallery_urls) && p.gallery_urls.length ? `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin-bottom:10px;">${p.gallery_urls.map((u) => `<img src="${esc(u)}" alt="${esc(s.name)}" style="width:100%;height:110px;object-fit:cover;border-radius:10px;" />`).join("")}</div>` : ""}${p.video_url ? `<a class="btn btn-soft btn-sm" href="${esc(p.video_url)}" target="_blank" rel="noopener">Vorstellungsvideo ansehen &rarr;</a>` : ""}</div>`
+        : "";
+
+      main.innerHTML = `
+        <div class="page-hero">
+          <div class="container">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:18px;">
+              <div>
+                <div style="display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+                  ${planBadge}
+                  ${p.has_female_instructor ? '<span class="badge-female">Fahrlehrerin im Team</span>' : ""}
+                  <span class="tag">${esc(s.bundeslandName || s.bl)}</span>
+                </div>
+                <h1>${esc(s.name)}</h1>
+                <p class="lead">${esc([s.street, [s.zip, s.city].filter(Boolean).join(" "), s.district].filter(Boolean).join(" · "))}</p>
+                ${campaignsHtml}
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:10px;width:min(100%,460px);">
+                <a class="btn btn-soft" href="/platz-alarm.html?schule=${encodeURIComponent(s.id)}">Auf Warteliste</a>
+                <button class="btn btn-coral" type="button" id="profAskBtn" style="white-space:normal;text-align:center;">Platz bei dieser Fahrschule anfragen &rarr;</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <section style="padding-top:30px;">
+          <div class="container">
+            ${s.basicOnly ? `
+              <div class="split-2">
+                <div class="panel">
+                  <div class="sec-kicker">Business Basic · Basis-Kontaktdaten</div>
+                  <h2 style="font-size:1.35rem;margin-bottom:12px;">Kontaktdaten &amp; Verzeichnis-Eintrag</h2>
+                  <p style="color:var(--muted);font-size:0.92rem;margin-bottom:14px;">Für diese Fahrschule sind aktuell nur die öffentlichen Kontaktdaten hinterlegt. Preise, freie Plätze, Team und Kurstermine wurden noch nicht selbst gepflegt.</p>
+                  <div style="font-size:0.92rem;display:grid;gap:8px;">
+                    <div><b>Adresse:</b> ${esc([s.street, [s.zip, s.city].filter(Boolean).join(" ")].filter(Boolean).join(", "))}</div>
+                    ${s.phone ? `<div><b>Telefon:</b> <a href="tel:${esc(s.phone.replace(/[^\d+]/g, ""))}" style="color:var(--primary);">${esc(s.phone)}</a></div>` : ""}
+                    ${s.website ? `<div><b>Webseite:</b> <a href="${esc(s.website)}" target="_blank" rel="noopener" style="color:var(--primary);">${esc(s.website)}</a></div>` : ""}
+                  </div>
+                </div>
+                <div class="panel" style="border:2px solid var(--primary);background:linear-gradient(155deg,#EFF6FF,#FFFFFF);">
+                  <div class="sec-kicker">Für Inhaber dieser Fahrschule</div>
+                  <h2 style="font-size:1.35rem;margin-bottom:10px;">Verkaufen Sie sich selbst — Ihr Profil ist schon bereit!</h2>
+                  <p style="color:var(--muted);font-size:0.9rem;margin-bottom:16px;">Übernehmen Sie dieses Profil mit eigenem Login (Business Pro / Business Ultra): Tragen Sie Preise, Galerie, Video, Filialen, Fahrlehrer, Intensivkurse &amp; Code 95 selbst ein und erhalten Sie monatliche Shortlist-Auswertungen.</p>
+                  <a class="btn btn-primary" href="/kurs-panel.html?claim=${encodeURIComponent(s.id)}">Profil jetzt übernehmen &amp; selbst bearbeiten &rarr;</a>
+                </div>
+              </div>
+            ` : `
+            <div class="split-2">
+              <div style="display:grid;gap:20px;align-content:start;">
+                <div class="panel">
+                  <div class="sec-kicker">Preise Klasse B &amp; Konditionen</div>
+                  <h2 style="font-size:1.35rem;margin-bottom:14px;">Preise &amp; Verfügbarkeit</h2>
+                  <div class="table-wrap">
+                    <table>
+                      <tbody>
+                        <tr><th>Grundgebühr</th><td><strong>${eur(s.base)}</strong></td></tr>
+                        <tr><th>Fahrstunde (45 Min.)</th><td><strong>${eur(s.lesson)}</strong></td></tr>
+                        <tr><th>Sonderfahrt (Überland / Autobahn / Nacht)</th><td><strong>${eur(s.special)}</strong></td></tr>
+                        <tr><th>Vorstellung Theorie / Praxis</th><td><strong>${(s.theoryExam || s.practiceExam) ? `${eur(s.theoryExam)} / ${eur(s.practiceExam)}` : "auf Anfrage"}</strong></td></tr>
+                        <tr><th>Lernmaterial / App</th><td><strong>${s.material ? eur(s.material) : "–"}</strong></td></tr>
+                        <tr><th>Start möglich in</th><td><strong>${s.partner ? `${s.start} Wochen` : "auf Anfrage"}</strong></td></tr>
+                        <tr><th>Freie Plätze</th><td><strong style="color:${s.slots > 0 ? "var(--emerald)" : "var(--subtle)"};">${s.partner ? (s.slots > 0 ? s.slots + " frei" : "aktuell voll") : "auf Anfrage"}</strong></td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  ${s.pricePackages ? `<p class="form-msg ok" style="margin-top:12px;">${esc(s.pricePackages)}</p>` : ""}
+                  ${p.installment_info ? `<p style="font-size:0.88rem;color:var(--emerald);font-weight:700;margin-top:10px;">Ratenzahlung: ${esc(p.installment_info)}</p>` : ""}
+                  ${s.priceOther ? `<p style="font-size:0.88rem;color:var(--muted);margin-top:10px;"><b>Weitere Klassen:</b> ${esc(s.priceOther)}</p>` : ""}
+
+                  <div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px;">
+                    <a class="btn btn-soft btn-sm" href="/kurs-panel.html?claim=${encodeURIComponent(s.id)}" style="white-space:normal;text-align:center;">Inhaber? Im Fahrschul-Portal bearbeiten &rarr;</a>
+                    <a class="btn btn-soft btn-sm" href="/plaetze.html?schule=${encodeURIComponent(s.name)}">Freie Plätze melden</a>
+                  </div>
+                </div>
+                ${intensiveHtml}
+                ${code95Html}
+              </div>
+
+              <div style="display:grid;gap:20px;align-content:start;">
+                <div class="panel">
+                  <div class="sec-kicker">Klassen &amp; Kontaktdaten</div>
+                  <div class="tags" style="margin-bottom:12px;">
+                    ${(s.classes.length ? s.classes : ["B"]).map((c) => `<span class="tag">${esc(clsName(c))}</span>`).join("")}
+                    ${(s.languages || []).map((l) => `<span class="tag">${esc(l)}</span>`).join("")}
+                    ${(s.extras || []).map((x) => `<span class="tag match">${esc(x)}</span>`).join("")}
+                  </div>
+                  <p style="color:var(--muted);font-size:0.9rem;margin-bottom:10px;">${esc(s.about || "Fahrschul-Eintrag im bundesweiten Verzeichnis von Fahrschulescope.")}</p>
+                  <div style="font-size:0.88rem;display:grid;gap:4px;">
+                    ${s.phone ? `<div><b>Telefon:</b> <a href="tel:${esc(s.phone.replace(/[^\d+]/g, ""))}" style="color:var(--primary);">${esc(s.phone)}</a></div>` : ""}
+                    ${s.website ? `<div><b>Webseite:</b> <a href="${esc(s.website)}" target="_blank" rel="noopener" style="color:var(--primary);">${esc(s.website)}</a></div>` : ""}
+                    ${s.hours ? `<div><b>Bürozeiten:</b> ${esc(s.hours)}</div>` : ""}
+                  </div>
+                </div>
+
+                ${s.termine && s.termine.length ? `
+                  <div class="panel" style="background:var(--emerald-soft);border-color:rgba(5,150,105,0.25);">
+                    <div class="sec-kicker" style="color:var(--emerald);">Freie Infogespräch- &amp; Probetermine</div>
+                    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                      ${s.termine.map((t) => `<span class="badge-partner" style="background:#fff;">${esc(fmtSlot(t))}</span>`).join("")}
+                    </div>
+                  </div>
+                ` : ""}
+
+                ${instructorsHtml}
+                ${branchesHtml}
+                ${mediaHtml}
+
+                <div class="panel">
+                  <div class="sec-kicker">Abzeichen für Ihre Webseite</div>
+                  <textarea readonly style="width:100%;height:60px;padding:8px;border-radius:10px;border:1px solid var(--line);font-family:ui-monospace,Menlo,monospace;font-size:0.74rem;background:var(--bg);">${esc(badgeCode)}</textarea>
+                </div>
+              </div>
+            </div>
+            `}
+          </div>
+        </section>
+
+        ${nearby.length ? `
+          <section>
+            <div class="container">
+              <div class="sec-head"><div><div class="sec-kicker">Vergleich in der Nähe</div><h2>Weitere Fahrschulen im Umkreis von ${esc(s.city)}</h2></div></div>
+              <div class="school-grid">${nearby.map((n) => renderSchoolCard(n)).join("")}</div>
+            </div>
+          </section>
+        ` : ""}
+      `;
+
+      if (window.FS_I18N && window.FS_I18N.translateElement) window.FS_I18N.translateElement(main);
+      document.getElementById("profAskBtn").addEventListener("click", () => window.FS.openSingleQuote(s.id));
+    });
+  </script>
+</body>
+</html>

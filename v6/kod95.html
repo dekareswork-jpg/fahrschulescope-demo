@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <script>window.__FS_PREVIEW_DATE__="2026-12-09"</script><script src="/preview-shim.js"></script>
+  <meta charset="utf-8" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Code 95 Kurse &amp; IHK-Prüfungen finden — Fahrschulescope</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/app.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/fahrschulescope-demo/v6/wegweiser.css" />
+<script>
+(function () {
+  var PAGES = ["index.html","suche.html","fahrschule.html","kurs.html","kosten.html","klassen.html","fahrschulen.html","fuehrerschein.html","platz-alarm.html","kod95.html"], PREFIX = "/fahrschulescope-demo/v6/";
+  function fix(root) {
+    (root.querySelectorAll ? root.querySelectorAll("a[href]") : []).forEach(function (a) {
+      var u = new URL(a.getAttribute("href"), location.origin + "/");
+      if (u.origin !== location.origin || u.pathname.indexOf(PREFIX) === 0) return;
+      var p = u.pathname === "/" ? "index.html" : u.pathname.replace(/^\//, "");
+      if (PAGES.indexOf(p) !== -1) a.setAttribute("href", PREFIX + p + u.search + u.hash);
+    });
+  }
+  new MutationObserver(function (ms) { ms.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.nodeType === 1) { fix(n); if (n.matches && n.matches("a[href]")) fix(n.parentNode); } }); }); })
+    .observe(document.documentElement, { childList: true, subtree: true });
+  document.addEventListener("DOMContentLoaded", function () { fix(document); });
+})();
+</script>
+</head>
+<body>
+  <header id="siteHeader"></header>
+
+  <main>
+    <div class="page-hero">
+      <div class="container">
+        <div class="sec-kicker">Berufskraftfahrer-Qualifikation · BKrFQG</div>
+        <h1>Code 95 Kurse &amp; IHK-Prüfungen in deiner Nähe</h1>
+        <p class="lead">Finde anerkannte 5-Module-Weiterbildungen (35 Std.), beschleunigte Grundqualifikation (140 Std.) und C/CE oder D/DE Kombi-Pakete deutschlandweit.</p>
+
+        <form id="c95FilterForm" class="command-card" style="margin-top:20px;">
+          <div class="command-grid">
+            <div class="field">
+              <label for="f95City">Stadt oder PLZ</label>
+              <input id="f95City" placeholder="z. B. Leverkusen, Duisburg, Berlin..." />
+            </div>
+            <div class="field">
+              <label for="f95Cat">Kategorie</label>
+              <select id="f95Cat">
+                <option value="">Alle Code 95 Angebote</option>
+                <option value="Weiterbildung (5 Module)">Weiterbildung (5 Module · 35 Std.)</option>
+                <option value="Grundqualifikation">Beschleunigte Grundqualifikation</option>
+                <option value="IHK Prüfung">IHK Prüfungsvorbereitung</option>
+                <option value="C/CE + Code 95 Paket">C/CE + Code 95 Kombi-Paket</option>
+                <option value="D/DE Bus + Code 95">D/DE Bus + Code 95</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f95Lang">Unterrichtssprache</label>
+              <input id="f95Lang" placeholder="z. B. Deutsch, Türkisch" />
+            </div>
+            <button class="btn btn-primary" type="submit">Kurse finden</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <section style="padding-top:28px;">
+      <div class="container">
+        <div class="results-bar">
+          <strong id="c95Count">Lade Code 95 Angebote…</strong>
+          <a class="btn btn-soft btn-sm" href="/kurs-panel.html">Für Fahrschulen: Code 95 Termin eintragen &rarr;</a>
+        </div>
+        <div class="school-grid" id="c95Grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter"></footer>
+  <script src="/js/data.js"></script>
+  <script src="/js/i18n.js"></script>
+  <script src="/js/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const { esc, eur } = window.FS;
+
+      async function loadOffers() {
+        const p = new URLSearchParams();
+        const c = document.getElementById("f95City").value.trim();
+        const cat = document.getElementById("f95Cat").value;
+        const l = document.getElementById("f95Lang").value.trim();
+        if (c) p.set("city", c);
+        if (cat) p.set("category", cat);
+        if (l) p.set("lang", l);
+        const res = await fetch("/api/code95?" + p.toString()).then((r) => r.json()).catch(() => ({ offers: [] }));
+        const list = res.offers || [];
+        document.getElementById("c95Count").textContent = `${list.length} Code 95 Kurse & Prüfungstermine gefunden`;
+        document.getElementById("c95Grid").innerHTML = list.length ? list.map((o) => `
+          <article class="school-card ${o.featured ? "is-featured" : ""}">
+            <div class="sc-top-zone">
+              <div class="sc-meta-row">
+                <span class="sc-dist">${esc(o.zip)} ${esc(o.city)} · ${esc(o.bl)}</span>
+                <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                  ${o.featured ? '<span class="badge-featured">&#9733; Empfohlen</span>' : ""}
+                  <span class="slot-badge">${o.seats ? `${o.seats} Plätze` : "Auf Anfrage"}</span>
+                </div>
+              </div>
+              <div>
+                <div class="school-title">${o.schoolId ? `<a href="/kurs.html?id=${encodeURIComponent(o.schoolId)}">${esc(o.title)}</a>` : esc(o.title)}</div>
+                <div class="sc-focus">${esc(o.providerName)} · ${esc(o.category)}</div>
+                <p style="font-size:0.84rem;color:var(--muted);margin-top:6px;">${esc(o.description)}</p>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <span class="tag">Start: ${esc(o.nextDate || "Flexibel")}</span>
+                <span class="tag">${o.durationDays} Tage</span>
+                ${(o.languages || []).map((x) => `<span class="tag match">${esc(x)}</span>`).join("")}
+              </div>
+            </div>
+            <div class="sc-bot-zone">
+              <div>
+                <div class="sc-price-main"><strong>${o.priceEur ? eur(o.priceEur) : "Preis folgt"}</strong></div>
+                <div class="sc-price-sub">${esc(o.phone || o.email || "Direkt anfragbar")}</div>
+              </div>
+              <div class="sc-bot-btns">
+                ${o.schoolId
+                  ? `<button type="button" class="btn btn-coral btn-sm" onclick="window.FS.openSingleQuote('${esc(o.schoolId)}')">Platz anfragen &rarr;</button>`
+                  : `<a class="btn btn-coral btn-sm" href="/service-center.html">Beratung anfragen &rarr;</a>`}
+              </div>
+            </div>
+          </article>
+        `).join("") : `<div class="panel" style="grid-column:1/-1;">Keine passenden Code 95 Angebote gefunden. Passe die Filter an oder nutze unser Service Center.</div>`;
+      }
+
+      document.getElementById("c95FilterForm").addEventListener("submit", (e) => { e.preventDefault(); loadOffers(); });
+      loadOffers();
+    });
+  </script>
+</body>
+</html>

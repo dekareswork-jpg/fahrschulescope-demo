@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <script>window.__FS_PREVIEW_DATE__="2026-12-09"</script><script src="/preview-shim.js"></script>
+  <meta charset="utf-8" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fahrschulen in deiner Stadt — Vergleich &amp; Preise | Fahrschulescope</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/app.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/fahrschulescope-demo/v6/wegweiser.css" />
+<script>
+(function () {
+  var PAGES = ["index.html","suche.html","fahrschule.html","kurs.html","kosten.html","klassen.html","fahrschulen.html","fuehrerschein.html","platz-alarm.html","kod95.html"], PREFIX = "/fahrschulescope-demo/v6/";
+  function fix(root) {
+    (root.querySelectorAll ? root.querySelectorAll("a[href]") : []).forEach(function (a) {
+      var u = new URL(a.getAttribute("href"), location.origin + "/");
+      if (u.origin !== location.origin || u.pathname.indexOf(PREFIX) === 0) return;
+      var p = u.pathname === "/" ? "index.html" : u.pathname.replace(/^\//, "");
+      if (PAGES.indexOf(p) !== -1) a.setAttribute("href", PREFIX + p + u.search + u.hash);
+    });
+  }
+  new MutationObserver(function (ms) { ms.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.nodeType === 1) { fix(n); if (n.matches && n.matches("a[href]")) fix(n.parentNode); } }); }); })
+    .observe(document.documentElement, { childList: true, subtree: true });
+  document.addEventListener("DOMContentLoaded", function () { fix(document); });
+})();
+</script>
+</head>
+<body>
+  <header id="siteHeader"></header>
+
+  <main>
+    <div class="page-hero">
+      <div class="container">
+        <div class="sec-kicker" id="cityKicker">Stadt-Übersicht</div>
+        <h1 id="cityTitle">Fahrschule in deiner Stadt</h1>
+        <p class="lead">Vergleichen, bis zu 3 auswählen und gleichzeitig anfragen. Kostenlos und ohne Anmeldung.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;" id="cityFilters">
+          <button type="button" class="pill-btn active" data-cf="">Alle</button>
+          <button type="button" class="pill-btn" data-cf="B197">Automatik B197</button>
+          <button type="button" class="pill-btn" data-cf="BF17">BF17</button>
+          <button type="button" class="pill-btn" data-cf="A">Motorrad</button>
+          <a class="pill-btn" id="cityAlarmLink" href="/platz-alarm.html" style="background:var(--coral-soft);color:#C2410C;border-color:rgba(249,115,22,0.3);">Freie Plätze: Platz-Alarm</a>
+          <a class="pill-btn" id="cityGuideLink" href="/fuehrerschein.html">Erste Hilfe &amp; Amt &rarr;</a>
+        </div>
+      </div>
+    </div>
+
+    <section style="padding-top:28px;">
+      <div class="container">
+        <div class="school-grid" id="cityGrid"></div>
+        <div style="text-align:center;margin-top:22px;" id="cityMoreWrap" hidden>
+          <button class="btn btn-soft" type="button" id="cityMoreBtn">Alle Fahrschulen anzeigen</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter"></footer>
+
+  <script src="/js/data.js"></script>
+  <script src="/js/i18n.js"></script>
+  <script src="/js/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      const { esc, renderSchoolCard, rememberSchools } = window.FS;
+      const city = new URLSearchParams(location.search).get("stadt") || "Aachen";
+      document.title = `Fahrschule in ${city} — Vergleich & Preise | Fahrschulescope`;
+      document.getElementById("cityTitle").innerHTML = `Fahrschule in <span class="grad">${esc(city)}</span>`;
+      document.getElementById("cityAlarmLink").href = `/platz-alarm.html?stadt=${encodeURIComponent(city)}`;
+      document.getElementById("cityGuideLink").href = `/fuehrerschein.html?stadt=${encodeURIComponent(city)}`;
+
+      let clsFilter = "";
+      let limit = 18;
+
+      async function loadCity() {
+        const p = new URLSearchParams({ stadt: city, umkreis: "15", limit: String(limit) });
+        if (clsFilter) p.set("klasse", clsFilter);
+        const res = await fetch("/api/schools?" + p.toString()).then((r) => r.json());
+        if (!res.ok) return;
+
+        const list = res.schools || [];
+        rememberSchools(list);
+        document.getElementById("cityKicker").textContent = `${res.total} Fahrschulen im Umkreis von ${city}`;
+
+        document.getElementById("cityGrid").innerHTML = list.length
+          ? list.map((s) => renderSchoolCard(s, clsFilter)).join("")
+          : '<div class="panel" style="grid-column:1/-1;text-align:center;">Keine Fahrschule mit diesem Filter in der Nähe.</div>';
+
+        const mw = document.getElementById("cityMoreWrap");
+        mw.hidden = list.length >= res.total;
+        document.getElementById("cityMoreBtn").textContent = `Alle ${res.total} Fahrschulen anzeigen`;
+      }
+
+      document.querySelectorAll("[data-cf]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          clsFilter = btn.getAttribute("data-cf");
+          document.querySelectorAll("[data-cf]").forEach((b) => b.classList.toggle("active", b === btn));
+          limit = 18;
+          loadCity();
+        });
+      });
+      document.getElementById("cityMoreBtn").addEventListener("click", () => { limit = 200; loadCity(); });
+      document.addEventListener("fs:selection-changed", loadCity);
+      loadCity();
+    });
+  </script>
+</body>
+</html>

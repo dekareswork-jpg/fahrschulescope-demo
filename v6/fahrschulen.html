@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <script>window.__FS_PREVIEW_DATE__="2026-12-09"</script><script src="/preview-shim.js"></script>
+  <meta charset="utf-8" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Für Fahrschulen: Business Basic, Pro &amp; Ultra — Fahrschulescope</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/app.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/fahrschulescope-demo/v6/wegweiser.css" />
+<script>
+(function () {
+  var PAGES = ["index.html","suche.html","fahrschule.html","kurs.html","kosten.html","klassen.html","fahrschulen.html","fuehrerschein.html","platz-alarm.html","kod95.html"], PREFIX = "/fahrschulescope-demo/v6/";
+  function fix(root) {
+    (root.querySelectorAll ? root.querySelectorAll("a[href]") : []).forEach(function (a) {
+      var u = new URL(a.getAttribute("href"), location.origin + "/");
+      if (u.origin !== location.origin || u.pathname.indexOf(PREFIX) === 0) return;
+      var p = u.pathname === "/" ? "index.html" : u.pathname.replace(/^\//, "");
+      if (PAGES.indexOf(p) !== -1) a.setAttribute("href", PREFIX + p + u.search + u.hash);
+    });
+  }
+  new MutationObserver(function (ms) { ms.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.nodeType === 1) { fix(n); if (n.matches && n.matches("a[href]")) fix(n.parentNode); } }); }); })
+    .observe(document.documentElement, { childList: true, subtree: true });
+  document.addEventListener("DOMContentLoaded", function () { fix(document); });
+})();
+</script>
+</head>
+<body>
+  <header id="siteHeader"></header>
+
+  <main>
+    <div class="page-hero">
+      <div class="container">
+        <div class="sec-kicker">Für Fahrschulen in ganz Deutschland</div>
+        <h1>Selbst verkaufen statt nur gelistet sein.</h1>
+        <p class="lead">Ihre Fahrschule hat bereits eine Seite — mit Business Pro &amp; Business Ultra pflegen Sie Preise, Galerie, Video, Team, Intensivkurse &amp; Code 95 selbst, erhalten monatliche Shortlist-Reports und zahlen Erfolgsprovision erst bei unterschriebenem Vertrag.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
+          <a class="btn btn-coral" href="/kurs-panel.html">Direkt einloggen / Profil sofort übernehmen &rarr;</a>
+          <a class="btn btn-soft" href="#anmelden">Klassisches Antragsformular ausfüllen</a>
+        </div>
+      </div>
+    </div>
+
+    <section style="padding-top:34px;">
+      <div class="container">
+        <div class="pricing-grid-3">
+          <div class="plan-card">
+            <div>
+              <div class="sec-kicker">Basis-Sichtbarkeit</div>
+              <h2 style="font-size:1.45rem;">Business Basic</h2>
+              <div class="plan-price" style="margin:10px 0;">0 € <small>/ Monat</small></div>
+              <p class="plan-sub" style="color:var(--muted);font-size:0.88rem;margin-bottom:14px;">Reiner Verzeichniseintrag mit Name &amp; Kontaktdaten — keine Selbstbearbeitung.</p>
+              <ul class="plan-list">
+                <li>&#10003; Öffentliche Seite mit Name &amp; Basis-Kontakt</li>
+                <li>&#8212; Keine Preis-, Team- oder Galeriefelder</li>
+                <li>&#8212; Keine Shortlist-Statistiken</li>
+                <li>&#8212; Anfragen nur über Warteschlange</li>
+              </ul>
+            </div>
+            <a class="btn btn-soft" href="/kurs-panel.html">Eintrag prüfen &rarr;</a>
+          </div>
+
+          <div class="plan-card is-popular">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span class="sec-kicker" style="margin:0;">Beliebt · Self-Service</span>
+                <span class="badge-partner">8 % Vertragsprovision</span>
+              </div>
+              <h2 style="font-size:1.45rem;margin-top:6px;">Business Pro</h2>
+              <div class="plan-price" style="margin:10px 0;">49 € <small>/ Monat (3 Mon.: 129 €)</small></div>
+              <p class="plan-sub" style="color:var(--muted);font-size:0.88rem;margin-bottom:14px;">Eigenes Fahrschul-Login: alle Inhalte selbst gestalten &amp; monatliche Auswertungen abrufen.</p>
+              <ul class="plan-list">
+                <li>&#10003; Eigenes Login &amp; Self-Service-Portal</li>
+                <li>&#10003; Galerie, Video, Filialen, Fahrlehrer &amp; Fahrlehrerinnen</li>
+                <li>&#10003; Preise, Aktionen, Intensivkurse &amp; Code 95 Termine</li>
+                <li>&#10003; Monats-Reports: Shortlist Rang 1 / 2 / 3 &amp; Anfragen</li>
+                <li>&#10003; Provision nur bei unterschriebenem Vertrag</li>
+              </ul>
+            </div>
+            <a class="btn btn-primary" href="/kurs-panel.html?plan=business_pro">Business Pro aktivieren &rarr;</a>
+          </div>
+
+          <div class="plan-card is-ultra">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span class="badge-featured">&#9733; Top-Platzierung</span>
+                <span class="badge-ultra">Empfohlen</span>
+              </div>
+              <h2 style="font-size:1.45rem;margin-top:8px;color:#fff;">Business Ultra</h2>
+              <div class="plan-price" style="margin:10px 0;color:#fff;">99 € <small>/ Monat (3 Mon.: 259 €)</small></div>
+              <p class="plan-sub" style="font-size:0.88rem;margin-bottom:14px;">System-Priorität &amp; lokale Werbung: erscheinen Sie z. B. in Leverkusen als Erstes.</p>
+              <ul class="plan-list">
+                <li>&#10003; Alle Funktionen aus Business Pro inklusive</li>
+                <li>&#10003; Top-Platzierung „Empfohlen · Gesponsert“ in Wunschstädten</li>
+                <li>&#10003; Bevorzugte Nennung durch KI-Assistent &amp; Berater</li>
+                <li>&#10003; Zusätzliche lokale Stadt-Werbekampagnen möglich</li>
+                <li>&#10003; Provision nur bei unterschriebenem Vertrag</li>
+              </ul>
+            </div>
+            <a class="btn btn-coral" href="/kurs-panel.html?plan=business_ultra">Business Ultra starten &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5-Step Registration Form (matching fahrschulen.html #schoolForm) -->
+    <section id="anmelden">
+      <div class="container" style="max-width:860px;">
+        <div class="panel">
+          <div class="sec-kicker">Partner-Anmeldung</div>
+          <h2 style="font-size:1.65rem;margin-bottom:8px;">Ihre Fahrschule eintragen</h2>
+          <p style="color:var(--muted);margin-bottom:18px;">Nach kurzer Prüfung schalten wir Ihr Profil inkl. 3 Gratis-Anfragen im Cockpit frei.</p>
+
+          <div class="form-steps" id="b2bSteps"><span class="on"></span><span></span><span></span><span></span><span></span></div>
+
+          <form id="schoolForm" data-step="0" novalidate>
+            <input type="hidden" name="type" value="fahrschule" />
+            <input type="hidden" name="school_ref" id="sRef" />
+            <div class="hp" aria-hidden="true"><label>Website<input name="website_hp" tabindex="-1" autocomplete="off" /></label></div>
+
+            <div class="step-pane" style="display:grid;gap:12px;">
+              <h3>1 · Ihre Fahrschule</h3>
+              <div class="field"><label for="sName">Name der Fahrschule *</label><input id="sName" name="school_name" required placeholder="z. B. Fahrschule Rheinfahrt" /></div>
+              <div class="grid-2">
+                <div class="field"><label for="sStreet">Straße und Hausnummer *</label><input id="sStreet" name="street" required /></div>
+                <div class="grid-2">
+                  <div class="field"><label for="sZip">PLZ *</label><input id="sZip" name="zip" required maxlength="5" inputmode="numeric" /></div>
+                  <div class="field"><label for="sCity">Stadt *</label><input id="sCity" name="city" required /></div>
+                </div>
+              </div>
+              <div class="grid-2">
+                <div class="field"><label for="sDistrict">Stadtteil</label><input id="sDistrict" name="district" /></div>
+                <div class="field"><label for="sBranches">Weitere Filialen</label><input id="sBranches" name="branches" placeholder="Falls vorhanden" /></div>
+              </div>
+              <div class="grid-2">
+                <div class="field"><label for="sContact">Ansprechpartner *</label><input id="sContact" name="contact" required /></div>
+                <div class="field"><label for="sPhone">Telefon *</label><input id="sPhone" name="phone" type="tel" required /></div>
+              </div>
+              <div class="grid-2">
+                <div class="field"><label for="sMail">E-Mail für Anfragen *</label><input id="sMail" name="email" type="email" required /></div>
+                <div class="field"><label for="sWeb">Webseite</label><input id="sWeb" name="homepage" type="url" placeholder="https://" /></div>
+              </div>
+            </div>
+
+            <div class="step-pane" hidden style="display:grid;gap:14px;">
+              <h3>2 · Klassen &amp; Leistungen</h3>
+              <div><label style="font-size:0.78rem;font-weight:700;color:var(--subtle);display:block;margin-bottom:8px;">FÜHRERSCHEINKLASSEN</label><div class="checkgrid" id="sClasses"></div></div>
+              <div><label style="font-size:0.78rem;font-weight:700;color:var(--subtle);display:block;margin-bottom:8px;">UNTERRICHTSSPRACHEN</label><div class="checkgrid" id="sLangs"></div></div>
+              <div><label style="font-size:0.78rem;font-weight:700;color:var(--subtle);display:block;margin-bottom:8px;">EXTRAS</label>
+                <div class="checkgrid">
+                  <label class="check-pill"><input type="checkbox" name="extras[]" value="Automatik-Fahrzeuge" checked /> Automatik-Fahrzeuge</label>
+                  <label class="check-pill"><input type="checkbox" name="extras[]" value="Fahrsimulator" /> Fahrsimulator</label>
+                  <label class="check-pill"><input type="checkbox" name="extras[]" value="Online-Theorie" /> Online-Theorie</label>
+                  <label class="check-pill"><input type="checkbox" name="extras[]" value="Intensivkurse / Ferienkurse" /> Intensivkurse</label>
+                  <label class="check-pill"><input type="checkbox" name="extras[]" value="Ratenzahlung" /> Ratenzahlung</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="step-pane" hidden style="display:grid;gap:12px;">
+              <h3>3 · Preise Klasse B (freiwillig)</h3>
+              <div class="grid-3">
+                <div class="field"><label for="pBase">Grundgebühr (€)</label><input id="pBase" name="price_base" type="number" placeholder="400" /></div>
+                <div class="field"><label for="pLesson">Fahrstunde 45 Min. (€)</label><input id="pLesson" name="price_lesson" type="number" placeholder="62" /></div>
+                <div class="field"><label for="pSpecial">Sonderfahrt (€)</label><input id="pSpecial" name="price_special" type="number" placeholder="78" /></div>
+              </div>
+              <div class="grid-3">
+                <div class="field"><label for="pTheory">Vorstellung Theorie (€)</label><input id="pTheory" name="price_exam_theory" type="number" /></div>
+                <div class="field"><label for="pPractice">Vorstellung Praxis (€)</label><input id="pPractice" name="price_exam_practice" type="number" /></div>
+                <div class="field"><label for="pMaterial">Lernmaterial / App (€)</label><input id="pMaterial" name="price_material" type="number" /></div>
+              </div>
+              <div class="grid-2">
+                <div class="field"><label for="pOther">Preise weiterer Klassen</label><input id="pOther" name="price_other" /></div>
+                <div class="field"><label for="pPackages">Rabatte / Besonderheiten</label><input id="pPackages" name="price_packages" /></div>
+              </div>
+            </div>
+
+            <div class="step-pane" hidden style="display:grid;gap:12px;">
+              <h3>4 · Freie Plätze</h3>
+              <div class="grid-3">
+                <div class="field"><label for="cSlots">Freie Plätze jetzt *</label><input id="cSlots" name="slots" type="number" min="0" required value="5" /></div>
+                <div class="field"><label for="cStart">Start möglich in *</label>
+                  <select id="cStart" name="start_weeks" required><option value="1">sofort / 1 Woche</option><option value="2">2 Wochen</option><option value="4">ca. 4 Wochen</option><option value="8">ca. 2 Monaten</option></select>
+                </div>
+                <div class="field"><label for="cTeachers">Anzahl Fahrlehrer</label><input id="cTeachers" name="teachers" type="number" min="1" value="4" /></div>
+              </div>
+              <div class="field"><label for="cHours">Bürozeiten / Theorie</label><input id="cHours" name="hours" placeholder="Mo–Fr 16–19 Uhr" /></div>
+              <div class="field"><label for="cAbout">Kurzbeschreibung</label><textarea id="cAbout" name="about" maxlength="500"></textarea></div>
+            </div>
+
+            <div class="step-pane" hidden style="display:grid;gap:12px;">
+              <h3>5 · Tarif, Login-Passwort &amp; Bestätigung</h3>
+              <div class="field"><label for="sPlan">Gewünschtes Business-Paket *</label>
+                <select id="sPlan" name="plan" required>
+                  <option value="business_pro">Business Pro – 49 € / Monat (Self-Service + Reports + 8 % Vertragsprovision)</option>
+                  <option value="business_ultra">Business Ultra – 99 € / Monat (inkl. Top-Platzierung &amp; Stadt-Empfehlung)</option>
+                  <option value="business_basic">Business Basic – 0 € (nur Basis-Kontaktdaten)</option>
+                </select>
+              </div>
+              <div class="field"><label for="sPass">Passwort für Ihr Fahrschul-Login (optional, mind. 6 Zeichen)</label><input id="sPass" name="password" type="password" minlength="6" placeholder="Für direkten Zugang zum Business-Portal" /></div>
+              <label style="display:flex;gap:8px;align-items:flex-start;font-size:0.86rem;color:var(--muted);cursor:pointer;">
+                <input type="checkbox" name="agree_terms" required style="margin-top:4px;accent-color:var(--primary);" />
+                <span>Ich akzeptiere die <a href="/teilnahmebedingungen.html" target="_blank" style="text-decoration:underline;">Teilnahmebedingungen</a> und <a href="/datenschutz.html" target="_blank" style="text-decoration:underline;">Datenschutzhinweise</a>.</span>
+              </label>
+            </div>
+
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line);">
+              <button class="btn btn-soft" type="button" id="bPrev" hidden>&larr; Zurück</button>
+              <div style="margin-left:auto;display:flex;gap:10px;flex-wrap:wrap;">
+                <button class="btn btn-primary" type="button" id="bNext">Weiter &rarr;</button>
+                <button class="btn btn-coral" type="submit" id="bSubmit" hidden style="white-space:normal;text-align:center;">Anmeldung absenden</button>
+              </div>
+            </div>
+            <div class="form-msg" id="schoolMsg" hidden></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter"></footer>
+
+  <script src="/js/data.js"></script>
+  <script src="/js/i18n.js"></script>
+  <script src="/js/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const { DATA, esc, sendForm, showMsg } = window.FS;
+      document.getElementById("sClasses").innerHTML = DATA.classes.map((c) =>
+        `<label class="check-pill"><input type="checkbox" name="classes[]" value="${esc(c.id)}" ${c.id === "B" || c.id === "B197" ? "checked" : ""} /> ${esc(c.name)}</label>`
+      ).join("");
+      document.getElementById("sLangs").innerHTML = DATA.languages.map((l) =>
+        `<label class="check-pill"><input type="checkbox" name="languages[]" value="${esc(l)}" ${l === "Deutsch" ? "checked" : ""} /> ${esc(l)}</label>`
+      ).join("");
+
+      const qp = new URLSearchParams(location.search);
+      if (qp.get("profil")) document.getElementById("sName").value = qp.get("profil");
+      if (qp.get("id")) document.getElementById("sRef").value = qp.get("id");
+
+      document.getElementById("sZip").addEventListener("input", async (e) => {
+        const v = e.target.value.replace(/\D/g, "").slice(0, 5);
+        if (v.length === 5) {
+          const r = await fetch("/api/geo/plz?zip=" + v).then((x) => x.json()).catch(() => ({}));
+          if (r.ok && r.city) document.getElementById("sCity").value = r.city;
+        }
+      });
+
+      const form = document.getElementById("schoolForm");
+      const panes = [...form.querySelectorAll(".step-pane")];
+      const dots = [...document.querySelectorAll("#b2bSteps span")];
+      const prev = document.getElementById("bPrev");
+      const next = document.getElementById("bNext");
+      const sub = document.getElementById("bSubmit");
+      const msg = document.getElementById("schoolMsg");
+      let step = 0;
+
+      function sync(i) {
+        step = i;
+        panes.forEach((p, idx) => { p.hidden = idx !== i; });
+        dots.forEach((d, idx) => d.classList.toggle("on", idx <= i));
+        prev.hidden = i === 0;
+        next.hidden = i === panes.length - 1;
+        sub.hidden = i !== panes.length - 1;
+      }
+      prev.addEventListener("click", () => sync(Math.max(0, step - 1)));
+      next.addEventListener("click", () => {
+        const bad = [...panes[step].querySelectorAll("[required]")].filter((el) => !String(el.value).trim());
+        if (bad.length) { showMsg(msg, "err", "Bitte Pflichtfelder ausfüllen."); bad[0].focus(); return; }
+        msg.hidden = true;
+        sync(Math.min(panes.length - 1, step + 1));
+      });
+      sendForm(form, msg, "✓ Vielen Dank! Ihre Anmeldung ist eingegangen. Nach kurzer Prüfung im Cockpit wird Ihr Partnerprofil freigeschaltet.", { ok: () => sync(0) });
+      sync(0);
+    });
+  </script>
+</body>
+</html>

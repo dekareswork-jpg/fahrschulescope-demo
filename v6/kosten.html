@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <script>window.__FS_PREVIEW_DATE__="2026-12-09"</script><script src="/preview-shim.js"></script>
+  <meta charset="utf-8" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Führerschein Kostenrechner Klasse B (2026) — Fahrschulescope</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/app.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/fahrschulescope-demo/v6/wegweiser.css" />
+<script>
+(function () {
+  var PAGES = ["index.html","suche.html","fahrschule.html","kurs.html","kosten.html","klassen.html","fahrschulen.html","fuehrerschein.html","platz-alarm.html","kod95.html"], PREFIX = "/fahrschulescope-demo/v6/";
+  function fix(root) {
+    (root.querySelectorAll ? root.querySelectorAll("a[href]") : []).forEach(function (a) {
+      var u = new URL(a.getAttribute("href"), location.origin + "/");
+      if (u.origin !== location.origin || u.pathname.indexOf(PREFIX) === 0) return;
+      var p = u.pathname === "/" ? "index.html" : u.pathname.replace(/^\//, "");
+      if (PAGES.indexOf(p) !== -1) a.setAttribute("href", PREFIX + p + u.search + u.hash);
+    });
+  }
+  new MutationObserver(function (ms) { ms.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.nodeType === 1) { fix(n); if (n.matches && n.matches("a[href]")) fix(n.parentNode); } }); }); })
+    .observe(document.documentElement, { childList: true, subtree: true });
+  document.addEventListener("DOMContentLoaded", function () { fix(document); });
+})();
+</script>
+</head>
+<body>
+  <header id="siteHeader"></header>
+
+  <main>
+    <div class="page-hero">
+      <div class="container">
+        <div class="sec-kicker">Kostenrechner Klasse B</div>
+        <h1>Was kostet dein Führerschein Klasse B?</h1>
+        <p class="lead">Schieb die Regler und sieh sofort, womit du rechnen musst – inkl. der 12 gesetzlichen Pflicht-Sonderfahrten (Stand 2026).</p>
+      </div>
+    </div>
+
+    <section style="padding-top:34px;">
+      <div class="container">
+        <div class="split-2">
+          <div class="panel">
+            <div class="slider-row">
+              <div class="slider-top"><span>Grundgebühr</span><output id="oBase"></output></div>
+              <input id="cBase" type="range" min="200" max="700" step="10" value="400" />
+            </div>
+            <div class="slider-row">
+              <div class="slider-top"><span>Preis pro Fahrstunde (45 Min.)</span><output id="oLesson"></output></div>
+              <input id="cLesson" type="range" min="45" max="90" step="1" value="62" />
+            </div>
+            <div class="slider-row">
+              <div class="slider-top"><span>Anzahl normale Fahrstunden</span><output id="oCount"></output></div>
+              <input id="cCount" type="range" min="10" max="50" step="1" value="25" />
+            </div>
+            <div class="slider-row">
+              <div class="slider-top"><span>Preis pro Sonderfahrt (12 Pflichtfahrten)</span><output id="oSpecial"></output></div>
+              <input id="cSpecial" type="range" min="55" max="110" step="1" value="78" />
+            </div>
+            <div class="slider-row">
+              <div class="slider-top"><span>Prüfungsgebühren TÜV/DEKRA + Vorstellung</span><output id="oExam"></output></div>
+              <input id="cExam" type="range" min="150" max="600" step="10" value="350" />
+            </div>
+            <p style="font-size:0.84rem;color:var(--subtle);margin-top:10px;">
+              Hinweis: 12 Sonderfahrten sind Pflicht (5 Überland, 4 Autobahn, 3 Nachtfahrten). Hinzu kommen ca. 100–130 € für Sehtest, Erste Hilfe, Passfoto, Antrag und Lernmaterial.
+            </p>
+          </div>
+
+          <div class="panel" style="display:flex;flex-direction:column;justify-content:space-between;gap:16px;">
+            <div>
+              <div class="sec-kicker">Kostenübersicht</div>
+              <h2 style="font-size:1.35rem;margin-bottom:14px;">Aufschlüsselung</h2>
+              <div class="table-wrap">
+                <table>
+                  <tbody id="cLines"></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="total-box" style="margin-top:0;">
+              <div>
+                <small style="color:#94A3B8;display:block;">Geschätzte Gesamtkosten</small>
+                <span style="font-size:0.8rem;color:#CBD5E1;">Beispielrechnung · Echte Preise bei Fahrschulen vergleichen</span>
+              </div>
+              <strong id="cTotal">–</strong>
+            </div>
+            <a class="btn btn-primary" href="/suche.html">Fahrschulen mit Preisen vergleichen &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter"></footer>
+
+  <script src="/js/data.js"></script>
+  <script src="/js/i18n.js"></script>
+  <script src="/js/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const eur = (n) => n.toLocaleString("de-DE") + " €";
+      const ids = ["cBase", "cLesson", "cCount", "cSpecial", "cExam"];
+      function calc() {
+        const b = +document.getElementById("cBase").value;
+        const l = +document.getElementById("cLesson").value;
+        const n = +document.getElementById("cCount").value;
+        const sp = +document.getElementById("cSpecial").value;
+        const ex = +document.getElementById("cExam").value;
+        const total = b + n * l + 12 * sp + ex;
+
+        document.getElementById("oBase").textContent = eur(b);
+        document.getElementById("oLesson").textContent = eur(l);
+        document.getElementById("oCount").textContent = n + " Stunden";
+        document.getElementById("oSpecial").textContent = eur(sp);
+        document.getElementById("oExam").textContent = eur(ex);
+        document.getElementById("cTotal").textContent = eur(total);
+
+        document.getElementById("cLines").innerHTML = `
+          <tr><th>Grundgebühr</th><td style="font-variant-numeric:tabular-nums;">${eur(b)}</td></tr>
+          <tr><th>${n} Übungsstunden à ${eur(l)}</th><td style="font-variant-numeric:tabular-nums;">${eur(n * l)}</td></tr>
+          <tr><th>12 Sonderfahrten à ${eur(sp)}</th><td style="font-variant-numeric:tabular-nums;">${eur(12 * sp)}</td></tr>
+          <tr><th>Prüfungsvorstellung &amp; TÜV/DEKRA</th><td style="font-variant-numeric:tabular-nums;">${eur(ex)}</td></tr>
+        `;
+      }
+      ids.forEach((id) => document.getElementById(id).addEventListener("input", calc));
+      calc();
+    });
+  </script>
+</body>
+</html>

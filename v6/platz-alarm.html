@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <script>window.__FS_PREVIEW_DATE__="2026-12-09"</script><script src="/preview-shim.js"></script>
+  <meta charset="utf-8" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Platz-Alarm: Freie Fahrschul-Plätze finden — Fahrschulescope</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/app.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/fahrschulescope-demo/v6/wegweiser.css" />
+<script>
+(function () {
+  var PAGES = ["index.html","suche.html","fahrschule.html","kurs.html","kosten.html","klassen.html","fahrschulen.html","fuehrerschein.html","platz-alarm.html","kod95.html"], PREFIX = "/fahrschulescope-demo/v6/";
+  function fix(root) {
+    (root.querySelectorAll ? root.querySelectorAll("a[href]") : []).forEach(function (a) {
+      var u = new URL(a.getAttribute("href"), location.origin + "/");
+      if (u.origin !== location.origin || u.pathname.indexOf(PREFIX) === 0) return;
+      var p = u.pathname === "/" ? "index.html" : u.pathname.replace(/^\//, "");
+      if (PAGES.indexOf(p) !== -1) a.setAttribute("href", PREFIX + p + u.search + u.hash);
+    });
+  }
+  new MutationObserver(function (ms) { ms.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.nodeType === 1) { fix(n); if (n.matches && n.matches("a[href]")) fix(n.parentNode); } }); }); })
+    .observe(document.documentElement, { childList: true, subtree: true });
+  document.addEventListener("DOMContentLoaded", function () { fix(document); });
+})();
+</script>
+</head>
+<body>
+  <header id="siteHeader"></header>
+
+  <main>
+    <div class="page-hero">
+      <div class="container">
+        <div class="sec-kicker">Kostenlos &middot; Ganz Deutschland</div>
+        <h1>Platz-Alarm: Wir suchen freie Plätze für dich.</h1>
+        <p class="lead">Trag einmal ein, was du suchst. Wir geben deinen Wunsch an bis zu 3 passende Fahrschulen weiter – oder melden uns per E-Mail, sobald ein Platz frei wird.</p>
+      </div>
+    </div>
+
+    <section style="padding-top:34px;">
+      <div class="container">
+        <div class="split-2">
+          <div class="panel">
+            <h2 style="font-size:1.45rem;margin-bottom:14px;">Wunsch eintragen</h2>
+            <div id="waSchool" hidden style="background:var(--primary-soft);border:1px solid rgba(37,99,235,0.22);border-radius:14px;padding:12px 14px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+              <div><small style="color:var(--primary);font-weight:700;">WARTELISTE FÜR:</small><br><b id="waSchoolName"></b></div>
+              <button type="button" class="btn btn-soft btn-sm" id="waClear">Alle passenden Fahrschulen</button>
+            </div>
+
+            <form id="wishForm" style="display:grid;gap:12px;" novalidate>
+              <input type="hidden" name="type" value="wunsch" />
+              <input type="hidden" name="school_id" id="wSchoolId" value="" />
+              <div class="hp" aria-hidden="true"><label>Website<input name="website_hp" tabindex="-1" autocomplete="off" /></label></div>
+
+              <div class="grid-2">
+                <div class="field"><label for="wZip">Postleitzahl</label><input id="wZip" name="zip" maxlength="5" inputmode="numeric" placeholder="z. B. 47051" /></div>
+                <div class="field"><label for="wCity">Stadt / Ort *</label><input id="wCity" name="city" required value="Duisburg" autocomplete="off" /></div>
+              </div>
+              <div class="grid-2">
+                <div class="field"><label for="wClass">Führerscheinklasse *</label><select id="wClass" name="class" required></select></div>
+                <div class="field"><label for="wRadius">Umkreis</label>
+                  <select id="wRadius" name="radius"><option value="5">5 km</option><option value="10">10 km</option><option value="15" selected>15 km</option><option value="25">25 km</option><option value="50">50 km</option></select>
+                </div>
+              </div>
+              <div class="grid-2">
+                <div class="field"><label for="wGear">Getriebe</label><select id="wGear" name="gear"><option value="Egal">Egal</option><option value="Automatik">Automatik / B197</option><option value="Schaltwagen">Schaltwagen</option></select></div>
+                <div class="field"><label for="wLang">Wunschsprache</label><select id="wLang" name="language"></select></div>
+              </div>
+              <div class="grid-2">
+                <div class="field"><label for="wStart">Startwunsch</label><select id="wStart" name="start"><option value="So schnell wie möglich">So schnell wie möglich</option><option value="In 1–2 Monaten">In 1–2 Monaten</option><option value="In 3–6 Monaten">In 3–6 Monaten</option><option value="Ich informiere mich nur">Ich informiere mich nur</option></select></div>
+                <div class="field"><label for="wAge">Alter *</label><select id="wAge" name="age" required><option value="18–20">18–20</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="21–25">21–25</option><option value="26 oder älter">26 oder älter</option></select></div>
+              </div>
+              <div class="grid-2">
+                <div class="field"><label for="wAntrag">Antragsart</label><select id="wAntrag" name="application_type"><option value="">Bitte wählen</option><option value="Ersterwerb">Ersterwerb (zum ersten Mal)</option><option value="Umschreibung">Umschreibung (Führerscheinwechsel)</option></select></div>
+                <div class="field"><label for="wFirstAid">Erste-Hilfe-Kurs</label><select id="wFirstAid" name="first_aid"><option value="">Bitte wählen</option><option value="Ja, benötigt">Ja, Erste-Hilfe-Kurs benötigt</option><option value="Vorhanden">Nein, Nachweis bereits vorhanden</option></select></div>
+              </div>
+
+              <label id="wParentWrap" hidden style="display:flex;gap:8px;align-items:flex-start;font-size:0.84rem;background:var(--coral-soft);padding:10px 12px;border-radius:12px;cursor:pointer;">
+                <input type="checkbox" id="wParent" name="parent_consent" style="margin-top:3px;accent-color:var(--coral);" />
+                <span>Ich bin unter 16 Jahre alt. Meine Erziehungsberechtigten sind mit der Anfrage einverstanden.</span>
+              </label>
+
+              <div class="grid-2">
+                <div class="field"><label for="wName">Vor- und Nachname *</label><input id="wName" name="name" required placeholder="Dein Name" /></div>
+                <div class="field"><label for="wPhone">Handynummer</label><input id="wPhone" name="phone" type="tel" placeholder="0176..." /></div>
+              </div>
+              <div class="field"><label for="wEmail">E-Mail *</label><input id="wEmail" name="email" type="email" required placeholder="name@mail.de" /></div>
+
+              <label style="display:flex;gap:8px;align-items:flex-start;font-size:0.84rem;color:var(--muted);cursor:pointer;">
+                <input type="checkbox" name="consent" required style="margin-top:4px;accent-color:var(--primary);" />
+                <span>Ich willige ein, dass Fahrschulescope meinen Platz-Alarm an bis zu 3 passende Fahrschulen in der Nähe weitergibt (<a href="/datenschutz.html" target="_blank" style="text-decoration:underline;">Datenschutz</a>). *</span>
+              </label>
+
+              <button class="btn btn-primary" type="submit" style="white-space:normal;text-align:center;">Platz-Alarm kostenlos aktivieren &rarr;</button>
+              <div class="form-msg" id="wishMsg" hidden></div>
+            </form>
+          </div>
+
+          <div class="panel" style="align-self:start;">
+            <div class="sec-kicker">Double-Opt-In Schutz</div>
+            <h2 style="font-size:1.3rem;margin-bottom:10px;">So funktioniert der Platz-Alarm</h2>
+            <div class="step-list" style="margin-top:0;">
+              <div class="step-item active"><span class="step-num">1</span><div><b>Suchauftrag angeben</b><br><small style="color:var(--subtle);">Klasse, Stadt/PLZ und Sprache festlegen.</small></div></div>
+              <div class="step-item active"><span class="step-num">2</span><div><b>Kurz bestätigen</b><br><small style="color:var(--subtle);">Ohne Bestätigung innerhalb von 48 Stunden wird der Eintrag automatisch gelöscht.</small></div></div>
+              <div class="step-item active"><span class="step-num">3</span><div><b>Maximal 3 Fahrschulen</b><br><small style="color:var(--subtle);">Fahrschulen mit freien Plätzen melden sich direkt bei dir.</small></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter"></footer>
+
+  <script src="/js/data.js"></script>
+  <script src="/js/i18n.js"></script>
+  <script src="/js/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      const { populateClassSelect, populateLangSelect, attachGeoAutocomplete, sendForm, getSearchPrefs, getContactPrefs, saveContactPrefs, esc } = window.FS;
+      populateClassSelect(document.getElementById("wClass"), false);
+      populateLangSelect(document.getElementById("wLang"), "");
+      attachGeoAutocomplete(document.getElementById("wCity"));
+
+      const zipEl = document.getElementById("wZip");
+      const cityEl = document.getElementById("wCity");
+      zipEl.addEventListener("input", async () => {
+        const v = zipEl.value.replace(/\D/g, "").slice(0, 5);
+        if (v.length === 5) {
+          const r = await fetch("/api/geo/plz?zip=" + v).then((x) => x.json()).catch(() => ({}));
+          if (r.ok && r.city) cityEl.value = r.city;
+        }
+      });
+
+      const qp = new URLSearchParams(location.search);
+      const prefs = getSearchPrefs ? getSearchPrefs() : {};
+      const contact = getContactPrefs ? getContactPrefs() : {};
+      const initCity = qp.get("stadt") || prefs.stadt;
+      if (initCity && initCity !== "Mein Standort") cityEl.value = initCity;
+      const initCls = String(qp.get("klasse") || prefs.klasse || "").split(",")[0].trim();
+      if (initCls && [...document.getElementById("wClass").options].some((o) => o.value === initCls)) {
+        document.getElementById("wClass").value = initCls;
+      }
+      const initLang = String(qp.get("sprache") || prefs.sprache || "").split(",")[0].trim();
+      if (initLang && [...document.getElementById("wLang").options].some((o) => o.value === initLang)) {
+        document.getElementById("wLang").value = initLang;
+      }
+      if (qp.get("getriebe") === "Automatik" || prefs.getriebe === "automatik") document.getElementById("wGear").value = "Automatik";
+      else if (prefs.getriebe === "manuell") document.getElementById("wGear").value = "Schaltwagen";
+      if (prefs.antrag === "ums") document.getElementById("wAntrag").value = "Umschreibung";
+      else if (prefs.antrag === "neu") document.getElementById("wAntrag").value = "Ersterwerb";
+      if (prefs.erstehilfe === "ja") document.getElementById("wFirstAid").value = "Ja, benötigt";
+      else if (prefs.erstehilfe === "nein") document.getElementById("wFirstAid").value = "Vorhanden";
+      if (prefs.umkreis && [...document.getElementById("wRadius").options].some((o) => o.value === String(prefs.umkreis))) {
+        document.getElementById("wRadius").value = String(prefs.umkreis);
+      }
+      if (contact.name) document.getElementById("wName").value = contact.name;
+      if (contact.email) document.getElementById("wEmail").value = contact.email;
+      if (contact.phone) document.getElementById("wPhone").value = contact.phone;
+      if (contact.age) {
+        document.getElementById("wAge").value = contact.age;
+        const u16 = contact.age === "15";
+        document.getElementById("wParentWrap").hidden = !u16;
+        document.getElementById("wParent").required = u16;
+      }
+      if (qp.get("schule")) {
+        const sRes = await fetch("/api/schools/" + encodeURIComponent(qp.get("schule"))).then((r) => r.json()).catch(() => ({}));
+        if (sRes.school) {
+          document.getElementById("wSchoolId").value = sRes.school.id;
+          document.getElementById("waSchoolName").textContent = `${sRes.school.name} (${sRes.school.city})`;
+          document.getElementById("waSchool").hidden = false;
+          cityEl.value = sRes.school.city;
+          if (sRes.school.zip) zipEl.value = sRes.school.zip;
+        }
+      }
+      document.getElementById("waClear").addEventListener("click", () => {
+        document.getElementById("wSchoolId").value = "";
+        document.getElementById("waSchool").hidden = true;
+      });
+
+      const ageSel = document.getElementById("wAge");
+      ageSel.addEventListener("change", () => {
+        const u16 = ageSel.value === "15";
+        document.getElementById("wParentWrap").hidden = !u16;
+        document.getElementById("wParent").required = u16;
+      });
+
+      sendForm(document.getElementById("wishForm"), document.getElementById("wishMsg"), (fd, j) => {
+        const link = j.verifyUrl ? `<br><a class="btn btn-emerald btn-sm" style="margin-top:8px;" href="${esc(j.verifyUrl)}">Bestätigungslink jetzt klicken &rarr;</a>` : "";
+        return `✓ Fast geschafft! ${j.matchedCount || 1} passende Fahrschule(n) vorgemerkt. Bitte bestätige über den Link:${link}`;
+      }, {
+        ok(fd) {
+          if (saveContactPrefs) {
+            saveContactPrefs({
+              name: String(fd.get("name") || "").trim(),
+              age: String(fd.get("age") || "").trim(),
+              email: String(fd.get("email") || "").trim(),
+              phone: String(fd.get("phone") || "").trim(),
+              start: String(fd.get("start") || "").trim()
+            });
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
