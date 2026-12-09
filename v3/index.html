@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Fahrschulescope – Dein Führerschein beginnt hier (Design-Demo v3)</title>
+<meta name="description" content="Über 8.700 Fahrschulen in ganz Deutschland vergleichen – transparent, unabhängig, kostenlos." />
+<meta name="theme-color" content="#F4F5F7" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#F4F5F7; --ink:#0B1220; --ink-2:#3A4354; --muted:#6B7385; --line:#E3E6EC;
+  --surface:#FFFFFF; --go:#0FA36B; --go-ink:#0A7A50; --go-soft:#E3F6EE;
+  --r:16px; --font:"Plus Jakarta Sans",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;font-size:18px}
+.logo i{width:26px;height:26px;border-radius:8px;background:var(--ink);display:grid;place-items:center}
+.logo i::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--go);box-shadow:0 0 12px var(--go)}
+.links{display:flex;gap:28px;font-size:14.5px;font-weight:500;color:var(--ink-2)}
+.links a:hover{color:var(--ink)}
+.nav-cta{font-size:14px;font-weight:600;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
+.nav-cta:hover{border-color:var(--ink)}
+
+.hero{display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:32px;min-height:calc(100svh - 68px);padding:24px 0 48px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--go-ink);background:var(--go-soft);padding:6px 12px;border-radius:999px}
+.eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--go)}
+h1{font-size:clamp(40px,5.6vw,76px);line-height:1;letter-spacing:-.045em;font-weight:800;margin:20px 0 18px}
+h1 em{font-style:normal;background:linear-gradient(100deg,#0FA36B,#2BB3C9 45%,#8B7CF6 75%,#E07AB4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:18px;line-height:1.55;color:var(--ink-2);max-width:30em}
+
+form{margin-top:32px;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:10px;box-shadow:0 1px 2px rgba(11,18,32,.04),0 20px 40px -24px rgba(11,18,32,.25);max-width:520px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.field{padding:10px 14px;border-radius:14px}
+.field+.field{border-left:1px solid var(--line);border-radius:0 14px 14px 0}
+.field:focus-within{background:var(--bg)}
+label{display:block;font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+input{width:100%;border:0;outline:0;background:transparent;font:600 16px var(--font);color:var(--ink)}
+input::placeholder{color:#A3AAB8;font-weight:500}
+.classes{display:flex;flex-wrap:wrap;gap:6px;padding:10px 8px 4px;border-top:1px solid var(--line);margin-top:6px}
+.chip{font:600 14px var(--font);padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);cursor:pointer;transition:.15s}
+.chip:hover{border-color:var(--ink-2)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.go{margin:10px 2px 2px;width:calc(100% - 4px);display:flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:14px;padding:16px;background:var(--ink);color:#fff;font:700 16px var(--font);cursor:pointer;transition:transform .15s,background .15s}
+.go:hover{background:#000}.go:active{transform:scale(.99)}
+.go svg{transition:transform .2s}.go:hover svg{transform:translateX(3px)}
+.result{max-width:520px;margin-top:14px;min-height:24px;font-size:15px;color:var(--ink-2);display:flex;gap:12px;align-items:center;opacity:0;transform:translateY(4px);transition:.35s}
+.result.show{opacity:1;transform:none}
+.result a{font-weight:700;color:var(--go-ink);border-bottom:2px solid currentColor}
+
+.stage{position:relative;height:min(78svh,640px)}
+#gl,.fallback{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+#gl{cursor:grab}#gl:active{cursor:grabbing}
+.fallback{object-fit:contain;padding:8%;filter:drop-shadow(0 30px 40px rgba(11,18,32,.18))}
+.hint{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);font-size:12.5px;color:var(--muted);white-space:nowrap}
+
+.facts{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);padding:36px 0 56px;gap:24px}
+.facts b{display:block;font-size:34px;letter-spacing:-.03em;font-weight:800}
+.facts span{color:var(--muted);font-size:15px}
+footer{border-top:1px solid var(--line);padding:22px 0 32px;font-size:13px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (max-width:900px){
+  .links{display:none}
+  .hero{grid-template-columns:1fr;min-height:0;gap:8px;padding-top:8px}
+  .stage{order:-1;height:62vw;min-height:260px}
+  .hint{display:none}
+  h1{margin-top:14px}
+  .facts{grid-template-columns:1fr;gap:16px}
+}
+@media (max-width:460px){ .row{grid-template-columns:1fr} .field+.field{border-left:0;border-top:1px solid var(--line);border-radius:0 0 14px 14px} }
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="logo" href="#"><i></i>Fahrschulescope</a>
+  <nav class="links">
+    <a href="https://dekareswork-jpg.github.io/suche.html">Fahrschule finden</a>
+    <a href="https://dekareswork-jpg.github.io/kosten.html">Kosten</a>
+    <a href="https://dekareswork-jpg.github.io/klassen.html">Klassen</a>
+    <a href="https://dekareswork-jpg.github.io/kod95.html">Code 95</a>
+  </nav>
+  <a class="nav-cta" href="https://dekareswork-jpg.github.io/fahrschulen.html">Für Fahrschulen</a>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <span class="eyebrow">8.708 geprüfte Fahrschulen</span>
+      <h1>Dein Führerschein<br>beginnt <em>hier.</em></h1>
+      <p class="sub">Vergleiche Fahrschulen in ganz Deutschland – mit echten Preisen, freien Plätzen und ohne Umwege.</p>
+
+      <form id="f" autocomplete="off">
+        <div class="row">
+          <div class="field"><label for="name">Dein Name</label><input id="name" maxlength="22" placeholder="Optional" /></div>
+          <div class="field"><label for="ort">Stadt</label><input id="ort" list="cities" maxlength="24" placeholder="z. B. Berlin" /></div>
+        </div>
+        <datalist id="cities"></datalist>
+        <div class="classes" role="group" aria-label="Führerscheinklasse">
+          <button type="button" class="chip" data-k="B" aria-pressed="true">B</button>
+          <button type="button" class="chip" data-k="B197" aria-pressed="false">B197 Automatik</button>
+          <button type="button" class="chip" data-k="A" aria-pressed="false">A</button>
+          <button type="button" class="chip" data-k="BE" aria-pressed="false">BE</button>
+          <button type="button" class="chip" data-k="C" aria-pressed="false">C · Code 95</button>
+        </div>
+        <button class="go" type="submit">Fahrschulen finden
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </form>
+      <div class="result" id="result" aria-live="polite"></div>
+    </div>
+
+    <div class="stage" id="stage">
+      <canvas id="gl" aria-label="Dein Führerschein – interaktive 3D-Vorschau" role="img"></canvas>
+      <span class="hint">Bewegen oder ziehen zum Drehen</span>
+    </div>
+  </section>
+
+  <section class="facts">
+    <div><b>8.708</b><span>Fahrschulen in allen 16 Bundesländern</span></div>
+    <div><b>0 €</b><span>Unabhängig und kostenlos für Fahrschüler</span></div>
+    <div><b>1 Klick</b><span>Platz-Alarm, wenn ein Platz frei wird</span></div>
+  </section>
+</main>
+<footer><div class="wrap"><span>© 2026 Fahrschulescope · Design-Demo v3 „Hologramm-Führerschein“</span><a href="https://dekareswork-jpg.github.io/">Zur Vorschau der echten Seite →</a></div></footer>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
+<script type="module">
+const CITIES = {"Berlin":161,"München":155,"Hamburg":150,"Duisburg":99,"Köln":85,"Frankfurt am Main":71,"Bochum":70,"Bremen":66,"Hannover":61,"Dortmund":60,"Essen":59,"Nürnberg":59,"Stuttgart":56,"Dresden":55,"Mannheim":53,"Bielefeld":52,"Braunschweig":49,"Leipzig":49,"Düsseldorf":48,"Bonn":41,"Paderborn":40,"Saarbrücken":40,"Aachen":38,"Karlsruhe":38,"Augsburg":33,"Osnabrück":33,"Lübeck":32,"Münster":27,"Freiburg im Breisgau":25,"Magdeburg":24};
+const TOTAL = 8708;
+const LABEL = {B:"Pkw",B197:"Pkw · Automatik",A:"Motorrad",BE:"Pkw + Anhänger",C:"Lkw · Code 95"};
+document.getElementById("cities").innerHTML = Object.keys(CITIES).map(c => '<option value="' + c + '">').join("");
+
+const $ = id => document.getElementById(id);
+const state = { name:"", ort:"", k:"B" };
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const today = new Date();
+const dstr = [today.getDate(), today.getMonth()+1, today.getFullYear()].map((n,i)=> i<2 ? String(n).padStart(2,"0") : n).join(".");
+function cityCount(o){ const k = Object.keys(CITIES).find(c => c.toLowerCase() === o.trim().toLowerCase()); return k ? [k, CITIES[k]] : null; }
+
+/* ---------- 2D card artwork (also used as no-WebGL fallback) ---------- */
+const CW = 2048, CH = 1292;
+function canvas(w=CW,h=CH){ const c=document.createElement("canvas"); c.width=w; c.height=h; return c; }
+const front = canvas(), back = canvas(), maskF = canvas(1024,646), maskB = canvas(1024,646);
+
+function rr(ctx,x,y,w,h,r){ ctx.beginPath(); ctx.roundRect(x,y,w,h,r); }
+function guilloche(ctx,w,h,color,alpha,lw){
+  ctx.save(); ctx.strokeStyle=color; ctx.globalAlpha=alpha; ctx.lineWidth=lw;
+  for(let j=0;j<34;j++){ ctx.beginPath();
+    for(let x=0;x<=w;x+=8){ const t=x/w; const y=h*(.08+j*.027)+Math.sin(t*Math.PI*6+j*.45)*h*.035+Math.sin(t*Math.PI*17+j)*h*.008; x?ctx.lineTo(x,y):ctx.moveTo(x,y); }
+    ctx.stroke(); }
+  ctx.restore();
+}
+function star(ctx,cx,cy,r){ ctx.beginPath(); for(let i=0;i<10;i++){ const a=-Math.PI/2+i*Math.PI/5, rad=i%2?r*.42:r; ctx.lineTo(cx+Math.cos(a)*rad, cy+Math.sin(a)*rad);} ctx.closePath(); ctx.fill(); }
+function euMark(ctx,cx,cy,s,fill,starC){
+  ctx.save(); ctx.fillStyle=fill; ctx.beginPath(); ctx.arc(cx,cy,s,0,7); ctx.fill();
+  ctx.fillStyle=starC; for(let i=0;i<12;i++){ const a=i/12*Math.PI*2; star(ctx,cx+Math.cos(a)*s*.66,cy+Math.sin(a)*s*.66,s*.1); }
+  ctx.font="800 "+(s*.62)+"px Plus Jakarta Sans"; ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.fillText("D",cx,cy+s*.04); ctx.restore();
+}
+function seal(ctx,cx,cy,r,c){
+  ctx.save(); ctx.strokeStyle=c; ctx.lineWidth=3;
+  for(let i=0;i<5;i++){ ctx.beginPath(); ctx.arc(cx,cy,r*(1-i*.16),0,7); ctx.stroke(); }
+  for(let i=0;i<48;i++){ const a=i/48*Math.PI*2; ctx.beginPath(); ctx.moveTo(cx+Math.cos(a)*r*.36,cy+Math.sin(a)*r*.36); ctx.lineTo(cx+Math.cos(a+.6)*r,cy+Math.sin(a+.6)*r); ctx.stroke(); }
+  ctx.restore();
+}
+function fit(ctx,text,font,maxW,size){ let s=size; do{ ctx.font=font.replace("$",s); s-=4; } while(ctx.measureText(text).width>maxW && s>20); }
+
+function drawFront(){
+  const c=front.getContext("2d"), W=CW, H=CH;
+  c.clearRect(0,0,W,H);
+  const g=c.createLinearGradient(0,0,W,H); g.addColorStop(0,"#FBF7FA"); g.addColorStop(.5,"#F3F6F9"); g.addColorStop(1,"#EEF7F3"); c.fillStyle=g; c.fillRect(0,0,W,H);
+  guilloche(c,W,H,"#C9A9C4",.35,2);
+  // header
+  c.fillStyle="#0B1220"; c.font="800 96px Plus Jakarta Sans"; c.textBaseline="alphabetic"; c.fillText("FÜHRERSCHEIN",110,190);
+  c.fillStyle="#6B7385"; c.font="600 40px Plus Jakarta Sans"; c.fillText("FAHRSCHULESCOPE · DEUTSCHLAND",112,252);
+  euMark(c,W-210,170,104,"#0B1220","#F2C94C");
+  // photo
+  rr(c,110,330,470,600,36); const pg=c.createLinearGradient(0,330,0,930); pg.addColorStop(0,"#E6E9EF"); pg.addColorStop(1,"#D6DBE4"); c.fillStyle=pg; c.fill();
+  c.fillStyle="#BCC3CF"; c.beginPath(); c.arc(345,560,110,0,7); c.fill(); c.beginPath(); c.ellipse(345,860,200,150,0,Math.PI,0); c.fill();
+  // fields
+  const X=680; let y=380;
+  const field=(no,lab,val,big)=>{ c.fillStyle="#8A91A1"; c.font="600 36px Plus Jakarta Sans"; c.fillText(no+"  "+lab,X,y); c.fillStyle="#0B1220"; fit(c,val,(big?"800 $px":"700 $px")+" Plus Jakarta Sans",W-X-420,big?92:66); c.fillText(val,X,y+(big?96:76)); y+=big?190:160; };
+  field("1.","Name",state.name.trim()||"Dein Name",true);
+  field("4a.","Start",dstr);
+  field("8.","Ort",cityCount(state.ort)?.[0]||state.ort.trim()||"Deine Stadt");
+  // class tile
+  rr(c,W-420,560,310,370,40); c.fillStyle="#0B1220"; c.fill();
+  c.fillStyle="#7FE3B8"; c.font="600 36px Plus Jakarta Sans"; c.textAlign="center"; c.fillText("9. KLASSE",W-265,630);
+  c.fillStyle="#FFFFFF"; fit(c,state.k,"800 $px Plus Jakarta Sans",260,state.k.length>2?120:190); c.fillText(state.k,W-265,state.k.length>2?810:850);
+  c.textAlign="left";
+  seal(c,W-265,1060,120,"rgba(11,18,32,.18)");
+  // MRZ
+  const mrz=("FSCOPE<<"+state.k+"<<"+(state.ort.trim()||"DEUTSCHLAND").toUpperCase().replace(/[^A-ZÄÖÜ]/g,"<")+"<<"+dstr.replace(/\./g,"")+"<<<<<<<<<<<<<<<<<<<<<<").slice(0,40);
+  c.fillStyle="#3A4354"; c.font="500 50px JetBrains Mono"; c.fillText(mrz,110,1150);
+  c.fillStyle="#8A91A1"; c.font="500 32px JetBrains Mono"; c.fillText("NR. FS-"+(1000+(state.name.length*317+state.ort.length*91)%9000)+"-2026",110,1215);
+}
+function drawBack(){
+  const c=back.getContext("2d"), W=CW, H=CH;
+  const g=c.createLinearGradient(0,0,W,H); g.addColorStop(0,"#0B1220"); g.addColorStop(1,"#13213A"); c.fillStyle=g; c.fillRect(0,0,W,H);
+  guilloche(c,W,H,"#7FE3B8",.12,2);
+  const cc=cityCount(state.ort); const n=cc?cc[1]:TOTAL; const where=cc?"in "+cc[0]:"in Deutschland";
+  c.fillStyle="#7FE3B8"; c.font="700 44px Plus Jakarta Sans"; c.fillText("DEIN ERGEBNIS",120,210);
+  c.fillStyle="#FFFFFF"; c.font="800 360px Plus Jakarta Sans"; c.fillText(n.toLocaleString("de-DE").replace(",","."),104,560);
+  c.font="700 84px Plus Jakarta Sans"; c.fillText("Fahrschulen "+where,120,700);
+  c.fillStyle="#AAB3C5"; c.font="600 54px Plus Jakarta Sans"; c.fillText("Klasse "+state.k+" · "+LABEL[state.k],120,800);
+  rr(c,120,960,640,140,70); c.fillStyle="#0FA36B"; c.fill(); c.fillStyle="#fff"; c.font="700 52px Plus Jakarta Sans"; c.fillText("Jetzt vergleichen  →",172,1048);
+  euMark(c,W-220,1030,100,"rgba(255,255,255,.08)","#F2C94C");
+}
+function drawMasks(){
+  for(const [m,isBack] of [[maskF,false],[maskB,true]]){
+    const c=m.getContext("2d"), W=m.width, H=m.height; c.fillStyle="#262626"; c.fillRect(0,0,W,H);
+    guilloche(c,W,H,"#fff",isBack?.5:.9,2.5);
+    c.fillStyle="#fff";
+    if(!isBack){ c.globalAlpha=.9; c.beginPath(); c.arc(W-132,530,64,0,7); c.fill(); seal(c,W-132,530,62,"#fff");
+      c.globalAlpha=.6; c.beginPath(); c.arc(W-105,85,56,0,7); c.fill();
+      c.globalAlpha=.35; rr(c,55,165,235,300,18); c.fill(); }
+    else { c.globalAlpha=.5; c.fillRect(0,0,W,12); c.fillRect(0,H-12,W,12); }
+    c.globalAlpha=1;
+  }
+}
+function redraw(){ drawFront(); drawBack(); }
+
+/* ---------- UI ---------- */
+let gl3d=null;
+const result=$("result");
+function onChange(){ redraw(); gl3d?.refresh(); }
+$("name").addEventListener("input",e=>{ state.name=e.target.value; onChange(); });
+$("ort").addEventListener("input",e=>{ state.ort=e.target.value; onChange(); });
+document.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",String(x===b))); state.k=b.dataset.k; onChange();
+}));
+$("f").addEventListener("submit",e=>{
+  e.preventDefault();
+  const cc=cityCount(state.ort); const n=cc?cc[1]:TOTAL;
+  const qp=new URLSearchParams(); if(cc||state.ort.trim()) qp.set("stadt",cc?cc[0]:state.ort.trim());
+  qp.set("klasse",state.k==="B197"?"B":state.k); if(state.k==="B197") qp.set("automatik","1");
+  result.innerHTML="<span><b>"+n.toLocaleString("de-DE").replace(",",".")+"</b> Fahrschulen "+(cc?"in "+cc[0]:"in Deutschland")+"</span><a href=\"https://dekareswork-jpg.github.io/suche.html?"+qp+"\">Ergebnisse ansehen →</a>";
+  result.classList.add("show");
+  gl3d.flip();
+});
+
+/* ---------- WebGL card ---------- */
+async function start(){
+  try{ await Promise.all([document.fonts.load("800 90px Plus Jakarta Sans"),document.fonts.load("700 60px Plus Jakarta Sans"),document.fonts.load("600 36px Plus Jakarta Sans"),document.fonts.load("500 50px JetBrains Mono")]); }catch{}
+  redraw(); drawMasks();
+  const cv=$("gl");
+  const testCtx=document.createElement("canvas").getContext("webgl2")||document.createElement("canvas").getContext("webgl");
+  let THREE=null;
+  if(testCtx){ try{ THREE=await import("three"); }catch{} }
+  if(!THREE){ return fallback(); }
+  gl3d=initGL(THREE,cv);
+}
+function fallback(){
+  const cv=$("gl"); const img=document.createElement("img"); img.className="fallback"; img.alt="Dein Führerschein"; cv.replaceWith(img);
+  const upd=()=>{ img.src=front.toDataURL("image/png"); }; upd();
+  gl3d={refresh:upd, flip(){}};
+  document.querySelector(".hint").remove();
+}
+
+function initGL(THREE,cv){
+  const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:"high-performance"});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth<700?1.5:2));
+  const scene=new THREE.Scene();
+  const camera=new THREE.PerspectiveCamera(28,1,.1,100);
+
+  const W=3.2, H=W*CH/CW, R=.16;
+  const shape=new THREE.Shape();
+  { const x=-W/2,y=-H/2; shape.moveTo(x+R,y); shape.lineTo(x+W-R,y); shape.quadraticCurveTo(x+W,y,x+W,y+R); shape.lineTo(x+W,y+H-R); shape.quadraticCurveTo(x+W,y+H,x+W-R,y+H); shape.lineTo(x+R,y+H); shape.quadraticCurveTo(x,y+H,x,y+H-R); shape.lineTo(x,y+R); shape.quadraticCurveTo(x,y,x+R,y); }
+  const geo=new THREE.ExtrudeGeometry(shape,{depth:.018,bevelEnabled:true,bevelThickness:.008,bevelSize:.008,bevelSegments:3,curveSegments:24});
+  geo.center();
+  const pos=geo.attributes.position, uv=geo.attributes.uv;
+  for(let i=0;i<pos.count;i++) uv.setXY(i,(pos.getX(i)+W/2)/W,(pos.getY(i)+H/2)/H);
+  uv.needsUpdate=true;
+
+  const tex=c=>{ const t=new THREE.CanvasTexture(c); t.anisotropy=renderer.capabilities.getMaxAnisotropy(); t.generateMipmaps=true; t.minFilter=THREE.LinearMipmapLinearFilter; return t; };
+  const tFront=tex(front), tBack=tex(back), tMF=tex(maskF), tMB=tex(maskB);
+  const uniforms={uFront:{value:tFront},uBack:{value:tBack},uMaskF:{value:tMF},uMaskB:{value:tMB},uTime:{value:0},uPulse:{value:0},uTilt:{value:new THREE.Vector2()}};
+  const faceMat=new THREE.ShaderMaterial({uniforms,
+    vertexShader:"varying vec2 vUv;varying vec3 vN;varying vec3 vWN;varying vec3 vV;void main(){vUv=uv;vN=normal;vec4 wp=modelMatrix*vec4(position,1.);vWN=normalize(mat3(modelMatrix)*normal);vV=normalize(cameraPosition-wp.xyz);gl_Position=projectionMatrix*viewMatrix*wp;}",
+    fragmentShader:[
+      "uniform sampler2D uFront,uBack,uMaskF,uMaskB;uniform float uTime,uPulse;uniform vec2 uTilt;",
+      "varying vec2 vUv;varying vec3 vN;varying vec3 vWN;varying vec3 vV;",
+      "vec3 pal(float t){return .5+.5*cos(6.28318*(t+vec3(0.,.33,.67)));}",
+      "void main(){",
+      " bool bk=vN.z<0.; vec2 uv=bk?vec2(1.-vUv.x,vUv.y):vUv;",
+      " vec3 base=bk?texture2D(uBack,uv).rgb:texture2D(uFront,uv).rgb;",
+      " float m=bk?texture2D(uMaskB,uv).r:texture2D(uMaskF,uv).r;",
+      " float fres=pow(1.-clamp(dot(vWN,vV),0.,1.),2.);",
+      " float t=vWN.x*1.6+vWN.y*1.1+uv.x*.9+uv.y*.5+uTime*.04;",
+      " vec3 holo=pal(t)*vec3(.95,1.,1.05);",
+      " float c=.5+uTilt.y*1.4-uTilt.x*.8;",
+      " float band=smoothstep(.22,0.,abs(uv.x*.75+uv.y*.35-c));",
+      " float k=clamp(m*(.25+.9*band)*(.7+uPulse)+fres*.25,0.,1.);",
+      " vec3 col=mix(base,base*.55+holo*.6,k*.8);",
+      " col+=band*(bk?.06:.10);",
+      " gl_FragColor=vec4(col,1.);",
+      "}"].join("\n")
+  });
+  const edgeMat=new THREE.MeshBasicMaterial({color:0xE4E6EC});
+  const card=new THREE.Mesh(geo,[faceMat,edgeMat]);
+  const pivot=new THREE.Group(); pivot.add(card); scene.add(pivot);
+
+  // soft contact shadow
+  const sc=canvas(256,256), sx=sc.getContext("2d"); const rg=sx.createRadialGradient(128,128,0,128,128,128); rg.addColorStop(0,"rgba(11,18,32,.32)"); rg.addColorStop(1,"rgba(11,18,32,0)"); sx.fillStyle=rg; sx.fillRect(0,0,256,256);
+  const shadow=new THREE.Mesh(new THREE.PlaneGeometry(W*1.25,.9),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(sc),transparent:true,depthWrite:false}));
+  shadow.rotation.x=-Math.PI/2; shadow.position.y=-H/2-.38; scene.add(shadow);
+
+  function resize(){ const r=cv.getBoundingClientRect(); const w=Math.max(1,r.width), h=Math.max(1,r.height);
+    renderer.setSize(w,h,false); camera.aspect=w/h;
+    const needH=Math.max(H*1.6, (W*1.18)/camera.aspect); camera.position.set(0,.12,needH/2/Math.tan(THREE.MathUtils.degToRad(camera.fov/2)));
+    camera.lookAt(0,-.05,0); camera.updateProjectionMatrix(); }
+  new ResizeObserver(resize).observe(cv); resize();
+
+  // input
+  const target={x:0,y:0}, cur={x:0,y:0}; let flipT=0, flipC=0, drag=null, lastMove=-1e9;
+  addEventListener("pointermove",e=>{ if(drag||e.pointerType!=="mouse") return; target.y=(e.clientX/innerWidth-.5)*.7; target.x=(e.clientY/innerHeight-.5)*.45; lastMove=performance.now(); });
+  cv.addEventListener("pointerdown",e=>{ drag={x:e.clientX,y:e.clientY,ty:target.y,tx:target.x}; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener("pointermove",e=>{ if(!drag) return; target.y=drag.ty+(e.clientX-drag.x)*.008; target.x=Math.max(-.6,Math.min(.6,drag.tx+(e.clientY-drag.y)*.006)); lastMove=performance.now(); });
+  const up=e=>{ if(!drag) return;
+    const tap=Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6, link=document.querySelector("#result a");
+    if(tap && link && Math.round(flipT/Math.PI)%2!==0){ drag=null; location.href=link.href; return; }
+    flipT+=Math.round(target.y/Math.PI)*Math.PI; target.y=0; drag=null; };
+  cv.addEventListener("pointerup",up); cv.addEventListener("pointercancel",up);
+
+  // run only when visible
+  let visible=true, raf=0; const clock=new THREE.Clock();
+  new IntersectionObserver(([en])=>{ visible=en.isIntersecting; if(visible) loop(); }).observe(cv);
+  document.addEventListener("visibilitychange",()=>{ if(!document.hidden) loop(); });
+  function frame(){
+    const dt=Math.min(clock.getDelta(),.05), t=clock.elapsedTime;
+    const idle=!reduce && performance.now()-lastMove>2500 && !drag;
+    const ix=idle?Math.sin(t*.6)*.08:0, iy=idle?Math.sin(t*.45)*.22:0;
+    const ease=1-Math.pow(.0015,dt);
+    cur.x+=(target.x+ix-cur.x)*ease; cur.y+=(target.y+iy-cur.y)*ease;
+    flipC+= reduce ? (flipT-flipC) : (flipT-flipC)*(1-Math.pow(.02,dt));
+    pivot.rotation.set(cur.x, cur.y+flipC, 0);
+    pivot.position.y=reduce?0:Math.sin(t*1.1)*.035;
+    shadow.scale.setScalar(1-pivot.position.y*1.2);
+    uniforms.uTime.value=reduce?0:t; uniforms.uTilt.value.set(cur.x,cur.y);
+    uniforms.uPulse.value*=Math.pow(.15,dt);
+    renderer.render(scene,camera);
+  }
+  function loop(){ cancelAnimationFrame(raf); if(!visible||document.hidden) return; frame(); raf=requestAnimationFrame(loop); }
+  loop();
+
+  return {
+    refresh(){ tFront.needsUpdate=true; tBack.needsUpdate=true; uniforms.uPulse.value=.9; if(reduce) frame(); },
+    flip(){ const facingBack=Math.round(flipT/Math.PI)%2!==0; flipT+=Math.PI*(facingBack?2:1); uniforms.uPulse.value=1; },
+    _debug:{pivot,uniforms,renderer}
+  };
+}
+start();
+window.__fs={state};
+</script>
+</body>
+</html>
