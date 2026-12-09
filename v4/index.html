@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Fahrschulescope – Designvorschläge</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:400 17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;color:#16191E;background:#F4F5F6;padding:64px 24px}
+main{max-width:860px;margin:0 auto}
+h1{font-size:34px;letter-spacing:-.02em;line-height:1.1}
+p.lead{color:#5E6570;margin:10px 0 36px}
+a.item{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;align-items:start;padding:22px 0;border-top:1px solid #DADDDF;text-decoration:none;color:inherit}
+a.item:last-child{border-bottom:1px solid #DADDDF}
+a.item:hover h2{text-decoration:underline;text-underline-offset:4px}
+.sw{height:72px;border-radius:10px}
+h2{font-size:21px;letter-spacing:-.01em}
+a.item p{color:#5E6570;margin-top:4px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Drei Designvorschläge</h1>
+  <p class="lead">Alle drei nutzen echte Daten aus der Datenbank. Ideal am Rechner und am Handy ansehen.</p>
+  <a class="item" href="wegweiser/"><div class="sw" style="background:linear-gradient(135deg,#0A5BA8 60%,#F7B500 60%)"></div><div><h2>Wegweiser</h2><p>Angelehnt an deutsche Autobahnschilder. Die Suche sitzt in einem blauen Wegweiser über dem echten Video der A100. Dazu der Weg zum Führerschein als Ausfahrten und ein Kostenrechner.</p></div></a>
+  <a class="item" href="karte/"><div class="sw" style="background:radial-gradient(circle at 30% 40%,#3358FF 0 6px,transparent 7px),radial-gradient(#9AA8BB 1.5px,transparent 2px) 0 0/9px 9px,#EEF1F4"></div><div><h2>Deutschlandkarte (Three.js)</h2><p>Alle 8.708 Fahrschulen als Punkte in 3D. Gibst du eine Stadt ein, fliegt die Karte dorthin und hebt ihre Fahrschulen hervor.</p></div></a>
+  <a class="item" href="marktplatz/"><div class="sw" style="background:linear-gradient(90deg,#fff 50%,#D9DCDF 50%);border:1px solid #DADDDF"></div><div><h2>Marktplatz</h2><p>Eine Ergebnisseite wie bei großen Buchungsportalen: Liste und echte Stadtkarte nebeneinander, am Beispiel der 161 Fahrschulen in Berlin, mit Filtern.</p></div></a>
+</main>
+</body>
+</html>

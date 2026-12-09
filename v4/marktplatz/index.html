@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Fahrschulen in Berlin vergleichen – Fahrschulescope</title>
+<meta name="description" content="161 Fahrschulen in Berlin mit Preisen, Sprachen und freien Plätzen auf der Karte vergleichen." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230B5C6B'/%3E%3Cpath d='M10 21V11h9M10 16h7' stroke='white' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" />
+<style>
+:root{
+  --bg:#FFFFFF; --soft:#F5F6F7; --ink:#15181D; --ink-2:#3C424B; --muted:#646B75; --line:#E5E7EA;
+  --brand:#0B5C6B; --brand-ink:#084652; --brand-soft:#E5F0F2; --free:#13784A;
+  --font:"Instrument Sans",system-ui,sans-serif; --head:72px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:400 15.5px/1.5 var(--font);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:8px}
+
+header{position:sticky;top:0;z-index:1000;background:#fff;border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:24px;height:var(--head);padding:0 24px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:700;font-size:18px;letter-spacing:-.01em;flex:none}
+.find{display:flex;align-items:center;height:50px;border:1px solid var(--line);border-radius:999px;box-shadow:0 2px 8px -4px rgba(21,24,29,.14);margin:0 auto;max-width:720px;flex:1;min-width:0}
+.seg{display:flex;flex-direction:column;justify-content:center;padding:0 18px;height:100%;min-width:0;border-radius:999px;position:relative}
+.seg+.seg::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:1px;background:var(--line)}
+.seg:focus-within{background:var(--soft)}
+.seg label{font-size:12px;font-weight:600;color:var(--ink)}
+.seg input,.seg select{border:0;outline:0;background:none;font-size:14px;color:var(--ink-2);min-width:0;width:100%;appearance:none;-webkit-appearance:none;cursor:pointer}
+.seg input{cursor:text}
+.seg.where{flex:1.4}
+.seg.where div{display:flex;gap:6px;align-items:baseline}
+.seg.where b{font-weight:600;font-size:14px}
+.find .go{flex:none;margin:0 6px 0 auto;height:38px;padding:0 18px;border-radius:999px;border:0;background:var(--brand);color:#fff;font-weight:600;cursor:pointer}
+.find .go:hover{background:var(--brand-ink)}
+.acc{display:flex;gap:18px;align-items:center;font-size:14.5px;font-weight:500;flex:none}
+.acc .in{height:38px;display:inline-flex;align-items:center;padding:0 16px;border:1px solid var(--line);border-radius:999px}
+.acc .in:hover{border-color:var(--ink)}
+
+.filters{display:flex;align-items:center;gap:8px;padding:12px 24px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none;background:#fff;position:sticky;top:var(--head);z-index:999}
+.filters::-webkit-scrollbar{display:none}
+.chip{flex:none;height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.filters .sort{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);flex:none}
+.filters .sort select{height:36px;border:1px solid var(--line);border-radius:999px;padding:0 30px 0 14px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2315181D' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center;appearance:none;-webkit-appearance:none;color:var(--ink);font-weight:500;cursor:pointer}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);height:calc(100svh - var(--head) - 61px)}
+.list{overflow-y:auto;padding:24px 28px 60px}
+.list h1{font-size:22px;font-weight:600;letter-spacing:-.015em}
+.list .sub{color:var(--muted);font-size:14px;margin:4px 0 14px}
+.row{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:16px;padding:20px 12px;margin:0 -12px;border-bottom:1px solid var(--line);transition:background .15s}
+.row:hover,.row.on{background:var(--soft)}
+.mono{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;font-weight:700;font-size:18px;letter-spacing:-.02em;color:#fff}
+.row h2{font-size:17px;font-weight:600;letter-spacing:-.01em;line-height:1.3}
+.row h2 a:hover{text-decoration:underline;text-underline-offset:3px}
+.row .where{color:var(--muted);font-size:14px;margin-top:2px}
+.row .facts{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:10px;font-size:14px;color:var(--ink-2)}
+.row .facts span{display:inline-flex;align-items:center;gap:6px}
+.row .facts svg{color:var(--muted);flex:none}
+.row .status{margin-top:10px;font-size:14px;color:var(--muted)}
+.row .status.free{color:var(--free);font-weight:500}
+.row .status.free::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--free);margin-right:8px;vertical-align:1px}
+.row .price{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.row .price b{font-size:20px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.row .price small{display:block;color:var(--muted);font-size:13px;font-weight:400}
+.row .price .na{color:var(--muted);font-size:14px;max-width:9em}
+.ask{height:38px;padding:0 16px;border-radius:10px;border:1px solid var(--ink);background:#fff;font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center}
+.ask:hover{background:var(--ink);color:#fff}
+.row.partner .ask{background:var(--brand);border-color:var(--brand);color:#fff}
+.row.partner .ask:hover{background:var(--brand-ink)}
+.rating{display:inline-flex;align-items:center;gap:4px;font-size:14px;font-weight:600;margin-left:8px;vertical-align:1px}
+.empty{padding:60px 0;text-align:center;color:var(--ink-2)}
+.empty button{margin-top:14px}
+.more{display:block;margin:24px auto 0;height:44px;padding:0 22px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:600;cursor:pointer}
+.more:hover{border-color:var(--ink)}
+
+.mapwrap{position:relative;border-left:1px solid var(--line)}
+#map{position:absolute;inset:0;background:#EEF0F2}
+.leaflet-container{font-family:var(--font)}
+.leaflet-tile-pane{filter:grayscale(1) contrast(.88) brightness(1.06)}
+.pin{transform:translate(-50%,-50%);display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+.pin.price{height:30px;padding:0 11px;border-radius:999px;background:#fff;color:var(--ink);font-weight:600;font-size:14px;box-shadow:0 0 0 1px rgba(21,24,29,.08),0 2px 6px rgba(21,24,29,.22);transition:transform .15s}
+.pin.dot{width:12px;height:12px;border-radius:50%;background:var(--ink);border:2px solid #fff;box-shadow:0 1px 3px rgba(21,24,29,.35)}
+.pin.on.price{background:var(--ink);color:#fff;transform:translate(-50%,-50%) scale(1.08)}
+.pin.on.dot{background:var(--brand);width:18px;height:18px}
+.leaflet-div-icon{background:none;border:0}
+.maptoggle{display:none}
+
+@media (max-width:1100px){ .acc a:not(.in){display:none} .seg.gear{display:none} }
+@media (max-width:860px){
+  :root{--head:auto}
+  .bar{flex-wrap:wrap;height:auto;padding:12px 16px;gap:12px}
+  .acc{margin-left:auto}
+  .find{order:3;flex-basis:100%;max-width:none}
+  .seg.cls{display:none}
+  .filters{padding:10px 16px;top:0;position:relative}
+  .layout{display:block;height:auto}
+  .list{overflow:visible;padding:18px 16px 100px}
+  .row{grid-template-columns:48px minmax(0,1fr);gap:12px}
+  .mono{width:48px;height:48px;border-radius:12px;font-size:16px}
+  .row .price{grid-column:2;flex-direction:row;align-items:center;justify-content:space-between;text-align:left}
+  .mapwrap{position:fixed;inset:0;z-index:1500;display:none;border:0}
+  body.showmap .mapwrap{display:block}
+  .maptoggle{display:inline-flex;position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:1600;height:46px;padding:0 20px;border-radius:999px;border:0;background:var(--ink);color:#fff;font-weight:600;align-items:center;gap:8px;box-shadow:0 8px 24px rgba(21,24,29,.3);cursor:pointer}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="logo" href="#"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0B5C6B"/><path d="M10 21V11h9M10 16h7" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg>Fahrschulescope</a>
+    <form class="find" id="find" role="search">
+      <div class="seg where"><label for="q">Wo?</label><div><b>Berlin</b><input id="q" placeholder="Bezirk oder PLZ" autocomplete="off" /></div></div>
+      <div class="seg cls"><label for="kl">Klasse</label><select id="kl"><option value="">Alle Klassen</option><option value="B">B – Auto</option><option value="B197">B197 – Automatik</option><option value="BF17">BF17 – ab 17</option><option value="A">A – Motorrad</option><option value="A2">A2 – Motorrad</option><option value="BE">BE – Anhänger</option></select></div>
+      <div class="seg gear"><label for="gr">Getriebe</label><select id="gr"><option value="">Egal</option><option value="auto">Automatik</option></select></div>
+      <button class="go" type="submit">Suchen</button>
+    </form>
+    <div class="acc">
+      <a href="https://dekareswork-jpg.github.io/fahrschulen.html">Für Fahrschulen</a>
+      <a class="in" href="https://dekareswork-jpg.github.io/mein-bereich.html">Anmelden</a>
+    </div>
+  </div>
+</header>
+<div class="filters" role="group" aria-label="Filter">
+  <button class="chip" type="button" data-f="free" aria-pressed="false">Freie Plätze</button>
+  <button class="chip" type="button" data-f="prices" aria-pressed="false">Mit Preisen</button>
+  <button class="chip" type="button" data-f="lang:Türkisch" aria-pressed="false">Unterricht auf Türkisch</button>
+  <button class="chip" type="button" data-f="lang:Englisch" aria-pressed="false">auf Englisch</button>
+  <button class="chip" type="button" data-f="lang:Arabisch" aria-pressed="false">auf Arabisch</button>
+  <button class="chip" type="button" data-f="moto" aria-pressed="false">Motorrad</button>
+  <label class="sort">Sortieren <select id="sort"><option value="rec">Empfohlen</option><option value="price">Preis pro Fahrstunde</option><option value="name">Name A–Z</option></select></label>
+</div>
+
+<div class="layout">
+  <main class="list" id="list" aria-live="polite"></main>
+  <div class="mapwrap"><div id="map" role="region" aria-label="Karte der Fahrschulen"></div></div>
+</div>
+<button class="maptoggle" id="maptoggle" type="button" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg><span>Karte</span></button>
+
+<script src="../data/berlin.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(function () {
+  "use strict";
+  const ALL = window.FS_BERLIN;
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const PALETTE = ["#0B5C6B", "#7A4E2D", "#3E5C2E", "#5B3F7A", "#8A3B3B", "#2F4F7F", "#6B5B2A", "#2E6A5C"];
+  const hash = (s) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+  const initials = (n) => n.replace(/^Fahrschule\s+/i, "").replace(/[^\p{L}\p{N}\s-]/gu, "").split(/[\s-]+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase() || "F";
+  const state = { q: "", kl: "", auto: false, f: new Set(), sort: "rec", limit: 30, active: null };
+
+  function matches(s) {
+    if (state.q) {
+      const q = state.q.toLowerCase();
+      if (!(s.d.toLowerCase().includes(q) || s.z.startsWith(q) || s.n.toLowerCase().includes(q))) return false;
+    }
+    if (state.kl && !s.k.includes(state.kl)) return false;
+    if (state.auto && !s.a) return false;
+    for (const f of state.f) {
+      if (f === "free" && !(s.p && s.f > 0)) return false;
+      if (f === "prices" && !s.pl) return false;
+      if (f === "moto" && !s.k.some((k) => /^A/.test(k) && k !== "AM")) return false;
+      if (f.startsWith("lang:") && !s.l.includes(f.slice(5))) return false;
+    }
+    return true;
+  }
+  function sorted(list) {
+    const by = { rec: (a, b) => (b.p - a.p) || (b.k.length - a.k.length) || a.n.localeCompare(b.n, "de"), price: (a, b) => (a.pl || 1e9) - (b.pl || 1e9) || a.n.localeCompare(b.n, "de"), name: (a, b) => a.n.localeCompare(b.n, "de") };
+    return list.slice().sort(by[state.sort]);
+  }
+
+  const ic = {
+    car: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 17h14M5 17v-5l2-5h10l2 5v5M5 17v2M19 17v2"/><circle cx="8" cy="13.5" r=".5"/><circle cx="16" cy="13.5" r=".5"/></svg>',
+    lang: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h16v11H9l-5 4z"/></svg>',
+    star: '<svg width="13" height="13" viewBox="0 0 24 24" fill="#15181D"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>'
+  };
+
+  function row(s) {
+    const color = PALETTE[hash(s.n) % PALETTE.length];
+    const classes = s.k.length ? s.k.filter((k) => k !== "UMS").slice(0, 5).join(", ") + (s.a && !s.k.includes("B197") ? ", Automatik" : "") : "Klassen auf Anfrage";
+    const langs = (s.l.length ? s.l : ["Deutsch"]).join(", ");
+    const status = s.p
+      ? (s.f > 0 ? '<p class="status free">' + s.f + " freie Plätze, Start in " + (s.w <= 1 ? "1 Woche" : s.w + " Wochen") + "</p>" : '<p class="status">Zurzeit ausgebucht</p>')
+      : '<p class="status">Noch keine Angaben zu freien Plätzen</p>';
+    const price = s.pl
+      ? "<div><b>" + s.pl + " €</b><small>pro Fahrstunde</small></div>"
+      : '<span class="na">Preise auf Anfrage</span>';
+    const href = "https://dekareswork-jpg.github.io/kurs.html?id=" + encodeURIComponent(s.id);
+    return '<article class="row' + (s.p ? " partner" : "") + (state.active === s.id ? " on" : "") + '" data-id="' + esc(s.id) + '">' +
+      '<div class="mono" style="background:' + color + '" aria-hidden="true">' + esc(initials(s.n)) + "</div>" +
+      "<div><h2><a href=\"" + href + "\">" + esc(s.n) + "</a>" + (s.r ? '<span class="rating">' + ic.star + String(s.r).replace(".", ",") + ' <span style="color:var(--muted);font-weight:400">(' + s.rc + ")</span></span>" : "") + "</h2>" +
+      '<p class="where">' + esc([s.d, s.s].filter(Boolean).join(", ")) + "</p>" +
+      '<p class="facts"><span>' + ic.car + esc(classes) + "</span><span>" + ic.lang + esc(langs) + "</span></p>" + status + "</div>" +
+      '<div class="price">' + price + '<a class="ask" href="' + href + '">' + (s.p ? "Termin anfragen" : "Anfragen") + "</a></div></article>";
+  }
+
+  let markers = new Map(), map = null;
+  function render() {
+    const hits = sorted(ALL.filter(matches));
+    const list = $("list");
+    const title = hits.length === ALL.length ? ALL.length + " Fahrschulen in Berlin" : hits.length + " von " + ALL.length + " Fahrschulen in Berlin";
+    if (!hits.length) {
+      list.innerHTML = "<h1>Keine Treffer</h1>" + '<div class="empty"><p>Keine Fahrschule passt zu allen gewählten Filtern.<br>Entferne einen Filter, zum Beispiel „Freie Plätze“.</p><button class="more" type="button" id="reset">Alle Filter entfernen</button></div>';
+      $("reset").onclick = reset;
+    } else {
+      list.innerHTML = "<h1>" + title + "</h1>" + '<p class="sub">Fahrschulen mit Preisen und freien Plätzen pflegen ihre Angaben selbst.</p>' +
+        hits.slice(0, state.limit).map(row).join("") +
+        (hits.length > state.limit ? '<button class="more" type="button" id="more">Weitere ' + Math.min(30, hits.length - state.limit) + " anzeigen</button>" : "");
+      const m = $("more"); if (m) m.onclick = () => { state.limit += 30; render(); };
+    }
+    if (map) {
+      drawMarkers(hits);
+      const key = hits.map((s) => s.id).join(",");
+      if (hits.length && key !== lastFit) { lastFit = key; map.fitBounds(L.latLngBounds(hits.map((s) => [s.lat, s.lon])), { padding: [60, 60], maxZoom: 14 }); }
+    }
+  }
+  let lastFit = "";
+  function reset() {
+    state.q = ""; state.kl = ""; state.auto = false; state.f.clear(); state.limit = 30;
+    $("q").value = ""; $("kl").value = ""; $("gr").value = "";
+    document.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", "false"));
+    render();
+  }
+
+  function pinHtml(s) {
+    return s.pl ? '<span class="pin price' + (state.active === s.id ? " on" : "") + '">' + s.pl + " €</span>" : '<span class="pin dot' + (state.active === s.id ? " on" : "") + '"></span>';
+  }
+  function drawMarkers(hits) {
+    const keep = new Set(hits.map((s) => s.id));
+    for (const [id, m] of markers) if (!keep.has(id)) { m.remove(); markers.delete(id); }
+    for (const s of hits) {
+      if (markers.has(s.id)) continue;
+      const m = L.marker([s.lat, s.lon], { icon: L.divIcon({ className: "", html: pinHtml(s), iconSize: [0, 0] }), keyboard: true, title: s.n, zIndexOffset: s.pl ? 500 : 0 });
+      m.on("click", () => setActive(s.id, true));
+      m.addTo(map); markers.set(s.id, m);
+    }
+  }
+  function setActive(id, fromMap) {
+    const prev = state.active; state.active = id;
+    for (const pid of [prev, id]) {
+      const s = ALL.find((x) => x.id === pid), m = markers.get(pid);
+      if (s && m) { m.setIcon(L.divIcon({ className: "", html: pinHtml(s), iconSize: [0, 0] })); m.setZIndexOffset(pid === id ? 1000 : (s.pl ? 500 : 0)); }
+    }
+    document.querySelectorAll(".row.on").forEach((r) => r.classList.remove("on"));
+    let el = document.querySelector('.row[data-id="' + CSS.escape(String(id)) + '"]');
+    if (fromMap) {
+      if (!el) { const idx = sorted(ALL.filter(matches)).findIndex((s) => s.id === id); if (idx >= state.limit) { state.limit = idx + 1; render(); el = document.querySelector('.row[data-id="' + CSS.escape(String(id)) + '"]'); } }
+      if (el) { el.classList.add("on"); if (!document.body.classList.contains("showmap")) el.scrollIntoView({ block: "center", behavior: "smooth" }); }
+    } else if (el) el.classList.add("on");
+  }
+
+  // events
+  $("find").addEventListener("submit", (e) => { e.preventDefault(); state.q = $("q").value.trim(); state.limit = 30; render(); });
+  $("q").addEventListener("input", () => { state.q = $("q").value.trim(); state.limit = 30; render(); });
+  $("kl").addEventListener("change", () => { state.kl = $("kl").value; render(); });
+  $("gr").addEventListener("change", () => { state.auto = $("gr").value === "auto"; render(); });
+  $("sort").addEventListener("change", () => { state.sort = $("sort").value; render(); });
+  document.querySelectorAll(".chip").forEach((c) => c.addEventListener("click", () => {
+    const on = c.getAttribute("aria-pressed") !== "true";
+    c.setAttribute("aria-pressed", String(on));
+    on ? state.f.add(c.dataset.f) : state.f.delete(c.dataset.f);
+    state.limit = 30; render();
+  }));
+  $("list").addEventListener("mouseover", (e) => { const r = e.target.closest(".row"); if (r && state.active !== r.dataset.id) setActive(isNaN(r.dataset.id) ? r.dataset.id : Number(r.dataset.id), false); });
+  $("maptoggle").addEventListener("click", () => {
+    const on = document.body.classList.toggle("showmap");
+    $("maptoggle").setAttribute("aria-expanded", String(on));
+    $("maptoggle").querySelector("span").textContent = on ? "Liste" : "Karte";
+    if (on && map) setTimeout(() => map.invalidateSize(), 0);
+  });
+
+  // map
+  if (window.L) {
+    map = L.map("map", { zoomControl: false, attributionControl: true, scrollWheelZoom: true });
+    L.control.zoom({ position: "bottomright" }).addTo(map);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+    }).addTo(map);
+    map.fitBounds(L.latLngBounds(ALL.map((s) => [s.lat, s.lon])), { padding: [30, 30] });
+  }
+  render();
+})();
+</script>
+</body>
+</html>
