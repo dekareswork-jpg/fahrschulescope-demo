@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Fahrschulescope – Fahrschulen in Deutschland vergleichen</title>
+<meta name="description" content="8.708 Fahrschulen in ganz Deutschland vergleichen: Preise, freie Plätze und Sprachen." />
+<meta name="theme-color" content="#070B16" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230A5BA8'/%3E%3Crect x='3' y='3' width='26' height='26' rx='4' fill='none' stroke='white' stroke-width='2'/%3E%3Cpath d='M16 24V10m-5 5 5-5 5 5' stroke='white' stroke-width='3' fill='none'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --night:#070B16; --night-2:#0E1526; --night-3:#18213A; --blue:#0A5BA8; --amber:#FFB020; --white:#F4F6FA;
+  --muted:#9AA4B8; --line:rgba(255,255,255,.12); --green:#47C27E;
+  --font:"Overpass",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--night);color:var(--white);font:400 17px/1.55 var(--font);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+header{position:absolute;inset:0 0 auto;z-index:5}
+.nav{display:flex;align-items:center;gap:34px;height:80px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px}
+.nav nav{display:flex;gap:28px;font-weight:600;font-size:15.5px;color:#C9D1E0}
+.nav nav a:hover{color:#fff}
+.nav .cta{margin-left:auto;display:flex;gap:20px;align-items:center;font-weight:600;font-size:15.5px}
+.nav .btn{height:42px;display:inline-flex;align-items:center;padding:2px 18px 0;border-radius:8px;border:1.5px solid rgba(255,255,255,.4)}
+.nav .btn:hover{border-color:#fff}
+
+.hero{position:relative;height:100svh;min-height:640px;max-height:1000px;overflow:hidden;background:linear-gradient(180deg,#04060C 0%,#0A1226 30%,#1A2442 44%,#2A2A44 50%,#0B0E16 70%)}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(7,11,22,.9)),linear-gradient(90deg,rgba(7,11,22,.75),transparent 55%);pointer-events:none}
+.hero .wrap{position:relative;z-index:2;height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:48px;align-items:end;padding-bottom:56px}
+.hero h1{font-size:clamp(38px,4.4vw,64px);line-height:1;font-weight:900;letter-spacing:-.035em;max-width:12em;text-wrap:balance;text-shadow:0 2px 30px rgba(0,0,0,.5)}
+.hero p{margin-top:18px;font-size:19px;max-width:27em;color:#D3DAE6}
+
+.sign{background:var(--blue);border-radius:16px;padding:8px;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 30px 80px -20px rgba(0,0,0,.8),0 0 60px -10px rgba(10,91,168,.6)}
+.sign-in{border:3px solid #fff;border-radius:10px;padding:20px 22px 8px}
+.sign h2{font-size:15px;font-weight:700;margin-bottom:12px}
+.sign form{display:flex;gap:8px}
+.sign input{flex:1;min-width:0;height:56px;border:0;border-radius:8px;padding:3px 16px 0;font-weight:600;font-size:20px;color:#16191E;outline:0;background:#fff}
+.sign input::placeholder{color:#8A919B;font-weight:400}
+.sign button{height:56px;padding:3px 24px 0;border:0;border-radius:8px;background:var(--amber);color:#16191E;font-weight:800;font-size:18px;cursor:pointer}
+.dest{list-style:none;margin-top:14px;min-height:204px}
+.dest a{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 2px 10px;border-top:2px solid rgba(255,255,255,.28);font-size:26px;font-weight:800}
+.dest a:hover span{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+.dest small{font-size:17px;font-weight:700;opacity:.85;font-variant-numeric:tabular-nums}
+.dest .none{padding:16px 2px;border-top:2px solid rgba(255,255,255,.28);font-size:17px;font-weight:600}
+
+section{padding:120px 0}
+h2.big{font-size:clamp(32px,3.6vw,52px);line-height:1.02;font-weight:900;letter-spacing:-.03em;max-width:15em;text-wrap:balance}
+.lead{color:var(--muted);font-size:18px;max-width:32em;margin-top:16px}
+
+.special{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:64px;align-items:center}
+.posts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.post{position:relative;background:var(--night-2);border-radius:14px;padding:26px 22px 22px;overflow:hidden}
+.post::before{content:"";position:absolute;right:22px;top:24px;width:12px;height:34px;border-radius:3px;background:var(--amber);box-shadow:0 0 18px 2px rgba(255,176,32,.55)}
+.post b{display:block;font-size:64px;line-height:1;font-weight:900;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.post h3{font-size:19px;margin-top:8px}
+.post p{font-size:15px;color:var(--muted);margin-top:4px}
+
+.plates{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;margin-top:48px}
+.plate{background:var(--night-2);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px;border:1px solid var(--line);transition:border-color .15s,background .15s}
+.plate:hover{border-color:rgba(255,176,32,.6);background:var(--night-3)}
+.plate .top{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:700}
+.plate .top span:first-child{color:var(--muted)}
+.plate .free{color:var(--green)}
+.plate h3{font-size:20px;line-height:1.2;font-weight:800}
+.plate .meta{font-size:14.5px;color:var(--muted)}
+.plate .price{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.plate .price b{font-size:26px;font-weight:900;font-variant-numeric:tabular-nums}
+.plate .price small{color:var(--muted);font-size:14px;white-space:nowrap}
+
+.cta-band{background:var(--amber);color:#16191E;border-radius:22px;padding:56px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center}
+.cta-band h2{font-size:clamp(28px,3vw,42px);font-weight:900;letter-spacing:-.025em;line-height:1.05}
+.cta-band p{margin-top:10px;max-width:36em}
+.cta-band a{height:54px;display:inline-flex;align-items:center;padding:2px 26px 0;border-radius:8px;background:#16191E;color:#fff;font-weight:800;white-space:nowrap}
+
+footer{padding:40px 0 56px;color:var(--muted);font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:28px}
+footer nav{display:flex;gap:24px}
+footer a:hover{color:#fff}
+
+@media (max-width:960px){
+  .nav nav,.nav .cta>a:not(.btn){display:none}
+  .hero{height:auto;min-height:100svh;max-height:none}
+  .hero .wrap{grid-template-columns:minmax(0,1fr);gap:24px;padding-top:120px;padding-bottom:28px;align-content:end}
+  .special{grid-template-columns:minmax(0,1fr);gap:32px}
+  .cta-band{grid-template-columns:minmax(0,1fr);padding:36px 24px}
+  section{padding:80px 0}
+}
+@media (max-width:560px){ .wrap{padding:0 18px} .posts{grid-template-columns:1fr} .dest a{font-size:22px} }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#0A5BA8"/><rect x="3" y="3" width="26" height="26" rx="4" fill="none" stroke="#fff" stroke-width="2"/><path d="M16 24V10m-5 5 5-5 5 5" stroke="#fff" stroke-width="3" fill="none"/></svg>Fahrschulescope</a>
+    <nav aria-label="Hauptnavigation">
+      <a href="https://dekareswork-jpg.github.io/suche.html">Fahrschulen</a>
+      <a href="#sonderfahrten">Sonderfahrten</a>
+      <a href="https://dekareswork-jpg.github.io/kosten.html">Kosten</a>
+      <a href="https://dekareswork-jpg.github.io/kod95.html">Berufskraftfahrer</a>
+    </nav>
+    <div class="cta">
+      <a href="https://dekareswork-jpg.github.io/fahrschulen.html">Für Fahrschulen</a>
+      <a class="btn" href="https://dekareswork-jpg.github.io/mein-bereich.html">Anmelden</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div>
+        <h1>Drei Nachtfahrten sind Pflicht. Die richtige Fahrschule auch.</h1>
+        <p>8.708 Fahrschulen in ganz Deutschland. Vergleiche Preise, Sprachen und freie Plätze und frag bis zu vier gleichzeitig an.</p>
+      </div>
+      <div class="sign">
+        <div class="sign-in">
+          <h2>Fahrschule finden</h2>
+          <form action="https://dekareswork-jpg.github.io/suche.html" method="get" autocomplete="off">
+            <label class="vh" for="stadt">Stadt</label>
+            <input id="stadt" name="stadt" placeholder="Wohin? Stadt eingeben" />
+            <button type="submit">Los</button>
+          </form>
+          <ul class="dest" id="dest"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="sonderfahrten">
+    <div class="wrap special">
+      <div>
+        <h2 class="big">Zwölf Sonderfahrten gehören zu jedem Führerschein Klasse B</h2>
+        <p class="lead">Sie kommen zu den normalen Fahrstunden dazu und kosten meist 70 bis 90 Euro pro Stunde. Frag beim Vergleich gezielt nach diesem Preis.</p>
+      </div>
+      <div class="posts">
+        <div class="post"><b>5</b><h3>Überland</h3><p>Landstraßen außerhalb von Ortschaften</p></div>
+        <div class="post"><b>4</b><h3>Autobahn</h3><p>Auffahren, Spurwechsel, hohe Geschwindigkeit</p></div>
+        <div class="post"><b>3</b><h3>Nachtfahrt</h3><p>Bei Dunkelheit, mit Abblend- und Fernlicht</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <h2 class="big">Fahrschulen mit freien Plätzen</h2>
+      <p class="lead">Diese Fahrschulen pflegen Preise und Plätze selbst. Du kannst direkt einen Termin anfragen.</p>
+      <div class="plates" id="partners"></div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="cta-band">
+        <div><h2>Deine Fahrschule ist schon eingetragen.</h2><p>Übernimm den Eintrag kostenlos, pflege Preise und freie Plätze und erhalte Anfragen direkt.</p></div>
+        <a href="https://dekareswork-jpg.github.io/fahrschulen.html">Eintrag übernehmen</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <span>© 2026 Fahrschulescope</span>
+  <nav><a href="https://dekareswork-jpg.github.io/impressum.html">Impressum</a><a href="https://dekareswork-jpg.github.io/datenschutz.html">Datenschutz</a><a href="https://dekareswork-jpg.github.io/kontakt.html">Kontakt</a></nav>
+</div></footer>
+
+<script src="../data/cities.js"></script>
+<script src="../data/partners.js"></script>
+<script>
+(function () {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const CITIES = window.FS_CITIES, BASE = "https://dekareswork-jpg.github.io/";
+  const ARROWS = ['<path d="M18 32V6M8 15l10-10 10 10" stroke="#fff" stroke-width="5" fill="none" stroke-linejoin="round"/>', '<path d="M26 30 10 12M10 25V11h14" stroke="#fff" stroke-width="5" fill="none" stroke-linejoin="round"/>', '<path d="M8 30 25 12M12 11h14v14" stroke="#fff" stroke-width="5" fill="none" stroke-linejoin="round"/>'];
+  const norm = (s) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ß/g, "ss");
+  function drawDest() {
+    const q = norm($("stadt").value.trim());
+    const list = q ? CITIES.filter((c) => norm(c.c).startsWith(q)).concat(CITIES.filter((c) => !norm(c.c).startsWith(q) && norm(c.c).includes(q))).slice(0, 3) : ["Berlin", "Hamburg", "München"].map((n) => CITIES.find((c) => c.c === n));
+    $("dest").innerHTML = list.length ? list.map((c, i) => '<li><a href="' + BASE + "suche.html?stadt=" + encodeURIComponent(c.c) + '"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">' + ARROWS[i] + "</svg><span>" + esc(c.c) + "</span><small>" + c.n + "</small></a></li>").join("") : '<li class="none">Drück auf „Los“, wir suchen im Umkreis.</li>';
+  }
+  $("stadt").addEventListener("input", drawDest); drawDest();
+  $("partners").innerHTML = window.FS_PARTNERS.slice().sort((a, b) => b.f - a.f).map((p) =>
+    '<a class="plate" href="' + BASE + "kurs.html?id=" + encodeURIComponent(p.id) + '"><div class="top"><span>' + esc([p.c, p.d].filter(Boolean).join(", ")) + "</span>" + (p.f > 0 ? '<span class="free">' + p.f + " Plätze frei</span>" : "<span>ausgebucht</span>") + "</div><h3>" + esc(p.n) + '</h3><p class="meta">' + esc(p.l.join(", ")) + '</p><div class="price"><span><b>' + p.pl + " €</b> <small>pro Stunde</small></span><small>Start in " + p.w + (p.w === 1 ? " Woche" : " Wochen") + "</small></div></a>").join("");
+})();
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
+<script type="module">
+const cv = document.getElementById("gl");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (document.createElement("canvas").getContext("webgl2")) {
+  const THREE = await import("three").catch(() => null);
+  if (THREE) night(THREE);
+}
+
+function night(THREE) {
+  const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 700 ? 1.5 : 2));
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.Fog(0x141a30, 40, 320);
+  const camera = new THREE.PerspectiveCamera(58, 1, .1, 600);
+  camera.position.set(1.9, 1.25, 0);
+
+  // glow sprite texture
+  const gc = document.createElement("canvas"); gc.width = gc.height = 64;
+  const gx = gc.getContext("2d"), grd = gx.createRadialGradient(32, 32, 0, 32, 32, 32);
+  grd.addColorStop(0, "rgba(255,255,255,1)"); grd.addColorStop(.25, "rgba(255,255,255,.55)"); grd.addColorStop(1, "rgba(255,255,255,0)");
+  gx.fillStyle = grd; gx.fillRect(0, 0, 64, 64);
+  const glowTex = new THREE.CanvasTexture(gc);
+
+  const LEN = 300; // world length that loops
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(600, 700), new THREE.MeshStandardMaterial({ color: 0x07090d, roughness: 1 }));
+  ground.rotation.x = -Math.PI / 2; ground.position.z = -300; scene.add(ground);
+  // our carriageway: 3 lanes à 3.75 m + shoulder; x from -1 to 12.5
+  const road = new THREE.Mesh(new THREE.PlaneGeometry(14.5, 700), new THREE.MeshStandardMaterial({ color: 0x15181e, roughness: .82, metalness: .05 }));
+  road.rotation.x = -Math.PI / 2; road.position.set(5.75, .01, -300); scene.add(road);
+  const road2 = road.clone(); road2.position.x = -10.25; scene.add(road2); // opposite carriageway
+
+  const white = new THREE.MeshStandardMaterial({ color: 0xdfe3ea, emissive: 0x5a5f68, roughness: .5 });
+  // dashed lane lines (6 m dash, 12 m gap)
+  const dashGeo = new THREE.PlaneGeometry(.15, 6); dashGeo.rotateX(-Math.PI / 2);
+  const perLine = Math.ceil(LEN / 18);
+  const dashes = new THREE.InstancedMesh(dashGeo, white, perLine * 4);
+  const m4 = new THREE.Matrix4(); let di = 0;
+  for (const x of [2.75, 6.5, -8.0, -12.0]) for (let k = 0; k < perLine; k++) { m4.makeTranslation(x, .02, -k * 18); dashes.setMatrixAt(di++, m4); }
+  scene.add(dashes);
+  // solid edge lines
+  for (const x of [-.85, 10.25, -3.4, -17.1]) {
+    const l = new THREE.Mesh(new THREE.PlaneGeometry(.2, 700), white); l.rotation.x = -Math.PI / 2; l.position.set(x, .02, -300); scene.add(l);
+  }
+  // guardrails
+  const railMat = new THREE.MeshStandardMaterial({ color: 0x8b93a1, metalness: .8, roughness: .35 });
+  for (const x of [-1.9, -2.4, 12.2]) {
+    const r = new THREE.Mesh(new THREE.BoxGeometry(.08, .32, 700), railMat); r.position.set(x, .62, -300); scene.add(r);
+  }
+  // Leitpfosten with amber reflectors (every 50 m) and rail posts (every 4 m)
+  const postGeo = new THREE.BoxGeometry(.12, 1, .12);
+  const posts = new THREE.InstancedMesh(postGeo, new THREE.MeshStandardMaterial({ color: 0xe8ebf0, roughness: .6 }), 12);
+  const refl = new THREE.InstancedMesh(new THREE.PlaneGeometry(.09, .18), new THREE.MeshBasicMaterial({ color: 0xffb020 }), 12);
+  for (let k = 0; k < 6; k++) {
+    m4.makeTranslation(12.9, .5, -k * 50); posts.setMatrixAt(k, m4); m4.makeTranslation(12.83, .82, -k * 50 + .07); refl.setMatrixAt(k, m4);
+    m4.makeTranslation(-1.4, .5, -k * 50 - 25); posts.setMatrixAt(6 + k, m4); m4.makeTranslation(-1.33, .82, -k * 50 - 25 + .07); refl.setMatrixAt(6 + k, m4);
+  }
+  const reflGlow = [];
+  for (let k = 0; k < 12; k++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xffa31a, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })); s.scale.set(.7, .7, 1); scene.add(s); reflGlow.push(s); }
+  const postsGroup = new THREE.Group(); postsGroup.add(posts, refl); scene.add(postsGroup);
+
+  // headlight cone of our car
+  const spot = new THREE.SpotLight(0xfff4dd, 520, 140, .45, .5, 1.4);
+  spot.position.set(1.9, 1, 1); spot.target.position.set(2.6, 0, -40); scene.add(spot, spot.target);
+  scene.add(new THREE.HemisphereLight(0x3a4a7a, 0x0a0c10, .7));
+
+  // street lights on the median, every 60 m, with warm light pools on the road
+  const lamps = new THREE.Group(); scene.add(lamps);
+  const poleMat = new THREE.MeshStandardMaterial({ color: 0x5a6170, metalness: .6, roughness: .5 });
+  for (let k = 0; k < 6; k++) {
+    const zz = -k * 60 - 20;
+    const pole = new THREE.Mesh(new THREE.BoxGeometry(.18, 10, .18), poleMat); pole.position.set(-2.15, 5, zz);
+    const arm = new THREE.Mesh(new THREE.BoxGeometry(2.6, .12, .12), poleMat); arm.position.set(-.9, 9.9, zz);
+    const head = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xffc27a, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })); head.scale.set(2.2, 2.2, 1); head.position.set(.3, 9.75, zz);
+    const pool = new THREE.Mesh(new THREE.PlaneGeometry(16, 26), new THREE.MeshBasicMaterial({ map: glowTex, color: 0xffa860, transparent: true, opacity: .32, blending: THREE.AdditiveBlending, depthWrite: false }));
+    pool.rotation.x = -Math.PI / 2; pool.position.set(2.4, .03, zz);
+    lamps.add(pole, arm, head, pool);
+  }
+
+  // traffic: cars as light pairs
+  function lightPair(color, size) {
+    const g = new THREE.Group();
+    for (const dx of [-.75, .75]) {
+      const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
+      s.scale.set(size, size, 1); s.position.x = dx; g.add(s);
+    }
+    const refl = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color, transparent: true, opacity: .25, blending: THREE.AdditiveBlending, depthWrite: false }));
+    refl.scale.set(2.6, .5, 1); refl.position.y = -.62; g.add(refl);
+    scene.add(g); return g;
+  }
+  const ahead = [], oncoming = [];
+  for (let i = 0; i < 5; i++) { const g = lightPair(0xff2a1a, .55); g.userData = { x: [6.5, 2.75, 10.2][i % 3], z: -60 - i * 55, v: 3 + Math.random() * 7 }; g.position.set(g.userData.x, .75, g.userData.z); ahead.push(g); }
+  for (let i = 0; i < 6; i++) { const g = lightPair(0xfff1d6, 1.6); g.userData = { x: [-6.5, -10.2, -14][i % 3], z: -40 - i * 50, v: 55 + Math.random() * 15 }; g.position.set(g.userData.x, .7, g.userData.z); oncoming.push(g); }
+
+  // distant city lights at the horizon
+  const N = 900, cp = new Float32Array(N * 3), cc = new Float32Array(N * 3);
+  for (let i = 0; i < N; i++) {
+    cp[i * 3] = (Math.random() - .5) * 900; cp[i * 3 + 1] = Math.pow(Math.random(), 3) * 14; cp[i * 3 + 2] = -420 - Math.random() * 120;
+    const warm = Math.random() < .7; cc[i * 3] = 1; cc[i * 3 + 1] = warm ? .72 : .92; cc[i * 3 + 2] = warm ? .38 : 1;
+  }
+  const cg = new THREE.BufferGeometry(); cg.setAttribute("position", new THREE.BufferAttribute(cp, 3)); cg.setAttribute("color", new THREE.BufferAttribute(cc, 3));
+  const city = new THREE.Points(cg, new THREE.PointsMaterial({ size: 2.2, map: glowTex, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false, sizeAttenuation: true }));
+  scene.add(city);
+
+  function resize() {
+    const r = cv.getBoundingClientRect(); renderer.setSize(r.width, r.height, false);
+    camera.aspect = r.width / Math.max(1, r.height); camera.fov = camera.aspect < 1 ? 72 : 58; camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(resize).observe(cv); resize();
+
+  let mx = 0; addEventListener("pointermove", (e) => { mx = e.clientX / innerWidth - .5; });
+  let z = 0, look = 0, visible = true, last = performance.now(), raf = 0;
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) loop(); }).observe(cv);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) loop(); });
+  const SPEED = 33; // m/s ≈ 120 km/h
+  function step(dt) {
+    z += SPEED * dt;
+    dashes.position.z = z % 18; postsGroup.position.z = z % 50; lamps.position.z = z % 60;
+    for (let k = 0; k < 12; k++) { const p = new THREE.Vector3(); refl.getMatrixAt(k, m4); p.setFromMatrixPosition(m4); p.z += postsGroup.position.z; reflGlow[k].position.copy(p); reflGlow[k].material.opacity = Math.max(.1, 1 - (-p.z) / 160); }
+    for (const g of ahead) { g.userData.z += (SPEED - g.userData.v) * dt * .25; if (g.userData.z > 2) g.userData.z -= 300; g.position.z = g.userData.z; }
+    for (const g of oncoming) { g.userData.z += (SPEED + g.userData.v) * dt; if (g.userData.z > 4) { g.userData.z -= 300; } g.position.z = g.userData.z; }
+    look += (mx * .12 - look) * Math.min(1, dt * 3);
+    camera.position.y = 1.25 + Math.sin(z * .09) * .006;
+    camera.lookAt(2.4 + look * 30, -1.2, -60);
+  }
+  function loop() {
+    cancelAnimationFrame(raf);
+    if (!visible || document.hidden) return;
+    raf = requestAnimationFrame((t) => { const dt = Math.min(.05, (t - last) / 1000); last = t; if (!reduce) step(dt); renderer.render(scene, camera); loop(); });
+  }
+  step(0); renderer.render(scene, camera); loop();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Fahrschulescope – Fahrschulen in Deutschland vergleichen</title>
+<meta name="description" content="8.708 Fahrschulen in ganz Deutschland vergleichen: Preise, freie Plätze und Sprachen. Mit Kostenrechner und Weg zum Führerschein." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230A5BA8'/%3E%3Crect x='3' y='3' width='26' height='26' rx='4' fill='none' stroke='white' stroke-width='2'/%3E%3Cpath d='M16 24V10m-5 5 5-5 5 5' stroke='white' stroke-width='3' fill='none'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --blue:#0A5BA8; --blue-ink:#07457F; --blue-soft:#E6EEF7; --yellow:#F7B500; --asphalt:#24282F; --asphalt-2:#33383F;
+  --paper:#F3F4F2; --ink:#16191E; --muted:#5E6570; --line:#DADDDF; --green:#1B7A46;
+  --font:"Overpass",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--font);-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:50;color:#fff;transition:background .25s,color .25s,box-shadow .25s}
+header.solid{background:#fff;color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.nav{display:flex;align-items:center;gap:34px;height:76px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.01em}
+.nav nav{display:flex;gap:28px;font-weight:600;font-size:15.5px}
+.nav nav a{padding:4px 0;border-bottom:2px solid transparent}
+.nav nav a:hover{border-color:currentColor}
+.nav .cta{margin-left:auto;display:flex;gap:20px;align-items:center;font-weight:600;font-size:15.5px}
+.nav .btn{height:42px;display:inline-flex;align-items:center;padding:2px 18px 0;border-radius:8px;background:#fff;color:var(--ink);font-weight:700}
+header.solid .btn{background:var(--blue);color:#fff}
+
+/* hero */
+.hero{position:relative;min-height:100svh;max-height:1000px;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--asphalt)}
+.hero video,.hero .shade{position:absolute;inset:0;width:100%;height:100%}
+.hero video{object-fit:cover}
+.hero .shade{background:linear-gradient(180deg,rgba(18,21,26,.6) 0%,rgba(18,21,26,.05) 32%,rgba(18,21,26,.25) 60%,rgba(18,21,26,.86) 100%)}
+.hero .wrap{position:relative;width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,540px);gap:48px;align-items:end;padding-bottom:56px}
+.hero h1{font-size:clamp(42px,5.4vw,80px);line-height:.98;font-weight:900;letter-spacing:-.035em;max-width:9.5em;text-wrap:balance}
+.hero p{margin-top:18px;font-size:19px;max-width:28em;color:#E7EAEE}
+.trust{display:flex;gap:22px;flex-wrap:wrap;margin-top:24px;font-size:15px;font-weight:600;color:#D5DAE0}
+.trust span{display:inline-flex;align-items:center;gap:8px}
+
+.sign{background:var(--blue);border-radius:16px;padding:8px;box-shadow:0 24px 60px -20px rgba(0,0,0,.6)}
+.sign-in{border:3px solid #fff;border-radius:10px;padding:20px 22px 8px}
+.sign-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:15px;font-weight:700}
+.sign-top .tabs{display:flex;gap:4px;background:rgba(255,255,255,.14);border-radius:8px;padding:3px}
+.sign-top .tabs button{border:0;background:none;color:#fff;font-weight:700;font-size:14px;padding:5px 10px 3px;border-radius:6px;cursor:pointer}
+.sign-top .tabs button[aria-pressed="true"]{background:#fff;color:var(--blue)}
+.sign form{display:flex;gap:8px}
+.sign input{flex:1;min-width:0;height:56px;border:0;border-radius:8px;padding:3px 16px 0;font-weight:600;font-size:20px;color:var(--ink);outline:0}
+.sign input::placeholder{color:#8A919B;font-weight:400}
+.sign button.go{height:56px;padding:3px 24px 0;border:0;border-radius:8px;background:var(--yellow);color:var(--ink);font-weight:800;font-size:18px;cursor:pointer}
+.sign button.go:hover{background:#FFC72C}
+.dest{list-style:none;margin-top:14px;min-height:213px}
+.dest a{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 2px 10px;border-top:2px solid rgba(255,255,255,.28);font-size:26px;font-weight:800;letter-spacing:-.01em;animation:in .25s ease both}
+.dest a:hover span,.dest a:focus-visible span{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+.dest small{font-size:17px;font-weight:700;opacity:.85;font-variant-numeric:tabular-nums;text-align:right}
+.dest small i{display:block;font-style:normal;font-size:12px;font-weight:600;opacity:.8}
+.dest .none{padding:16px 2px;border-top:2px solid rgba(255,255,255,.28);font-size:17px;font-weight:600;opacity:.92}
+@keyframes in{from{opacity:0;transform:translateY(4px)}}
+
+/* sections */
+section{padding:120px 0}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:end;margin-bottom:56px}
+h2.big{font-size:clamp(32px,3.6vw,52px);line-height:1.02;font-weight:900;letter-spacing:-.03em;max-width:15em;text-wrap:balance}
+.head p{color:var(--muted);max-width:30em;font-size:18px}
+
+/* partner rest stop */
+.rast{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.plate{background:#fff;border-radius:12px;border:3px solid var(--blue);padding:20px 20px 18px;display:flex;flex-direction:column;gap:12px;transition:transform .15s,box-shadow .15s}
+.plate:hover{transform:translateY(-2px);box-shadow:0 14px 30px -18px rgba(10,91,168,.55)}
+.plate .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.plate .city{font-size:14px;font-weight:700;color:var(--blue)}
+.plate h3{font-size:20px;line-height:1.2;font-weight:800;letter-spacing:-.01em}
+.plate .free{font-size:14px;font-weight:700;color:var(--green);white-space:nowrap}
+.plate .full{font-size:14px;font-weight:600;color:var(--muted);white-space:nowrap}
+.plate .pic{display:flex;gap:6px;flex-wrap:wrap}
+.plate .pic span{height:28px;min-width:28px;padding:3px 7px 0;border-radius:5px;background:var(--blue);color:#fff;font-size:13px;font-weight:800;display:inline-grid;place-items:center}
+.plate .price{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 12px;border-top:2px solid var(--blue-soft);padding-top:12px;margin-top:auto}
+.plate .price>*{white-space:nowrap}
+.plate .price b{font-size:26px;font-weight:900;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.plate .price small{color:var(--muted);font-size:14px}
+.plate .langs{font-size:14px;color:var(--muted)}
+
+/* route */
+.routebox{position:relative}
+.route{position:relative;list-style:none;margin-left:26px;padding-left:72px}
+.road{position:absolute;left:26px;top:0;bottom:0;width:18px;border-radius:9px;background:repeating-linear-gradient(180deg,#fff 0 18px,transparent 18px 36px) 8px 0/2px 100% no-repeat,var(--asphalt)}
+.car{position:absolute;left:-7px;top:0;width:32px;height:48px;transform:translateY(var(--y,0px));transition:transform .08s linear;filter:drop-shadow(0 6px 8px rgba(0,0,0,.25))}
+.route li{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:32px;padding:0 0 64px}
+.route li:last-child{padding-bottom:0}
+.exit{position:absolute;left:-90px;top:-2px;min-width:46px;height:34px;padding:3px 8px 0;border-radius:6px;background:#9AA1AB;color:#fff;font-weight:800;font-size:18px;display:grid;place-items:center;box-shadow:0 0 0 3px var(--paper);transition:background .3s}
+.route li.passed .exit{background:var(--blue)}
+.route h3{font-size:24px;font-weight:800;letter-spacing:-.015em;line-height:1.2}
+.route p{color:var(--muted);margin-top:6px;max-width:34em}
+.route .cost{font-weight:800;font-size:20px;text-align:right;font-variant-numeric:tabular-nums}
+.route .cost small{display:block;font-size:14px;font-weight:600;color:var(--muted)}
+.route .tip{display:inline-block;margin-top:10px;font-size:14.5px;font-weight:600;color:var(--blue-ink);background:var(--blue-soft);padding:5px 10px 3px;border-radius:6px}
+
+/* classes */
+.classes{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:14px}
+.cls{background:#fff;border:2px solid var(--ink);border-radius:8px;padding:16px 14px 14px;display:grid;gap:8px;justify-items:start;transition:background .15s,color .15s}
+.cls:hover{background:var(--ink);color:#fff}
+.cls svg{height:34px;width:auto}
+.cls b{font-size:28px;font-weight:900;line-height:1;letter-spacing:-.02em}
+.cls span{font-size:14.5px;line-height:1.35}
+.cls small{font-size:13.5px;font-weight:700;opacity:.75}
+
+/* calc */
+.calc{background:var(--asphalt);color:#fff}
+.calc .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:start}
+.calc h2.big{color:#fff}
+.calc p.lead{color:#C3C8CF;margin-top:16px;max-width:28em;font-size:18px}
+.sl{margin-bottom:24px}
+.sl div{display:flex;justify-content:space-between;font-weight:700;margin-bottom:6px}
+.sl output{font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--yellow);height:28px}
+.stack{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:26px 0 12px;background:var(--asphalt-2)}
+.stack i{display:block;height:100%;transition:width .2s}
+.keys{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;font-size:14.5px;color:#C3C8CF}
+.keys span{display:flex;justify-content:space-between;gap:10px}
+.keys span::before{content:"";width:10px;height:10px;border-radius:2px;background:var(--c);margin-top:5px;flex:none}
+.keys span em{font-style:normal;margin-right:auto}
+.keys b{color:#fff;font-variant-numeric:tabular-nums}
+.total{margin-top:22px;padding-top:20px;border-top:2px dashed rgba(255,255,255,.35);display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.total span{color:#C3C8CF}
+.total b{font-size:clamp(40px,4vw,58px);font-weight:900;color:var(--yellow);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+
+/* faq */
+.faq{max-width:860px}
+.faq details{border-top:2px solid var(--ink);padding:18px 0}
+.faq details:last-child{border-bottom:2px solid var(--ink)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;font-size:20px;font-weight:800;letter-spacing:-.01em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";width:22px;height:22px;flex:none;margin-top:2px;background:linear-gradient(var(--ink) 0 0) center/14px 3px no-repeat,linear-gradient(var(--ink) 0 0) center/3px 14px no-repeat;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{margin-top:10px;color:var(--muted);max-width:44em}
+
+/* schools band */
+.yield{background:var(--yellow)}
+.yield .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:40px;align-items:center;padding-top:64px;padding-bottom:64px}
+.yield h2{font-size:clamp(28px,3vw,40px);font-weight:900;letter-spacing:-.025em;line-height:1.05}
+.yield p{margin-top:8px;max-width:36em}
+.yield a{height:54px;display:inline-flex;align-items:center;padding:2px 26px 0;border-radius:8px;background:var(--ink);color:#fff;font-weight:800;white-space:nowrap}
+.yield a:hover{background:#000}
+
+footer{background:#fff;padding:56px 0 40px;font-size:15px;color:var(--muted)}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px}
+.fgrid h4{color:var(--ink);font-size:15px;margin-bottom:10px}
+.fgrid ul{list-style:none;display:grid;gap:6px}
+.fgrid a:hover{color:var(--ink);text-decoration:underline}
+.fbottom{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (max-width:960px){
+  .nav nav,.nav .cta>a:not(.btn){display:none}
+  .hero{min-height:0;max-height:none;padding-top:104px}
+  .hero .shade{background:linear-gradient(180deg,rgba(18,21,26,.72),rgba(18,21,26,.55) 50%,rgba(18,21,26,.88))}
+  .hero .wrap{grid-template-columns:minmax(0,1fr);gap:28px;padding-bottom:28px}
+  .head,.calc .wrap{grid-template-columns:minmax(0,1fr);gap:20px}
+  .route li{grid-template-columns:minmax(0,1fr);gap:8px}
+  .route .cost{text-align:left}
+  .yield .wrap{grid-template-columns:minmax(0,1fr)}
+  .yield svg{display:none}
+  .fgrid{grid-template-columns:1fr 1fr}
+  section{padding:80px 0}
+}
+@media (max-width:520px){ .wrap{padding:0 18px} .dest a{font-size:22px} .route{margin-left:8px;padding-left:62px} .road{left:8px} .exit{left:-72px} .keys{grid-template-columns:1fr} }
+@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} .hero video{display:none} .hero{background:var(--asphalt) url(https://dekareswork-jpg.github.io/img/berlin-a100-poster.webp) center/cover} .dest a{animation:none} .car{transition:none} }
+</style>
+</head>
+<body>
+<header id="hdr">
+  <div class="wrap nav">
+    <a class="logo" href="#"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#0A5BA8"/><rect x="3" y="3" width="26" height="26" rx="4" fill="none" stroke="#fff" stroke-width="2"/><path d="M16 24V10m-5 5 5-5 5 5" stroke="#fff" stroke-width="3" fill="none"/></svg>Fahrschulescope</a>
+    <nav aria-label="Hauptnavigation">
+      <a href="#rast">Fahrschulen</a>
+      <a href="#weg">Ablauf</a>
+      <a href="#klassen">Klassen</a>
+      <a href="#kosten">Kosten</a>
+    </nav>
+    <div class="cta">
+      <a href="https://dekareswork-jpg.github.io/fahrschulen.html">Für Fahrschulen</a>
+      <a class="btn" href="https://dekareswork-jpg.github.io/mein-bereich.html">Anmelden</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <video id="vid" autoplay muted loop playsinline poster="https://dekareswork-jpg.github.io/img/berlin-a100-poster.webp" aria-hidden="true" tabindex="-1"><source src="https://dekareswork-jpg.github.io/img/berlin-a100.mp4" type="video/mp4" /></video>
+    <div class="shade"></div>
+    <div class="wrap">
+      <div>
+        <h1>Die richtige Fahrschule ist näher, als du denkst.</h1>
+        <p>8.708 Fahrschulen in ganz Deutschland. Vergleiche Preise, Sprachen und freie Plätze und frag bis zu vier gleichzeitig an.</p>
+        <div class="trust">
+          <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F7B500" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg>Kostenlos für Fahrschüler</span>
+          <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F7B500" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg>Keine Anmeldung nötig</span>
+        </div>
+      </div>
+      <div class="sign">
+        <div class="sign-in">
+          <div class="sign-top">
+            <span id="signLabel">Fahrschule finden</span>
+            <div class="tabs" role="group" aria-label="Was suchst du?">
+              <button type="button" data-mode="b" aria-pressed="true">Auto &amp; Motorrad</button>
+              <button type="button" data-mode="c95" aria-pressed="false">Lkw &amp; Bus</button>
+            </div>
+          </div>
+          <form id="sf" action="https://dekareswork-jpg.github.io/suche.html" method="get" autocomplete="off">
+            <label class="vh" for="stadt">Stadt</label>
+            <input id="stadt" name="stadt" placeholder="Wohin? Stadt eingeben" role="combobox" aria-controls="dest" aria-expanded="true" aria-autocomplete="list" />
+            <input type="hidden" name="klasse" id="kl" value="B" />
+            <button class="go" type="submit">Los</button>
+          </form>
+          <ul class="dest" id="dest" role="listbox" aria-label="Städte"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="rast">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="big">Fahrschulen mit freien Plätzen</h2>
+        <p>Diese Fahrschulen pflegen Preise und Plätze selbst. Du kannst direkt einen Termin anfragen.</p>
+      </div>
+      <div class="rast" id="partners"></div>
+    </div>
+  </section>
+
+  <section id="weg" style="padding-top:0">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="big">Fünf Ausfahrten bis zum Führerschein</h2>
+        <p>Was du wann brauchst und was es ungefähr kostet. Sehtest, Erste Hilfe und Antrag kannst du in beliebiger Reihenfolge erledigen.</p>
+      </div>
+      <div class="routebox">
+        <span class="road" aria-hidden="true"><svg class="car" id="car" viewBox="0 0 32 48"><rect x="3" y="2" width="26" height="44" rx="9" fill="#F7B500"/><rect x="7" y="10" width="18" height="10" rx="3" fill="#16191E" opacity=".85"/><rect x="7" y="31" width="18" height="7" rx="3" fill="#16191E" opacity=".7"/><rect x="5" y="2" width="6" height="3" rx="1.5" fill="#fff"/><rect x="21" y="2" width="6" height="3" rx="1.5" fill="#fff"/></svg></span>
+        <ol class="route" id="route">
+          <li><span class="exit">1</span><div><h3>Fahrschule wählen und anmelden</h3><p>Vergleiche Grundgebühr, Preis pro Fahrstunde und den frühesten Start. Die Anmeldung ist kostenlos.</p><span class="tip">Tipp: bis zu vier Fahrschulen gleichzeitig anfragen</span></div><div class="cost">300–500 €<small>Grundgebühr</small></div></li>
+          <li><span class="exit">2</span><div><h3>Sehtest beim Optiker</h3><p>Dauert zehn Minuten. Die Bescheinigung ist zwei Jahre gültig.</p></div><div class="cost">6–10 €<small>beim Optiker</small></div></li>
+          <li><span class="exit">3</span><div><h3>Erste-Hilfe-Kurs</h3><p>Ein Tag mit neun Unterrichtseinheiten, zum Beispiel beim DRK oder den Maltesern.</p></div><div class="cost">50–60 €<small>ein Samstag</small></div></li>
+          <li><span class="exit">4</span><div><h3>Antrag bei der Führerscheinstelle</h3><p>Mit Passbild, Ausweis, Sehtest und Erste-Hilfe-Nachweis. Viele Fahrschulen reichen ihn für dich ein.</p><span class="tip">Bearbeitung meist 4–8 Wochen</span></div><div class="cost">ca. 43 €<small>Gebühr</small></div></li>
+          <li><span class="exit">5</span><div><h3>Theorie, Fahrstunden, Prüfung</h3><p>14 Doppelstunden Theorie, Übungsfahrten nach Bedarf, 12 Sonderfahrten und zwei Prüfungen bei TÜV oder DEKRA.</p></div><div class="cost">2.500–3.500 €<small>je nach Stunden</small></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="klassen" style="padding-top:0">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="big">Welcher Führerschein passt zu dir?</h2>
+        <p>Mindestalter laut Fahrerlaubnis-Verordnung. Ein Klick zeigt dir passende Fahrschulen.</p>
+      </div>
+      <div class="classes" id="classes"></div>
+    </div>
+  </section>
+
+  <section class="calc" id="kosten">
+    <div class="wrap">
+      <div>
+        <h2 class="big">Was kostet dein Führerschein Klasse B?</h2>
+        <p class="lead">Stell ein, was deine Fahrschule verlangt. Die 12 Sonderfahrten sind Pflicht und schon eingerechnet.</p>
+      </div>
+      <form id="calc">
+        <div class="sl"><div><label for="c1">Normale Fahrstunden</label><output id="o1"></output></div><input id="c1" type="range" min="10" max="50" value="25" /></div>
+        <div class="sl"><div><label for="c2">Preis pro Fahrstunde</label><output id="o2"></output></div><input id="c2" type="range" min="45" max="90" value="62" /></div>
+        <div class="sl"><div><label for="c3">Grundgebühr</label><output id="o3"></output></div><input id="c3" type="range" min="200" max="700" step="10" value="400" /></div>
+        <div class="stack" aria-hidden="true"><i id="b1" style="background:#F7B500"></i><i id="b2" style="background:#5EA0E0"></i><i id="b3" style="background:#FFFFFF"></i><i id="b4" style="background:#8B93A0"></i></div>
+        <div class="keys">
+          <span style="--c:#F7B500"><em>Fahrstunden</em><b id="k1"></b></span>
+          <span style="--c:#5EA0E0"><em>Sonderfahrten (12)</em><b id="k2"></b></span>
+          <span style="--c:#FFFFFF"><em>Grundgebühr</em><b id="k3"></b></span>
+          <span style="--c:#8B93A0"><em>Prüfungen</em><b id="k4"></b></span>
+        </div>
+        <div class="total"><span>Geschätzt insgesamt</span><b id="tot"></b></div>
+      </form>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="head"><h2 class="big">Häufige Fragen</h2><p>Kurz und ohne Kleingedrucktes.</p></div>
+      <div class="faq">
+        <details open><summary>Kostet Fahrschulescope etwas?</summary><p>Nein. Suchen, vergleichen und anfragen ist für Fahrschüler kostenlos. Fahrschulen zahlen, wenn sie ihren Eintrag erweitern.</p></details>
+        <details><summary>Wie viele Fahrstunden brauche ich?</summary><p>Im Durchschnitt 25 bis 35 normale Fahrstunden, dazu die 12 Pflicht-Sonderfahrten. Wer vorher noch nie gefahren ist, braucht oft etwas mehr.</p></details>
+        <details><summary>Ab wann kann ich mit dem Führerschein anfangen?</summary><p>Für Klasse B mit 16 ½ Jahren, wenn du mit 17 begleitet fahren willst (BF17). Die Prüfung ist frühestens einen Monat vor dem 17. Geburtstag möglich.</p></details>
+        <details><summary>Kann ich die Ausbildung auf Türkisch oder Arabisch machen?</summary><p>Die Theorieprüfung gibt es in 12 Fremdsprachen, darunter Türkisch und Arabisch. Viele Fahrschulen unterrichten auch in diesen Sprachen. Nutze den Sprachfilter bei der Suche.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <div class="yield">
+    <div class="wrap">
+      <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="12" width="40" height="40" rx="4" transform="rotate(45 32 32)" fill="#fff"/><rect x="18" y="18" width="28" height="28" rx="2" transform="rotate(45 32 32)" fill="#F7B500" stroke="#16191E" stroke-width="2"/></svg>
+      <div>
+        <h2>Deine Fahrschule ist schon eingetragen.</h2>
+        <p>Übernimm den Eintrag kostenlos, pflege Preise und freie Plätze und erhalte Anfragen von Fahrschülern direkt.</p>
+      </div>
+      <a href="https://dekareswork-jpg.github.io/fahrschulen.html">Eintrag übernehmen</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><a class="logo" href="#" style="color:var(--ink)"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#0A5BA8"/><rect x="3" y="3" width="26" height="26" rx="4" fill="none" stroke="#fff" stroke-width="2"/><path d="M16 24V10m-5 5 5-5 5 5" stroke="#fff" stroke-width="3" fill="none"/></svg>Fahrschulescope</a><p style="margin-top:12px;max-width:22em">Das unabhängige Verzeichnis für Fahrschulen in Deutschland.</p></div>
+      <div><h4>Fahrschüler</h4><ul><li><a href="https://dekareswork-jpg.github.io/suche.html">Fahrschule finden</a></li><li><a href="https://dekareswork-jpg.github.io/kosten.html">Kostenrechner</a></li><li><a href="https://dekareswork-jpg.github.io/platz-alarm.html">Platz-Alarm</a></li></ul></div>
+      <div><h4>Fahrschulen</h4><ul><li><a href="https://dekareswork-jpg.github.io/fahrschulen.html">Eintrag übernehmen</a></li><li><a href="https://dekareswork-jpg.github.io/plaetze.html">Freie Plätze melden</a></li><li><a href="https://dekareswork-jpg.github.io/kurs-panel.html">Fahrschul-Login</a></li></ul></div>
+      <div><h4>Städte</h4><ul id="fcities"></ul></div>
+    </div>
+    <div class="fbottom"><span>© 2026 Fahrschulescope</span><span><a href="https://dekareswork-jpg.github.io/impressum.html">Impressum</a> &nbsp; <a href="https://dekareswork-jpg.github.io/datenschutz.html">Datenschutz</a></span></div>
+  </div>
+</footer>
+
+<script src="../data/cities.js"></script>
+<script src="../data/partners.js"></script>
+<script>
+(function () {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const eur = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ".") + " €";
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const CITIES = window.FS_CITIES, PARTNERS = window.FS_PARTNERS;
+  const BASE = "https://dekareswork-jpg.github.io/";
+
+  // header
+  const hdr = $("hdr");
+  const onScroll = () => hdr.classList.toggle("solid", scrollY > innerHeight * 0.6);
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+  // hero video off-screen pause
+  const vid = $("vid");
+  new IntersectionObserver(([e]) => { if (reduce || !e.isIntersecting) vid.pause(); else vid.play().catch(() => {}); }).observe(vid);
+
+  // sign: live destinations
+  const ARROWS = [
+    '<path d="M18 32V6M8 15l10-10 10 10" stroke="#fff" stroke-width="5" fill="none" stroke-linejoin="round"/>',
+    '<path d="M26 30 10 12M10 25V11h14" stroke="#fff" stroke-width="5" fill="none" stroke-linejoin="round"/>',
+    '<path d="M8 30 25 12M12 11h14v14" stroke="#fff" stroke-width="5" fill="none" stroke-linejoin="round"/>'
+  ];
+  const BL = { BW: "Baden-Württemberg", BY: "Bayern", BE: "Berlin", BB: "Brandenburg", HB: "Bremen", HH: "Hamburg", HE: "Hessen", MV: "Mecklenburg-Vorpommern", NI: "Niedersachsen", NW: "Nordrhein-Westfalen", RP: "Rheinland-Pfalz", SL: "Saarland", SN: "Sachsen", ST: "Sachsen-Anhalt", SH: "Schleswig-Holstein", TH: "Thüringen" };
+  let mode = "b";
+  const norm = (s) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ß/g, "ss");
+  function link(c) { return BASE + "suche.html?stadt=" + encodeURIComponent(c.c) + (mode === "c95" ? "&klasse=C" : "&klasse=B"); }
+  function drawDest() {
+    const q = norm($("stadt").value.trim());
+    const list = q ? CITIES.filter((c) => norm(c.c).startsWith(q)).concat(CITIES.filter((c) => !norm(c.c).startsWith(q) && norm(c.c).includes(q))).slice(0, 3) : ["Berlin", "Hamburg", "München"].map((n) => CITIES.find((c) => c.c === n));
+    $("dest").innerHTML = list.length
+      ? list.map((c, i) => '<li role="option"><a href="' + link(c) + '"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">' + ARROWS[i] + "</svg><span>" + esc(c.c) + "</span><small>" + c.n + "<i>" + esc(BL[c.bl] || "") + "</i></small></a></li>").join("")
+      : '<li class="none">Diese Stadt ist nicht unter den 80 größten. Drück auf „Los“, wir suchen im Umkreis.</li>';
+  }
+  $("stadt").addEventListener("input", drawDest);
+  $("stadt").addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown") { const a = $("dest").querySelector("a"); if (a) { e.preventDefault(); a.focus(); } }
+  });
+  $("dest").addEventListener("keydown", (e) => {
+    const items = [...$("dest").querySelectorAll("a")], i = items.indexOf(document.activeElement);
+    if (e.key === "ArrowDown" && i < items.length - 1) { e.preventDefault(); items[i + 1].focus(); }
+    if (e.key === "ArrowUp") { e.preventDefault(); (i > 0 ? items[i - 1] : $("stadt")).focus(); }
+  });
+  document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => {
+    mode = b.dataset.mode;
+    document.querySelectorAll(".tabs button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    $("kl").value = mode === "c95" ? "C" : "B";
+    $("signLabel").textContent = mode === "c95" ? "Berufskraftfahrer-Schule finden" : "Fahrschule finden";
+    drawDest();
+  }));
+  drawDest();
+
+  // partners
+  $("partners").innerHTML = PARTNERS.slice().sort((a, b) => b.f - a.f).map((p) => {
+    const cls = p.k.filter((k) => ["B", "B197", "BF17", "A", "A2", "BE", "C", "CE"].includes(k)).slice(0, 5);
+    return '<a class="plate" href="' + BASE + "kurs.html?id=" + encodeURIComponent(p.id) + '">' +
+      '<div class="top"><span class="city">' + esc([p.c, p.d].filter(Boolean).join(", ")) + "</span>" + (p.f > 0 ? '<span class="free">' + p.f + " Plätze frei</span>" : '<span class="full">ausgebucht</span>') + "</div>" +
+      "<h3>" + esc(p.n) + "</h3>" +
+      '<div class="pic">' + cls.map((k) => "<span>" + esc(k) + "</span>").join("") + "</div>" +
+      '<div class="langs">' + esc(p.l.join(", ")) + "</div>" +
+      '<div class="price"><span><b>' + p.pl + " €</b> <small>pro Stunde</small></span><small>Start in " + p.w + (p.w === 1 ? " Woche" : " Wochen") + "</small></div></a>";
+  }).join("");
+
+  // classes
+  const P = {
+    moped: '<svg viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="24" r="6"/><circle cx="38" cy="24" r="6"/><path d="M10 24h14l6-12h6M30 12l8 12M18 14h8"/></svg>',
+    moto: '<svg viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="23" r="7"/><circle cx="39" cy="23" r="7"/><path d="M9 23l9-10h10l5 10M33 9h5l1 14M18 13l4-6h6"/></svg>',
+    car: '<svg viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22v-6l5-8h22l9 8h4v6z"/><circle cx="13" cy="24" r="4" fill="#fff"/><circle cx="36" cy="24" r="4" fill="#fff"/></svg>',
+    trailer: '<svg viewBox="0 0 64 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 22v-6l4-7h16l7 7h3v6zM34 20h4M38 8h22v14H38z"/><circle cx="10" cy="24" r="3.5"/><circle cx="26" cy="24" r="3.5"/><circle cx="49" cy="24" r="3.5"/></svg>',
+    truck: '<svg viewBox="0 0 56 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h32v18H2zM34 10h10l8 8v4H34z"/><circle cx="10" cy="25" r="4"/><circle cx="44" cy="25" r="4"/></svg>',
+    bus: '<svg viewBox="0 0 56 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="50" height="20" rx="4"/><path d="M2 14h50M14 4v10M26 4v10M38 4v10"/><circle cx="12" cy="26" r="3.5"/><circle cx="42" cy="26" r="3.5"/></svg>',
+    tractor: '<svg viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="22" r="8"/><circle cx="38" cy="25" r="5"/><path d="M8 13V4h12l3 9h16v7M20 22h13"/></svg>'
+  };
+  const CLASSES = [
+    ["AM", "moped", "Roller und Moped bis 45 km/h", "ab 15 Jahren"], ["A1", "moto", "Leichtkraftrad bis 125 cm³", "ab 16 Jahren"],
+    ["A2", "moto", "Motorrad bis 35 kW", "ab 18 Jahren"], ["A", "moto", "Motorrad ohne Grenze", "ab 24, mit A2 ab 20"],
+    ["B", "car", "Pkw bis 3,5 t", "ab 18, begleitet ab 17"], ["B197", "car", "Automatik-Ausbildung mit Schaltberechtigung", "ab 18 Jahren"],
+    ["BE", "trailer", "Pkw mit großem Anhänger", "ab 18 Jahren"], ["C", "truck", "Lkw über 3,5 t", "ab 21 Jahren"],
+    ["D", "bus", "Bus", "ab 24 Jahren"], ["T", "tractor", "Traktor bis 60 km/h", "ab 16 Jahren"]
+  ];
+  $("classes").innerHTML = CLASSES.map(([k, p, d, a]) => '<a class="cls" href="' + BASE + "suche.html?klasse=" + encodeURIComponent(k) + '">' + P[p] + "<b>" + k + "</b><span>" + d + "</span><small>" + a + "</small></a>").join("");
+
+  // calc
+  const calc = () => {
+    const v = (id) => Number($(id).value);
+    const parts = [v("c1") * v("c2"), 12 * Math.round(v("c2") * 1.25), v("c3"), 350];
+    const sum = parts.reduce((a, b) => a + b, 0);
+    $("o1").textContent = v("c1") + " Stunden"; $("o2").textContent = v("c2") + " €"; $("o3").textContent = v("c3") + " €";
+    parts.forEach((p, i) => { $("b" + (i + 1)).style.width = (p / sum * 100) + "%"; $("k" + (i + 1)).textContent = eur(p); });
+    $("tot").textContent = eur(sum);
+  };
+  $("calc").addEventListener("input", calc); calc();
+
+  // route: car follows scroll, exits light up
+  const route = $("route"), car = $("car"), items = [...route.querySelectorAll("li")];
+  function onRoute() {
+    const r = route.getBoundingClientRect(), mid = innerHeight * 0.55;
+    const y = Math.max(0, Math.min(r.height - 48, mid - r.top - 24));
+    car.style.setProperty("--y", y + "px");
+    items.forEach((li) => li.classList.toggle("passed", li.getBoundingClientRect().top < mid));
+  }
+  addEventListener("scroll", onRoute, { passive: true }); addEventListener("resize", onRoute); onRoute();
+
+  // footer cities
+  $("fcities").innerHTML = CITIES.slice(0, 5).map((c) => '<li><a href="' + BASE + "suche.html?stadt=" + encodeURIComponent(c.c) + '">Fahrschule ' + esc(c.c) + "</a></li>").join("");
+})();
+</script>
+</body>
+</html>

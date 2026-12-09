@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Fahrschulen in deiner Stadt – Fahrschulescope</title>
+<meta name="description" content="Tippe deine Stadt auf das Ortsschild und sieh alle Fahrschulen dort: mit Preisen, Sprachen und freien Plätzen." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='6' width='30' height='20' rx='3' fill='%23F5BE00' stroke='%23111' stroke-width='2'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --sign:#F5BE00; --black:#121212; --ink:#1B1C1E; --muted:#62656B; --line:#E3E3E0; --soft:#F4F4F2; --white:#FFFFFF;
+  --red:#C8102E; --green:#1B7A46;
+  --cond:"Barlow Semi Condensed",system-ui,sans-serif; --body:"Barlow",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--white);color:var(--ink);font:400 17px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--black);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+
+header .wrap{display:flex;align-items:center;gap:32px;height:76px}
+.logo{display:flex;align-items:center;gap:10px;font:700 21px var(--cond);letter-spacing:.005em}
+header nav{display:flex;gap:26px;font-weight:500;font-size:16px;color:var(--muted)}
+header nav a:hover{color:var(--ink)}
+header .right{margin-left:auto;display:flex;gap:18px;align-items:center;font-weight:500}
+header .in{height:40px;display:inline-flex;align-items:center;padding:0 16px;border-radius:6px;background:var(--black);color:#fff;font-weight:600}
+
+.hero{padding:56px 0 40px;text-align:center}
+.hero p.kicker{color:var(--muted);font-size:17px;margin-bottom:26px}
+.signpost{display:inline-block;position:relative;padding-bottom:110px;max-width:100%}
+.signpost::before,.signpost::after{content:"";position:absolute;bottom:0;width:14px;height:126px;background:linear-gradient(90deg,#9A9EA4,#D6D8DB 45%,#8E9298);border-radius:2px;z-index:-1}
+.signpost::before{left:22%}.signpost::after{right:22%}
+.ortstafel{position:relative;width:min(860px,calc(100vw - 40px));aspect-ratio:2.05/1;background:var(--sign);border-radius:22px;padding:2.2%;box-shadow:0 2px 0 #C89A00,0 30px 60px -30px rgba(0,0,0,.45)}
+.ortstafel-in{height:100%;border:clamp(4px,.9vw,9px) solid var(--black);border-radius:14px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:0 4%}
+.ortstafel label{font:600 clamp(16px,2.4vw,26px) var(--cond);letter-spacing:.01em}
+.ortstafel input{width:100%;border:0;background:none;outline:0;text-align:center;font:700 clamp(54px,11vw,128px)/1.05 var(--cond);color:var(--black);letter-spacing:-.005em;caret-color:var(--black)}
+.ortstafel input::placeholder{color:rgba(18,18,18,.35)}
+.ortstafel .under{font:600 clamp(16px,2.4vw,26px) var(--cond);min-height:1.4em}
+.hint{margin-top:22px;color:var(--muted);font-size:16px}
+.quick{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}
+.quick button{border:1.5px solid var(--line);background:#fff;border-radius:6px;padding:6px 12px 5px;font:600 16px var(--cond);cursor:pointer}
+.quick button:hover,.quick button[aria-pressed="true"]{border-color:var(--black);background:var(--black);color:#fff}
+
+/* results */
+.results{padding:40px 0 100px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:56px;align-items:start}
+.results h2{font:700 clamp(30px,3.2vw,44px)/1.05 var(--cond);letter-spacing:-.005em}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 8px}
+.tools input{flex:1;min-width:200px;height:44px;border:1.5px solid var(--line);border-radius:8px;padding:0 14px;outline:0}
+.tools input:focus{border-color:var(--black)}
+.tbtn{height:44px;padding:0 14px;border-radius:8px;border:1.5px solid var(--line);background:#fff;font-weight:600;font-size:15px;cursor:pointer}
+.tbtn[aria-pressed="true"]{border-color:var(--black);background:var(--black);color:#fff}
+.count{color:var(--muted);font-size:15px;margin:10px 0 4px}
+.school{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;padding:20px 0;border-bottom:1px solid var(--line)}
+.school h3{font:600 23px/1.2 var(--cond)}
+.school h3 a:hover{text-decoration:underline;text-underline-offset:4px}
+.school .addr{color:var(--muted);font-size:15.5px}
+.school .facts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.school .facts span{font:600 14px var(--cond);background:var(--soft);border-radius:4px;padding:3px 8px 2px}
+.school .facts span.lang{background:none;border:1.5px solid var(--line)}
+.school .side{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.school .side b{font:700 26px var(--cond)}
+.school .side small{color:var(--muted);font-size:14px;display:block;margin-top:-6px}
+.school .side .free{color:var(--green);font-weight:600;font-size:15px}
+.school .side .na{color:var(--muted);font-size:15px}
+.ask{height:40px;display:inline-flex;align-items:center;padding:0 16px;border-radius:8px;border:1.5px solid var(--black);font-weight:600;font-size:15px;white-space:nowrap}
+.ask:hover,.school.partner .ask{background:var(--black);color:#fff}
+.more{margin-top:24px;height:46px;padding:0 22px;border-radius:8px;border:1.5px solid var(--black);background:#fff;font-weight:600;cursor:pointer}
+.more:hover{background:var(--black);color:#fff}
+.empty{padding:30px 0;color:var(--muted)}
+.empty a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+
+/* distance table */
+aside{position:sticky;top:24px}
+.tafel{background:var(--sign);border-radius:12px;padding:6px}
+.tafel-in{border:4px solid var(--black);border-radius:8px;padding:14px 16px}
+.tafel h4{font:700 18px var(--cond);margin-bottom:6px}
+.tafel ul{list-style:none}
+.tafel li{border-top:2px solid rgba(18,18,18,.25)}
+.tafel button{all:unset;cursor:pointer;display:flex;justify-content:space-between;gap:12px;width:100%;padding:8px 0 6px;font:700 21px var(--cond)}
+.tafel button:hover span:first-child,.tafel button:focus-visible span:first-child{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.tafel button span:last-child{font-variant-numeric:tabular-nums}
+aside p{font-size:14.5px;color:var(--muted);margin-top:12px}
+
+/* ortsende footer */
+footer{background:var(--soft);padding:72px 0 40px;margin-top:40px}
+.ende{display:flex;flex-direction:column;align-items:center;text-align:center}
+.ortsende{position:relative;width:min(420px,calc(100vw - 40px));aspect-ratio:2.05/1;background:var(--sign);border-radius:14px;padding:2.2%}
+.ortsende-in{height:100%;border:5px solid var(--black);border-radius:9px;display:grid;place-items:center;overflow:hidden;position:relative}
+.ortsende-in b{font:700 clamp(26px,5.6vw,44px) var(--cond)}
+.ortsende-in::after{content:"";position:absolute;left:-10%;right:-10%;top:50%;height:13%;background:var(--red);transform:rotate(-24deg)}
+.ende p{margin-top:16px;font:600 20px var(--cond)}
+.flinks{margin-top:44px;padding-top:22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:15px}
+.flinks nav{display:flex;gap:22px;flex-wrap:wrap}
+.flinks a:hover{color:var(--ink)}
+
+@media (max-width:900px){
+  header nav,header .right>a:not(.in){display:none}
+  .results{grid-template-columns:minmax(0,1fr);gap:32px}
+  aside{position:static;order:-1}
+  .signpost{padding-bottom:70px}.signpost::before,.signpost::after{height:84px;width:10px}
+}
+@media (max-width:560px){
+  .wrap{padding:0 18px}
+  .school{grid-template-columns:minmax(0,1fr)}
+  .school .side{flex-direction:row;justify-content:space-between;align-items:center;text-align:left}
+  .ortstafel{border-radius:14px}.ortstafel-in{border-radius:9px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#"><svg width="34" height="24" viewBox="0 0 34 24" aria-hidden="true"><rect x="1" y="1" width="32" height="22" rx="4" fill="#F5BE00" stroke="#121212" stroke-width="2.4"/></svg>Fahrschulescope</a>
+  <nav aria-label="Hauptnavigation">
+    <a href="https://dekareswork-jpg.github.io/suche.html">Alle Fahrschulen</a>
+    <a href="https://dekareswork-jpg.github.io/kosten.html">Kosten</a>
+    <a href="https://dekareswork-jpg.github.io/klassen.html">Klassen</a>
+  </nav>
+  <div class="right"><a href="https://dekareswork-jpg.github.io/fahrschulen.html">Für Fahrschulen</a><a class="in" href="https://dekareswork-jpg.github.io/mein-bereich.html">Anmelden</a></div>
+</div></header>
+
+<main>
+  <div class="hero wrap">
+    <p class="kicker">Tippe deinen Ort direkt auf das Schild.</p>
+    <div class="signpost">
+      <form class="ortstafel" id="tafel" autocomplete="off">
+        <div class="ortstafel-in">
+          <label for="ort">Fahrschulen in</label>
+          <input id="ort" value="Köln" spellcheck="false" autocapitalize="words" aria-describedby="under" />
+          <div class="under" id="under" aria-live="polite"></div>
+        </div>
+      </form>
+    </div>
+    <div class="quick" id="quick"></div>
+  </div>
+
+  <div class="wrap results" id="results">
+    <div>
+      <h2 id="rtitle"></h2>
+      <div class="tools">
+        <label for="filter" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">In der Liste suchen</label>
+        <input id="filter" placeholder="Name, Stadtteil oder Straße" />
+        <button class="tbtn" type="button" data-t="partner" aria-pressed="false">Mit Preisen</button>
+        <button class="tbtn" type="button" data-t="moto" aria-pressed="false">Motorrad</button>
+        <button class="tbtn" type="button" data-t="tr" aria-pressed="false">Türkisch</button>
+      </div>
+      <p class="count" id="count"></p>
+      <div id="list"></div>
+    </div>
+    <aside>
+      <div class="tafel"><div class="tafel-in"><h4>In der Nähe</h4><ul id="near"></ul></div></div>
+      <p>Entfernung in Luftlinie. Ein Klick wechselt den Ort.</p>
+    </aside>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="ende">
+      <div class="ortsende" role="img" aria-label="Ortsende-Schild Fahrschulescope"><div class="ortsende-in"><b>Fahrschulescope</b></div></div>
+      <p>Gute Fahrt.</p>
+    </div>
+    <div class="flinks">
+      <span>© 2026 Fahrschulescope</span>
+      <nav><a href="https://dekareswork-jpg.github.io/fahrschulen.html">Für Fahrschulen</a><a href="https://dekareswork-jpg.github.io/impressum.html">Impressum</a><a href="https://dekareswork-jpg.github.io/datenschutz.html">Datenschutz</a><a href="https://dekareswork-jpg.github.io/kontakt.html">Kontakt</a></nav>
+    </div>
+  </div>
+</footer>
+
+<script src="../data/cities.js"></script>
+<script src="../data/towns.js"></script>
+<script src="../data/partners.js"></script>
+<script>
+(function () {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const CITIES = window.FS_CITIES, TOWNS = window.FS_TOWNS, BASE = "https://dekareswork-jpg.github.io/";
+  const PART = Object.fromEntries(window.FS_PARTNERS.map((p) => [p.id, p]));
+  const BL = { BW: "Baden-Württemberg", BY: "Bayern", BE: "Berlin", BB: "Brandenburg", HB: "Bremen", HH: "Hamburg", HE: "Hessen", MV: "Mecklenburg-Vorpommern", NI: "Niedersachsen", NW: "Nordrhein-Westfalen", RP: "Rheinland-Pfalz", SL: "Saarland", SN: "Sachsen", ST: "Sachsen-Anhalt", SH: "Schleswig-Holstein", TH: "Thüringen" };
+  const norm = (s) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ß/g, "ss").trim();
+  const km = (a, b) => { const R = 6371, r = Math.PI / 180, dLat = (b.lat - a.lat) * r, dLon = (b.lon - a.lon) * r; const x = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLon / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(x)); };
+  const state = { city: null, q: "", t: new Set(), limit: 15 };
+
+  const QUICK = ["Berlin", "Hamburg", "München", "Köln", "Leipzig", "Duisburg"];
+  function drawQuick(typed) {
+    const q = norm(typed || "");
+    const list = q ? CITIES.filter((c) => norm(c.c).startsWith(q)).concat(CITIES.filter((c) => !norm(c.c).startsWith(q) && norm(c.c).includes(q))).slice(0, 6).map((c) => c.c) : QUICK;
+    $("quick").innerHTML = list.map((c) => '<button type="button" data-city="' + esc(c) + '" aria-pressed="' + String(!!state.city && state.city.c === c) + '">' + esc(c) + "</button>").join("");
+  }
+
+  function fitInput() {
+    const el = $("ort"); el.style.fontSize = "";
+    const max = el.clientWidth; let size = parseFloat(getComputedStyle(el).fontSize);
+    const ctx = fitInput.c || (fitInput.c = document.createElement("canvas").getContext("2d"));
+    ctx.font = "700 " + size + "px 'Barlow Semi Condensed'";
+    const w = ctx.measureText(el.value || el.placeholder).width;
+    if (w > max) el.style.fontSize = Math.max(28, size * max / w) + "px";
+  }
+
+  function setCity(name, fromInput) {
+    const c = CITIES.find((x) => norm(x.c) === norm(name));
+    state.city = c || null; state.limit = 15;
+    if (!fromInput && c) $("ort").value = c.c;
+    fitInput();
+    drawQuick(fromInput || !c ? $("ort").value : "");
+    $("under").textContent = c ? c.n + " Fahrschulen · " + (BL[c.bl] || "") : (name.trim() ? "Ort nicht gefunden" : "");
+    if (c) history.replaceState(null, "", "#" + encodeURIComponent(c.c));
+    renderList(); renderNear();
+  }
+
+  function rows() {
+    const c = state.city; if (!c || !TOWNS[c.c]) return null;
+    return TOWNS[c.c].map(([id, n, d, s, k, l, p, pl, f]) => ({ id, n, d, s, k, l, p, pl, f, w: PART[id] ? PART[id].w : 0 }));
+  }
+  function renderList() {
+    const c = state.city;
+    if (!c) { $("rtitle").textContent = "Welcher Ort?"; $("count").textContent = ""; $("list").innerHTML = '<p class="empty">Gib einen der 80 größten Orte ein, zum Beispiel Bonn, Kiel oder Erfurt. Andere Orte findest du in der <a href="' + BASE + 'suche.html">Umkreissuche</a>.</p>'; return; }
+    $("rtitle").textContent = c.n + " Fahrschulen in " + c.c;
+    const all = rows();
+    if (!all) {
+      $("count").textContent = "";
+      $("list").innerHTML = '<p class="empty">Die Liste für ' + esc(c.c) + ' zeigen wir in der Vorschau noch nicht. <a href="' + BASE + "suche.html?stadt=" + encodeURIComponent(c.c) + '">Alle ' + c.n + " Fahrschulen in " + esc(c.c) + " ansehen</a></p>";
+      return;
+    }
+    const q = norm(state.q);
+    const hits = all.filter((s) => (!q || norm(s.n + " " + s.d + " " + s.s).includes(q))
+      && (!state.t.has("partner") || s.pl) && (!state.t.has("moto") || /\bA2?\b/.test(s.k)) && (!state.t.has("tr") || s.l.includes("Türkisch")));
+    $("count").textContent = hits.length === all.length ? "Fahrschulen mit Preisen zuerst" : hits.length + " von " + all.length + " Fahrschulen";
+    if (!hits.length) { $("list").innerHTML = '<p class="empty">Keine Fahrschule passt. Entferne einen Filter oder ändere den Suchbegriff.</p>'; return; }
+    $("list").innerHTML = hits.slice(0, state.limit).map((s) => {
+      const href = BASE + "kurs.html?id=" + encodeURIComponent(s.id);
+      const side = s.pl
+        ? "<div><b>" + s.pl + " €</b><small>pro Fahrstunde</small></div>" + (s.f > 0 ? '<span class="free">' + s.f + " Plätze frei</span>" : '<span class="na">ausgebucht</span>')
+        : '<span class="na">Preise auf Anfrage</span>';
+      return '<article class="school' + (s.p ? " partner" : "") + '"><div><h3><a href="' + href + '">' + esc(s.n) + '</a></h3><p class="addr">' + esc([s.d, s.s].filter(Boolean).join(", ") || c.c) + '</p><div class="facts">' +
+        (s.k ? s.k.split(" ").slice(0, 6).map((k) => "<span>" + esc(k) + "</span>").join("") : "<span>Klassen auf Anfrage</span>") +
+        (s.l ? s.l.split(", ").map((l) => '<span class="lang">' + esc(l) + "</span>").join("") : "") +
+        '</div></div><div class="side">' + side + '<a class="ask" href="' + href + '">' + (s.p ? "Termin anfragen" : "Anfragen") + "</a></div></article>";
+    }).join("") + (hits.length > state.limit ? '<button class="more" type="button" id="more">Weitere ' + Math.min(15, hits.length - state.limit) + " Fahrschulen</button>" : "");
+    const m = $("more"); if (m) m.onclick = () => { state.limit += 15; renderList(); };
+  }
+  function renderNear() {
+    const c = state.city;
+    if (!c) { $("near").innerHTML = ""; return; }
+    const near = CITIES.filter((x) => x !== c).map((x) => [x, km(c, x)]).sort((a, b) => a[1] - b[1]).slice(0, 5);
+    $("near").innerHTML = near.map(([x, d]) => '<li><button type="button" data-city="' + esc(x.c) + '"><span>' + esc(x.c) + "</span><span>" + Math.round(d) + " km</span></button></li>").join("");
+  }
+
+  $("ort").addEventListener("input", () => { fitInput(); const v = $("ort").value; if (CITIES.some((x) => norm(x.c) === norm(v))) setCity(v, true); else { drawQuick(v); $("under").textContent = v.trim() ? "Wähle unten einen Ort oder tippe weiter" : ""; } });
+  $("tafel").addEventListener("submit", (e) => { e.preventDefault(); setCity($("ort").value, false); $("results").scrollIntoView({ behavior: "smooth" }); });
+  document.addEventListener("click", (e) => { const b = e.target.closest("[data-city]"); if (b) { setCity(b.dataset.city, false); if (b.closest(".tafel")) window.scrollTo({ top: 0, behavior: "smooth" }); } });
+  $("filter").addEventListener("input", () => { state.q = $("filter").value; state.limit = 15; renderList(); });
+  document.querySelectorAll(".tbtn").forEach((b) => b.addEventListener("click", () => { const on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", String(on)); on ? state.t.add(b.dataset.t) : state.t.delete(b.dataset.t); state.limit = 15; renderList(); }));
+  addEventListener("resize", fitInput);
+
+  const start = decodeURIComponent(location.hash.slice(1)) || "Köln";
+  document.fonts.ready.then(() => setCity(start, false));
+  setCity(start, false);
+})();
+</script>
+</body>
+</html>
