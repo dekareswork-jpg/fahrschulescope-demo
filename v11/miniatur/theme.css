@@ -1,0 +1,11 @@
+/* v11 · Miniatur-Kreuzung (hell) */
+.v11-miniatur { --v11-bg: #EEF3F9; }
+.v11-miniatur .v10-scrim { background:
+  linear-gradient(90deg, rgba(246, 249, 252, 0.94) 0%, rgba(246, 249, 252, 0.72) 32%, rgba(246, 249, 252, 0) 56%),
+  linear-gradient(180deg, rgba(246, 249, 252, 0.35) 0%, rgba(246, 249, 252, 0) 30%); }
+.v11-miniatur .v10-kicker { color: #0A4D96; }
+.v11-miniatur .gw-composer, .v11-miniatur .v9-hero .hm-item { background: rgba(255, 255, 255, 0.84); }
+body:has(.v11-miniatur) .v9-feat { background: rgba(255, 255, 255, 0.92); }
+@media (max-width: 1080px) {
+  .v11-miniatur .v10-scrim { background: linear-gradient(180deg, rgba(246, 249, 252, 0) 0%, rgba(246, 249, 252, 0) 20%, rgba(246, 249, 252, 0.9) 34%, rgba(246, 249, 252, 0.96) 100%); }
+}
