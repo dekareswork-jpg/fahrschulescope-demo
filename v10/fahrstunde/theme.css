@@ -1,0 +1,17 @@
+/* Demo C – Dämmerung, Fahrstunde */
+.v10-fahrstunde { background: linear-gradient(180deg, #0b1430, #2c3470 45%, #8a5a8c 75%, #f29a6b); padding-bottom: 56px; }
+.v10-fahrstunde .v10-scrim { background: linear-gradient(90deg, rgba(9, 13, 32, 0.82) 0%, rgba(9, 13, 32, 0.5) 34%, rgba(9, 13, 32, 0) 56%), linear-gradient(180deg, rgba(9, 13, 32, 0.35) 0%, rgba(9, 13, 32, 0) 30%, rgba(9, 13, 32, 0) 70%, rgba(9, 13, 32, 0.7) 100%); }
+.v10-fahrstunde .v10-kicker { color: #FDBA74; }
+.v10-fahrstunde .v9-hl { color: #FDBA74; }
+.v10-hud {
+  position: absolute; left: 0; top: 0; z-index: 1; pointer-events: none; translate: -50% -100%; margin-top: -10px;
+  display: flex; align-items: center; gap: 10px; padding: 6px 12px 6px 6px; border-radius: 999px; white-space: nowrap;
+  background: rgba(10, 16, 34, 0.72); border: 1px solid rgba(255, 255, 255, 0.16); color: #fff; backdrop-filter: blur(10px);
+  font-size: 0.78rem; font-weight: 600; transition: opacity .3s;
+}
+.v10-hud b { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: #fff; color: #0E1A2B; border: 4px solid #D7262E; font-size: 0.92rem; font-weight: 800; }
+.v10-hud em { font-style: normal; color: #FDBA74; font-weight: 700; display: block; font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; }
+@media (max-width: 1080px) {
+  .v10-hud { left: 50%; top: 150px; transform: none !important; translate: -50% 0; }
+  .v10-fahrstunde .v10-scrim { background: linear-gradient(180deg, rgba(9, 13, 32, 0.1) 0%, rgba(9, 13, 32, 0.1) 20%, rgba(9, 13, 32, 0.8) 42%, rgba(9, 13, 32, 0.92) 100%); }
+}

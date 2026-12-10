@@ -1,0 +1,12 @@
+/* Demo A – hell, Kreuzung */
+.v10-kreuzung { background: #EEF3F9; padding-bottom: 56px; }
+.v10-kreuzung .v10-scrim { background:
+  linear-gradient(90deg, rgba(246, 249, 252, 0.94) 0%, rgba(246, 249, 252, 0.78) 34%, rgba(246, 249, 252, 0.05) 58%, rgba(246, 249, 252, 0) 100%),
+  linear-gradient(180deg, rgba(246, 249, 252, 0) 62%, rgba(246, 249, 252, 0.9) 100%); }
+.v10-kreuzung .v10-kicker { color: #0A4D96; }
+.v10-kreuzung .gw-composer { background: rgba(255, 255, 255, 0.82); }
+.v10-kreuzung .v9-feat { background: rgba(255, 255, 255, 0.82); }
+.v10-kreuzung .v9-hero .hm-item { background: rgba(255, 255, 255, 0.75); }
+@media (max-width: 1080px) {
+  .v10-kreuzung .v10-scrim { background: linear-gradient(180deg, rgba(246, 249, 252, 0) 0%, rgba(246, 249, 252, 0) 20%, rgba(246, 249, 252, 0.9) 34%, rgba(246, 249, 252, 0.96) 100%); }
+}
