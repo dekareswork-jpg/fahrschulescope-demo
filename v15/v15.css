@@ -1,0 +1,56 @@
+/* v15 – Collage exakt nach Referenz: Foto-Collage statt 3D, Pinsel-Headline */
+.c-h1 { font-family: "Anton", "Oswald", sans-serif; letter-spacing: 0.005em; filter: url(#cBrush); line-height: .98; }
+.c-line { font-size: clamp(2.6rem, 6.4vw, 7rem); white-space: nowrap; }
+.c-line2 { font-size: clamp(3rem, 7.6vw, 8.4rem); }
+.c-poster { position: relative; }
+.c-splat { position: absolute; width: 180px; height: 110px; pointer-events: none; }
+.c-splat1 { left: 30%; top: -40px; }
+.c-collage { grid-template-columns: 190px minmax(0, 1fr) 210px; gap: 8px; margin: 0 0 6px; }
+.c-art { aspect-ratio: auto; background: none; isolation: auto; }
+.c-art img { display: block; width: 104%; height: auto; margin-left: -2%; }
+.c-side { font-family: "Oswald", sans-serif; font-weight: 700; }
+.c-left b { font-size: 1.75rem; line-height: 1.05; }
+.c-left span { font-size: 1.15rem; }
+.c-left span b { font-size: 2rem; }
+.c-right b { font-size: 2.05rem; line-height: 1.04; }
+.c-grid { grid-template-columns: minmax(0, 1fr) 360px; gap: 48px; padding-top: 70px; align-items: start; }
+.c-aside { padding-top: 0; }
+.c-pills { justify-content: flex-end; flex-wrap: nowrap; }
+.c-pills span { white-space: nowrap; font-size: .74rem; padding: 4px 9px; }
+.hero-search-bezel.c-card { transform: none; box-shadow: 0 18px 40px -18px rgba(17,17,17,.4); position: relative; }
+.hero-search-bezel.c-card::before { content: ""; position: absolute; inset: -4px; background: #FCFAF4; border-radius: 6px; filter: url(#cRough); z-index: -1; box-shadow: 0 1px 0 rgba(0,0,0,.05); }
+.c-card .hero-search-card { border: 0; background: #FCFAF4; }
+.c-card .ft-card-tabs { border-bottom: 1.5px solid var(--line-soft); }
+@media (max-width: 1500px) and (min-width: 1181px) { .c-pills { flex-wrap: wrap; } }
+
+/* Mobil wie Referenz */
+@media (max-width: 1180px) {
+  .c-grid { grid-template-columns: 1fr; padding-top: 18px; gap: 18px; }
+  .c-aside { max-width: none; }
+  .c-poster { display: flex; flex-direction: column; }
+  .c-aside .c-pills { display: none; }
+  .c-hero .c-mpills { display: flex; }
+}
+.c-mpills { display: none; justify-content: center; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.c-mpills span { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border: 1.5px solid var(--line-soft); border-radius: 999px; background: var(--surface); font-size: .7rem; font-weight: 600; white-space: nowrap; }
+.c-mpills svg { width: 12px; height: 12px; color: var(--emerald); }
+@media (max-width: 720px) {
+  .c-line { white-space: nowrap; font-size: clamp(1.9rem, 9.6vw, 3rem); }
+  .c-line2 { font-size: clamp(2.3rem, 11.6vw, 3.6rem); }
+  .c-collage { grid-template-columns: 26% 1fr 28%; gap: 4px; margin: 2px 0 6px; }
+  .c-side { display: block; }
+  .c-left b { font-size: .74rem; margin-bottom: 6px; }
+  .c-left span { font-size: .58rem; } .c-left span b { font-size: .86rem; }
+  .c-right b { font-size: .76rem; }
+  .c-art img { width: 118%; margin-left: -9%; }
+  .c-splat { width: 90px; height: 60px; top: -18px; }
+  .c-hubs { grid-template-columns: 1fr 1fr; gap: 14px; }
+  .c-hub { padding: 12px; } .c-hub h3 { font-size: .95rem; } .c-hub p { font-size: .74rem; } .c-hub svg { width: 22px; height: 22px; }
+  .c-trust { font-size: .72rem; }
+}
+
+.hero-search-card .hero-search-submit.c-brush-btn { filter: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 60' preserveAspectRatio='none'%3E%3Cpath fill='%23FFD400' d='M6 9 L40 6 L90 8 L150 4 L210 7 L270 3 L330 6 L392 5 L396 14 L390 22 L397 31 L391 40 L398 50 L360 55 L300 52 L240 57 L180 53 L120 57 L60 53 L4 56 L8 47 L2 38 L9 29 L3 19 Z'/%3E%3Cpath fill='%23F2C600' opacity='.5' d='M20 14 L380 12 L382 16 L22 18 Z M30 44 L370 42 L368 46 L28 48 Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+.hero-search-card .hero-search-submit.c-brush-btn:hover { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 60' preserveAspectRatio='none'%3E%3Cpath fill='%23FFD400' d='M6 9 L40 6 L90 8 L150 4 L210 7 L270 3 L330 6 L392 5 L396 14 L390 22 L397 31 L391 40 L398 50 L360 55 L300 52 L240 57 L180 53 L120 57 L60 53 L4 56 L8 47 L2 38 L9 29 L3 19 Z'/%3E%3Cpath fill='%23F2C600' opacity='.5' d='M20 14 L380 12 L382 16 L22 18 Z M30 44 L370 42 L368 46 L28 48 Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat; filter: brightness(.96); }
+.c-art { position: relative; }
+.c-credit { position: absolute; right: 0; bottom: -4px; font-size: .58rem; color: var(--subtle); opacity: .7; }
+@media (max-width: 720px) { .c-credit { display: none; } }
