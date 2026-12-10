@@ -1,0 +1,25 @@
+/* v12 · Vorfahrt-Quiz */
+.v12-quiz { --v11-bg: #EEF3F9; }
+.v12-quiz .v10-scrim { background: linear-gradient(90deg, rgba(246, 249, 252, 0.94) 0%, rgba(246, 249, 252, 0.72) 32%, rgba(246, 249, 252, 0) 56%), linear-gradient(180deg, rgba(246, 249, 252, 0.35) 0%, rgba(246, 249, 252, 0) 30%); }
+.v12-quiz .v10-kicker { color: #0A4D96; }
+.v12-quiz .gw-composer, .v12-quiz .v9-hero .hm-item { background: rgba(255, 255, 255, 0.84); }
+.q-panel { left: 16px; top: 16px; width: min(380px, calc(100% - 32px)); display: grid; gap: 10px; }
+.q-panel small { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #0A4D96; }
+.q-order { display: flex; flex-wrap: wrap; gap: 6px; min-height: 28px; align-items: center; }
+.q-order span { padding: 4px 10px; border-radius: 999px; background: #0A4D96; color: #fff; font-weight: 800; font-size: 0.82rem; }
+.q-order em { font-style: normal; font-size: 0.82rem; color: #64748B; }
+.q-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.q-explain { font-size: 0.86rem; background: #EAF1FA; border-radius: 10px; padding: 10px 12px; color: #0E1A2B; }
+.q-badges { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+.q-badge {
+  position: absolute; left: 0; top: 0; translate: -50% -100%; pointer-events: auto; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px 6px 6px; border-radius: 999px; border: 2px solid #fff;
+  background: #0E1A2B; color: #fff; font: 800 0.9rem "Plus Jakarta Sans", sans-serif; box-shadow: 0 10px 24px -10px rgba(0,0,0,.6);
+}
+.q-badge b { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #FACC15; color: #0E1A2B; }
+.q-badge span:empty::before { content: "wählen"; font-weight: 600; opacity: .75; font-size: .78rem; }
+.q-badge.on { background: #0A4D96; }
+@media (max-width: 720px) {
+  .q-panel { top: auto; bottom: 12px; left: 12px; right: 12px; width: auto; padding: 12px; }
+  .q-panel p { font-size: 0.82rem; }
+}

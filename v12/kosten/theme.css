@@ -1,0 +1,20 @@
+/* v12 · Kostenrechner (hell, warm) */
+.v12-kosten { --v11-bg: #f4f1ea; }
+.v12-kosten .v10-scrim { background: linear-gradient(90deg, rgba(248, 246, 241, 0.94) 0%, rgba(248, 246, 241, 0.7) 32%, rgba(248, 246, 241, 0) 56%), linear-gradient(180deg, rgba(248, 246, 241, 0.4) 0%, rgba(248, 246, 241, 0) 30%); }
+.v12-kosten .v10-kicker { color: #B45309; }
+.v12-kosten .gw-composer, .v12-kosten .v9-hero .hm-item { background: rgba(255, 255, 255, 0.86); }
+body:has(.v12-kosten) .v11-feat-section { background: #f8f6f1; }
+.c-panel { right: max(24px, calc((100% - 1180px) / 2 + 24px)); top: 640px; width: 380px; display: grid; gap: 10px; }
+.c-panel small { font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #B45309; }
+.c-total { font-size: 2.2rem; font-weight: 800; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.c-row { display: grid; gap: 4px; font-size: .84rem; font-weight: 600; }
+.c-row div { display: flex; justify-content: space-between; } .c-row b { color: #0A4D96; }
+.c-row input { width: 100%; accent-color: #0A4D96; }
+.c-list { list-style: none; display: grid; gap: 6px; font-size: .78rem; }
+.c-list li { position: relative; display: flex; justify-content: space-between; gap: 8px; padding: 3px 8px; border-radius: 6px; overflow: hidden; }
+.c-list li i { position: absolute; left: 0; top: 0; bottom: 0; background: rgba(250, 204, 21, .28); z-index: -1; border-radius: 6px; transition: width .3s; }
+.c-note { font-size: .72rem; color: #64748B; }
+@media (max-width: 1080px) {
+  .v12-kosten.stage-wrap { display: flex; flex-direction: column; }
+  .c-panel { position: relative !important; inset: auto; width: auto; margin: 16px; order: 10; }
+}

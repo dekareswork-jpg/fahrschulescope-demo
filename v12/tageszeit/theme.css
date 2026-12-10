@@ -1,0 +1,11 @@
+/* v12 · Tageszeit */
+.v12-tageszeit { --v11-bg: #eef3f9; }
+.v12-tageszeit .v10-scrim { background: linear-gradient(90deg, rgba(246, 249, 252, 0.94) 0%, rgba(246, 249, 252, 0.72) 32%, rgba(246, 249, 252, 0) 56%), linear-gradient(180deg, rgba(246, 249, 252, 0.4) 0%, rgba(246, 249, 252, 0) 30%); }
+.v12-tageszeit .v10-kicker { color: #0A4D96; }
+.v12-tageszeit .gw-composer, .v12-tageszeit .v9-hero .hm-item { background: rgba(255, 255, 255, 0.86); }
+.t-ctrl { position: absolute; z-index: 4; left: 56%; bottom: 70px; translate: -50% 0; display: grid; justify-items: center; gap: 10px; }
+.t-seg { display: flex; gap: 4px; padding: 5px; border-radius: 999px; background: rgba(255,255,255,.9); border: 1px solid #e4e9ef; box-shadow: 0 16px 40px -24px rgba(14,26,43,.5); backdrop-filter: blur(12px); }
+.t-seg button { height: 38px; padding: 0 14px; border: 0; border-radius: 999px; background: transparent; font: 700 .86rem "Plus Jakarta Sans", sans-serif; color: #334155; cursor: pointer; white-space: nowrap; }
+.t-seg button.on { background: #0E1A2B; color: #fff; }
+.t-msg { padding: 8px 14px; border-radius: 12px; background: rgba(14,26,43,.82); color: #fff; font: 700 .9rem "Plus Jakarta Sans", sans-serif; }
+@media (max-width: 1080px) { .t-ctrl { top: 16px; bottom: auto; left: 50%; width: calc(100% - 20px); } .t-seg { max-width: 100%; overflow-x: auto; } .t-msg { font-size: .8rem; } }

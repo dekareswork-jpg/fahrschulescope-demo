@@ -1,0 +1,25 @@
+/* v12 · Probefahrt */
+.v12-spiel { --v11-bg: #dfe9f4; }
+.v12-spiel .v10-scrim { background: linear-gradient(90deg, rgba(244, 248, 252, 0.94) 0%, rgba(244, 248, 252, 0.72) 32%, rgba(244, 248, 252, 0) 56%), linear-gradient(180deg, rgba(244, 248, 252, 0.4) 0%, rgba(244, 248, 252, 0) 30%); }
+.v12-spiel .v10-kicker { color: #0A4D96; }
+.v12-spiel .gw-composer, .v12-spiel .v9-hero .hm-item { background: rgba(255, 255, 255, 0.84); }
+.g-hud { left: 16px; top: 16px; display: grid; gap: 10px; min-width: 260px; }
+.g-speed { display: flex; align-items: baseline; gap: 6px; }
+.g-speed b { font-size: 2.6rem; font-weight: 800; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.g-speed.over b { color: #dc2626; }
+.g-speed small { font-weight: 700; color: #64748B; }
+.g-rule { font-weight: 700; font-size: 0.9rem; color: #0A4D96; }
+.g-checks { list-style: none; display: grid; gap: 4px; font-size: 0.86rem; font-weight: 600; color: #64748B; }
+.g-checks .ok { color: #059669; } .g-checks .bad { color: #dc2626; }
+.g-keys { font-size: 0.74rem; color: #64748B; }
+.g-pedals { position: absolute; z-index: 6; right: 16px; bottom: 18px; display: flex; gap: 12px; }
+.g-pedals button { width: 92px; height: 92px; border-radius: 22px; border: 0; font: 800 0.95rem "Plus Jakarta Sans", sans-serif; color: #fff; touch-action: none; user-select: none; -webkit-user-select: none; box-shadow: 0 16px 30px -14px rgba(0,0,0,.5); }
+.g-pedals #gBrake { background: #dc2626; } .g-pedals #gGas { background: #059669; }
+.g-pedals button:active { transform: scale(0.96); }
+.g-result { left: 50%; top: 50%; translate: -50% -50%; width: min(420px, calc(100% - 32px)); text-align: center; display: grid; gap: 12px; }
+.g-result[hidden] { display: none; }
+.g-result .q-actions { justify-content: center; display: flex; gap: 8px; flex-wrap: wrap; }
+@media (max-width: 720px) {
+  .g-hud { min-width: 0; right: 80px; padding: 10px 12px; } .g-speed b { font-size: 2rem; } .g-keys { display: none; }
+  .g-pedals { left: 12px; right: 12px; justify-content: space-between; } .g-pedals button { width: 46%; height: 78px; }
+}

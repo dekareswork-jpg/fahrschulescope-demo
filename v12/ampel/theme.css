@@ -1,0 +1,8 @@
+/* v12 · Ampel-Thema */
+.v12-ampel { --s-bg: #060a14; }
+.v12-ampel .s-card { border-left: 5px solid var(--accent, #ef4444); transition: opacity .5s, transform .5s, border-color .5s; }
+.v12-ampel .s-card small { color: var(--accent); }
+.v12-ampel .s-card .v12-btn.primary { background: var(--accent); border-color: var(--accent); color: #0E1A2B; }
+html { --accent: #ef4444; }
+.navbar.v9-nav .v9-cta, .hero-search-card .hero-search-submit { transition: background .5s; }
+body .navbar.v9-nav { box-shadow: inset 0 -3px 0 var(--accent); transition: box-shadow .5s; }

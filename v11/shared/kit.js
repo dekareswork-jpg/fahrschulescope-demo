@@ -70,11 +70,13 @@ export function makeFerrari(tpl, { paint = 0xffffff, school = false, glass = "li
     car.add(m);
   }
   if (school) { const s = schoolSign(); s.position.set(0, 1.27, -0.35); car.add(s); }
+  // Das Modell schaut nach -z; gedreht, damit „vorne“ überall +z ist
+  car.rotation.y = Math.PI;
   const root = new THREE.Group(); root.add(car);
   root.userData = { wheels, body };
   return root;
 }
-export function spinWheels(car, dist) { for (const w of car.userData.wheels) w.rotation.x += dist / 0.34; }
+export function spinWheels(car, dist) { for (const w of car.userData.wheels) w.rotation.x -= dist / 0.34; }
 
 // ---------- Poly-Haven-Modelle (CC0) ----------
 export async function streetLamp() { const g = await loadGLTF("models/street_lamp_01/street_lamp_01_1k.gltf"); return g.scene; }
