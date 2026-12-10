@@ -1,0 +1,6 @@
+/* v12 · Theorie → Praxis */
+.v12-theorie { --s-bg: #eef3f9; --accent: #2563eb; }
+.t-sketch { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; z-index: 1; background: #f7f7f2; transition: opacity .2s; }
+.t-sketch svg { width: min(78vh, 92vw); height: auto; margin-left: min(34vw, 420px); }
+.t-sketch figcaption { position: absolute; bottom: 24px; right: 32px; font: 700 .8rem "Plus Jakarta Sans", sans-serif; color: #6b7280; }
+@media (max-width: 900px) { .t-sketch svg { margin: 0 0 30vh; width: 92vw; } }

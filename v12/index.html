@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Fahrschulescope – 11 interaktive 3D-Ideen (v12)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Plus Jakarta Sans", system-ui, sans-serif; background: #f5f7fb; color: #0E1A2B; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 56px 24px 80px; }
+  .kick { color: #0A4D96; font-size: .78rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+  h1 { font-size: clamp(2rem, 4.4vw, 3.2rem); letter-spacing: -.035em; line-height: 1.08; margin: 10px 0 14px; }
+  p.lead { color: #475569; max-width: 70ch; line-height: 1.6; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 40px; }
+  a.card { display: flex; flex-direction: column; text-decoration: none; color: inherit; border-radius: 20px; overflow: hidden; background: #fff; border: 1px solid #e4e9ef; box-shadow: 0 20px 40px -28px rgba(14,26,43,.3); transition: transform .25s, box-shadow .25s; }
+  a.card:hover { transform: translateY(-4px); box-shadow: 0 30px 60px -30px rgba(10,77,150,.45); }
+  .shot { aspect-ratio: 16 / 10; background: #dfe6ef center top / cover no-repeat; }
+  .body { padding: 18px 20px 22px; display: grid; gap: 8px; }
+  .tag { font-size: .72rem; font-weight: 700; width: max-content; padding: 3px 9px; border-radius: 999px; background: #eaf1fa; color: #0A4D96; }
+  h2 { font-size: 1.2rem; letter-spacing: -.02em; }
+  .body p { color: #475569; font-size: .92rem; line-height: 1.55; }
+  .go { margin-top: 6px; font-weight: 700; color: #0A4D96; }
+  .note { margin-top: 36px; font-size: .8rem; color: #64748b; line-height: 1.6; }
+  @media (max-width: 1000px) { .grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="kick">Fahrschulescope · Design-Demos v12</div>
+    <h1>11 interaktive 3D-Ideen rund um Verkehr, Kurs und Führerschein</h1>
+    <p class="lead">Spielen, scrollen, entdecken: Jede Demo ist mit der echten Startseite (Suche, KI-Assistent, Daten) verbunden. Interaktive Demos öffnen sich per Button im Vollbild, Scroll-Storys erzählen den Weg zum Führerschein.</p>
+    <div class="grid">
+      <a class="card" href="./spiel/"><div class="shot" style="background-image:url(./img/spiel.jpg)"></div><div class="body"><span class="tag">Interaktiv</span><h2>Probefahrt</h2><p>Selbst fahren: Gas & Bremse, Zebrastreifen, Tempo 30 und Stoppschild – mit Auswertung.</p><span class="go">Demo öffnen →</span></div></a>
+      <a class="card" href="./quiz/"><div class="shot" style="background-image:url(./img/quiz.jpg)"></div><div class="body"><span class="tag">Interaktiv</span><h2>Wer fährt zuerst?</h2><p>Vorfahrt-Quiz an einer 3D-Kreuzung: Autos antippen, Reihenfolge prüfen, Autos fahren los.</p><span class="go">Demo öffnen →</span></div></a>
+      <a class="card" href="./klassen/"><div class="shot" style="background-image:url(./img/klassen.jpg)"></div><div class="body"><span class="tag">Interaktiv</span><h2>Klassen-Wähler</h2><p>Clay-Studio: AM, A2, B, B197, BE, C verwandeln sich auf dem Drehteller – mit Alter, Stunden, Richtpreis.</p><span class="go">Demo öffnen →</span></div></a>
+      <a class="card" href="./karte/"><div class="shot" style="background-image:url(./img/karte.jpg)"></div><div class="body"><span class="tag">Daten</span><h2>Deutschlandkarte</h2><p>3D-Bundesländer bei Nacht, 5.395 Fahrschulen als Lichtpunkte. Land antippen → Suche.</p><span class="go">Demo öffnen →</span></div></a>
+      <a class="card" href="./kosten/"><div class="shot" style="background-image:url(./img/kosten.jpg)"></div><div class="body"><span class="tag">Interaktiv</span><h2>Kostenrechner</h2><p>Regler verschieben – jeder 50-€-Schritt fällt als Münze ins Glas. Live-Aufschlüsselung.</p><span class="go">Demo öffnen →</span></div></a>
+      <a class="card" href="./tageszeit/"><div class="shot" style="background-image:url(./img/tageszeit.jpg)"></div><div class="body"><span class="tag">Atmosphäre</span><h2>Tag & Nacht</h2><p>Die Kreuzung im Tagesverlauf, passend zu deiner Uhrzeit – mit passender Botschaft.</p><span class="go">Demo öffnen →</span></div></a>
+      <a class="card" href="./reise/"><div class="shot" style="background-image:url(./img/reise.jpg)"></div><div class="body"><span class="tag">Scroll-Story</span><h2>Dein Weg</h2><p>Scroll-Story: Die Kamera fährt sieben Stationen vom Sehtest bis zum Führerschein ab.</p><span class="go">Demo öffnen →</span></div></a>
+      <a class="card" href="./theorie/"><div class="shot" style="background-image:url(./img/theorie.jpg)"></div><div class="body"><span class="tag">Scroll-Story</span><h2>Theorie → Praxis</h2><p>Die Prüfungsskizze verwandelt sich beim Scrollen in eine echte 3D-Kreuzung.</p><span class="go">Demo öffnen →</span></div></a>
+      <a class="card" href="./ampel/"><div class="shot" style="background-image:url(./img/ampel.jpg)"></div><div class="body"><span class="tag">Scroll-Story</span><h2>Ampel-Thema</h2><p>Eine Ampel in Nahaufnahme schaltet beim Scrollen – Rot, Gelb, Grün färben die Seite.</p><span class="go">Demo öffnen →</span></div></a>
+      <a class="card" href="./fortschritt/"><div class="shot" style="background-image:url(./img/fortschritt.jpg)"></div><div class="body"><span class="tag">Akzent</span><h2>Fortschritts-Straße</h2><p>Am Rand fährt ein kleiner Fahrschulwagen mit, während du die Seite liest.</p><span class="go">Demo öffnen →</span></div></a>
+      <a class="card" href="./intro/"><div class="shot" style="background-image:url(./img/intro.jpg)"></div><div class="body"><span class="tag">Akzent</span><h2>Logo-Intro</h2><p>Verkehrszeichen fliegen herein und werden zum Fahrschulescope-Logo – danach die Miniatur-Kreuzung.</p><span class="go">Demo öffnen →</span></div></a>
+    </div>
+    <p class="note">Assets: Ferrari 458 Italia von vicent091036 (three.js-Beispiel, nur Demo) · HDRIs, Laterne, Betonbarriere: Poly Haven (CC0) · Ländergrenzen: deutschlandGeoJSON (DIVA-GIS, nur Demo). Preise sind Richtwerte.</p>
+  </main>
+</body>
+</html>
