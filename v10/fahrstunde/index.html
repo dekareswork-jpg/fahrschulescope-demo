@@ -1,0 +1,989 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <script>window.__FS_PREVIEW_DATE__="2026-12-09"</script><script src="/preview-shim.js"></script>
+  <meta charset="utf-8" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>[Demo v10 · Fahrstunde] Fahrschulescope — Über 8.700 Fahrschulen in Deutschland finden &amp; vergleichen</title>
+  <meta name="description" content="Finde und vergleiche über 8.700 Fahrschulen in ganz Deutschland mit KI-Assistent, transparenten Preisen, Kostenrechner und Platz-Alarm." />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/app.css" />
+  <link rel="stylesheet" href="/fahrschulescope-demo/v9/tema.css" />
+  <link rel="stylesheet" href="/fahrschulescope-demo/v10/shared/v10.css" />
+  <link rel="stylesheet" href="/fahrschulescope-demo/v10/fahrstunde/theme.css" />
+</head>
+<body class="v10-dark">
+  <header id="siteHeader"></header>
+
+  <main>
+    <!-- Demo v9: Hero nach Referenzbild -->
+    <div class="stage-wrap v9-hero v10-hero v10-fahrstunde" id="heroStageWrap">
+      <canvas id="v10Scene" class="v10-canvas" aria-hidden="true"></canvas>
+      <div class="v10-scrim" aria-hidden="true"></div>
+      <div id="v10Hud" class="v10-hud"><b id="v10Speed">50</b><span><em>Fahrschulwagen</em><span id="v10HudRule">Innerorts: 50 km/h</span></span></div>
+      <div class="container">
+        <div class="hero-split">
+          <div class="v9-copy">
+            <div class="hero-metric-strip">
+              <div class="hm-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><polyline points="8 12.2 11 15 16.5 9.5"/></svg>
+                <strong class="hm-num" id="heroStatsBadge">8.708</strong>
+                <span class="hm-lbl">Geprüfte Fahrschulen</span>
+              </div>
+              <div class="hm-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s-7-6.1-7-11.5a7 7 0 0 1 14 0c0 5.4-7 11.5-7 11.5z"/><circle cx="12" cy="10" r="2.6"/></svg>
+                <strong class="hm-num" data-no-i18n>16</strong>
+                <span class="hm-lbl">Bundesländer</span>
+              </div>
+              <div class="hm-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.3-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.8a3.4 3.4 0 0 1 0 6.4M18.5 14.8c1.6.8 2.6 2.5 3 5.2"/></svg>
+                <strong class="hm-num">Code 95</strong>
+                <span class="hm-lbl">&amp; Berater</span>
+              </div>
+            </div>
+            <p class="v10-kicker">Fahrstunde 07 / 12 · Landstraße bei Dämmerung</p>
+            <h1 class="hero-headline-clean">Die richtige Fahrschule <span class="v9-hl">transparent<svg viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 10C80 3 210 2 297 8" stroke="#12936A" stroke-width="5" stroke-linecap="round" fill="none"/></svg></span> finden.</h1>
+            <p class="hero-sub">Deutschlands unabhängiger Vergleich für Autoführerschein, B197 und LKW. Vergleiche Preise, Bestehensquoten und freie Fahrstunden in deiner Nähe.</p>
+
+            <div class="gw-wrap">
+              <form class="gw-composer" id="gwForm">
+                <span class="v9-ki-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M10 3l1.6 4.9L16.5 9.5l-4.9 1.6L10 16l-1.6-4.9L3.5 9.5l4.9-1.6z"/><path d="M18 13l.8 2.2 2.2.8-2.2.8L18 19l-.8-2.2-2.2-.8 2.2-.8z"/><path d="M18 2.5l.5 1.5 1.5.5-1.5.5-.5 1.5-.5-1.5-1.5-.5 1.5-.5z"/></svg>KI-Assistent</span>
+                <div class="v9-ki-row">
+                  <div class="gw-input-wrap">
+                    <textarea id="aiPrompt" rows="1" aria-label="Fahrschulescope KI-Assistent fragen" placeholder="z.B. „Fahrschule in Berlin mit B197 Automatik und türkischer Betreuung…“"></textarea>
+                    <div class="gw-ph-ghost" id="gwGhost"><span id="gwGhostText"></span></div>
+                  </div>
+                  <button type="submit" class="gw-send" id="gwSendBtn" disabled aria-label="KI-Assistent fragen">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10 14"/><path d="M21 3l-7 18-4-7-7-4z"/></svg>
+                  </button>
+                </div>
+              </form>
+              <div class="gw-chips v9-chips">
+                <button type="button" class="gw-chip" data-chip="Schnellstart" onclick="toggleAiChip(this, 'Schnellstart')">Schnellstart</button>
+                <button type="button" class="gw-chip" data-chip="B197" onclick="toggleAiChip(this, 'B197')">B197 Automatik</button>
+                <button type="button" class="gw-chip" data-chip="Türkisch" onclick="toggleAiChip(this, 'Türkisch')">Türkisch</button>
+                <button type="button" class="gw-chip" data-chip="Preise" onclick="toggleAiChip(this, 'Preise')">Preise</button>
+                <button type="button" class="gw-chip" data-chip="Umschreibung" onclick="toggleAiChip(this, 'Umschreibung')">Umschreibung</button>
+              </div>
+
+              <div class="ai-reply-box" id="aiResultBox" hidden>
+                <div class="ai-reply-head">
+                  <span class="ai-model-tag" id="aiModelTag">Fahrschulescope AI · gpt-6.2-sol</span>
+                  <button type="button" class="ai-close" onclick="document.getElementById('aiResultBox').hidden=true" aria-label="Schließen">&#10005;</button>
+                </div>
+                <div class="ai-answer" id="aiAnswerText"></div>
+                <div class="ai-matches" id="aiMatchCards"></div>
+                <div style="display:flex;justify-content:flex-end;">
+                  <a class="btn btn-coral btn-sm" id="aiOpenSearchBtn" href="/suche.html">Alle Ergebnisse ansehen &rarr;</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="hero-search-bezel" id="heroSearchBezel" aria-label="Fahrschule suchen">
+            <div class="hero-search-card" id="heroSearchCard" data-step="1">
+              <div class="ft-card-tabs" id="ftSearchTabs" role="tablist">
+                <button type="button" class="ft-card-tab is-active" data-ft-mode="auto" role="tab" aria-selected="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11l1.6-4.4A2 2 0 0 1 8.5 5.3h7a2 2 0 0 1 1.9 1.3L19 11"/><rect x="3" y="11" width="18" height="6.5" rx="2"/><path d="M7 14.3h1.5M15.5 14.3H17M5.5 17.5v2M18.5 17.5v2"/></svg>
+                  <span>B / B197 Kurssuche</span>
+                </button>
+                <button type="button" class="ft-card-tab" data-ft-mode="kod95" role="tab" aria-selected="false">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6h11v10h-11z"/><path d="M13.5 9.5h4l3 3.2V16h-7z"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>
+                  <span>Code 95 / LKW</span>
+                </button>
+              </div>
+
+              <form class="hero-step hero-step-1" id="heroSearchForm" data-step-panel="1" novalidate>
+                <div class="hero-search-rows">
+                  <label class="v9-lbl" for="hCity">Wo suchst du? (PLZ oder Stadt)</label>
+                  <div class="field hero-search-city">
+                    <div class="ft-plz-box">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s-7-6.1-7-11.5a7 7 0 0 1 14 0c0 5.4-7 11.5-7 11.5z"/><circle cx="12" cy="10" r="2.6"/></svg>
+                      <input id="hCity" name="stadt" placeholder="Berlin, Duisburg oder 47051" autocomplete="off" />
+                    </div>
+                  </div>
+
+                  <label class="v9-lbl" for="hBl">Bundesland</label>
+                  <div class="field ft-bl-field">
+                    <select id="hBl" name="bl"><option value="">Alle 16 Bundesländer</option></select>
+                  </div>
+
+                  <span class="v9-lbl" id="v9UmkreisLbl">Umkreis</span>
+                  <div class="ft-radius-pills" id="ftRadiusPills" role="group" aria-labelledby="v9UmkreisLbl">
+                    <button type="button" class="ft-km-pill" data-km="5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>5 km</button>
+                    <button type="button" class="ft-km-pill is-on" data-km="15"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>15 km</button>
+                    <button type="button" class="ft-km-pill" data-km="30"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>30 km</button>
+                  </div>
+                  <select id="hRadius" name="umkreis" hidden>
+                    <option value="5">5 km</option>
+                    <option value="15" selected>15 km</option>
+                    <option value="30">30 km</option>
+                  </select>
+
+                  <button class="btn hero-search-submit" type="submit">
+                    <span id="ftSubmitLabel">Schritt 2: Klasse wählen</span>
+                    <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+                  </button>
+                  <p class="v9-card-trust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>100% Unabhängig</span><i></i><span>TÜV &amp; DEKRA konform</span><i></i><span>Kostenlos</span></p>
+                </div>
+              </form>
+
+              <div class="hero-step" id="heroStep2" data-step-panel="2" hidden>
+                <div class="hero-step-head">
+                  <span class="hero-step-summary" id="heroStepSummary" data-no-i18n>15 km</span>
+                  <span class="hero-step-badge">Schritt 2 / 4</span>
+                </div>
+
+                <div class="hero-step-title-row">
+                  <span class="hero-step-title">Führerscheinklasse wählen</span>
+                  <span class="hero-step-hint">Mehrfachauswahl möglich</span>
+                </div>
+
+                <div class="lic-list" id="licList" role="group" aria-label="Führerscheinklassen">
+                  <div class="lic-row">
+                    <div class="lic-icon-box" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11"/><rect x="3" y="11" width="18" height="6" rx="2"/><circle cx="7" cy="14" r="1"/><circle cx="17" cy="14" r="1"/><path d="M5 17v2M19 17v2"/></svg>
+                    </div>
+                    <div>
+                      <div class="lic-cat-title" data-no-i18n>PKW</div>
+                      <div class="lic-cat-sub">Pkw und Anhänger</div>
+                      <div class="lic-pills">
+                        <button type="button" class="lic-pill" data-cls="B" aria-pressed="false" data-no-i18n>B</button>
+                        <button type="button" class="lic-pill" data-cls="BE" aria-pressed="false" data-no-i18n>BE</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="lic-row">
+                    <div class="lic-icon-box" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="16.5" r="3"/><circle cx="18.5" cy="16.5" r="3"/><path d="M12 6a1.5 1.5 0 1 0 0.01 0"/><path d="M8.5 16.5h4l2-4.5-3.2-2.2L9 12.2"/><path d="M15.5 10.5l2 1 1 5"/></svg>
+                    </div>
+                    <div>
+                      <div class="lic-cat-title" data-no-i18n>Motorrad</div>
+                      <div class="lic-cat-sub">Moped und Motorrad</div>
+                      <div class="lic-pills">
+                        <button type="button" class="lic-pill" data-cls="AM" aria-pressed="false" data-no-i18n>AM</button>
+                        <button type="button" class="lic-pill" data-cls="A1" aria-pressed="false" data-no-i18n>A1</button>
+                        <button type="button" class="lic-pill" data-cls="A2" aria-pressed="false" data-no-i18n>A2</button>
+                        <button type="button" class="lic-pill" data-cls="A" aria-pressed="false" data-no-i18n>A</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="lic-row">
+                    <div class="lic-icon-box" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11v9H3z"/><path d="M14 9h4l3 3v3h-7V9z"/><circle cx="7.5" cy="17.5" r="2"/><circle cx="17.5" cy="17.5" r="2"/></svg>
+                    </div>
+                    <div>
+                      <div class="lic-cat-title" data-no-i18n>LKW</div>
+                      <div class="lic-cat-sub">Lkw und Zugmaschine</div>
+                      <div class="lic-pills">
+                        <button type="button" class="lic-pill" data-cls="C1" aria-pressed="false" data-no-i18n>C1</button>
+                        <button type="button" class="lic-pill" data-cls="C1E" aria-pressed="false" data-no-i18n>C1E</button>
+                        <button type="button" class="lic-pill" data-cls="C" aria-pressed="false" data-no-i18n>C</button>
+                        <button type="button" class="lic-pill" data-cls="CE" aria-pressed="false" data-no-i18n>CE</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="lic-row">
+                    <div class="lic-icon-box" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="10" rx="2.5"/><path d="M3 11.5h18"/><path d="M7.5 6v5.5M12 6v5.5M16.5 6v5.5"/><circle cx="7" cy="18" r="1.5"/><circle cx="17" cy="18" r="1.5"/></svg>
+                    </div>
+                    <div>
+                      <div class="lic-cat-title" data-no-i18n>Bus</div>
+                      <div class="lic-cat-sub">Kleinbus und Bus</div>
+                      <div class="lic-pills">
+                        <button type="button" class="lic-pill" data-cls="D1" aria-pressed="false" data-no-i18n>D1</button>
+                        <button type="button" class="lic-pill" data-cls="D1E" aria-pressed="false" data-no-i18n>D1E</button>
+                        <button type="button" class="lic-pill" data-cls="D" aria-pressed="false" data-no-i18n>D</button>
+                        <button type="button" class="lic-pill" data-cls="DE" aria-pressed="false" data-no-i18n>DE</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="lic-row">
+                    <div class="lic-icon-box" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="16" r="3.5"/><circle cx="18.5" cy="17" r="2"/><path d="M6 12.5V7h5.5l1.5 4.5H19v3.5"/><path d="M10.5 16h6"/><path d="M15 7v2"/></svg>
+                    </div>
+                    <div>
+                      <div class="lic-cat-title" data-no-i18n>Traktor</div>
+                      <div class="lic-cat-sub">Land- und forstwirtschaftliche Fahrzeuge</div>
+                      <div class="lic-pills">
+                        <button type="button" class="lic-pill" data-cls="L" aria-pressed="false" data-no-i18n>L</button>
+                        <button type="button" class="lic-pill" data-cls="T" aria-pressed="false" data-no-i18n>T</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="hero-step-error" id="heroStep2Err" hidden>Bitte wähle mindestens eine Führerscheinklasse.</div>
+
+                <div class="hero-step-actions">
+                  <button class="hero-back-btn" type="button" id="heroStep2Back">&larr; Zurück</button>
+                  <button class="btn btn-primary hero-next-btn" type="button" id="heroStep2Next">
+                    <span data-i18n="step_next" id="heroStep2NextLabel">Weiter</span>
+                    <span id="heroStep2Count" data-no-i18n></span>
+                    <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="hero-step" id="heroStep3" data-step-panel="3" hidden>
+                <div class="hero-step-head">
+                  <span class="hero-step-summary" id="heroStep3Summary" data-no-i18n>15 km</span>
+                  <span class="hero-step-badge">Schritt 3 / 4</span>
+                </div>
+
+                <div class="hero-step-title-row">
+                  <span class="hero-step-title">Unterrichtssprache wählen</span>
+                  <span class="hero-step-hint">Eine der gewählten reicht</span>
+                </div>
+
+                <div class="lang-grid-pick" id="langList" role="group" aria-label="Unterrichtssprache"></div>
+
+                <div class="hero-step-actions">
+                  <button class="hero-back-btn" type="button" id="heroStep3Back">&larr; Zurück</button>
+                  <button class="btn btn-primary hero-next-btn" type="button" id="heroStep3Next">
+                    <span data-i18n="step_next">Weiter</span>
+                    <span id="heroStep3Count" data-no-i18n></span>
+                    <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="hero-step" id="heroStep4" data-step-panel="4" hidden>
+                <div class="hero-step-head">
+                  <span class="hero-step-summary" id="heroStep4Summary" data-no-i18n>15 km</span>
+                  <span class="hero-step-badge is-ready">Schritt 4 / 4</span>
+                </div>
+
+                <div class="hero-step-title-row">
+                  <span class="hero-step-title">Ausbildung &amp; Getriebe</span>
+                  <span class="hero-step-hint">Optional wählen</span>
+                </div>
+
+                <div class="opt4-wrap" id="heroStage4Opts"></div>
+
+                <div class="hero-step-actions">
+                  <button class="hero-back-btn" type="button" id="heroStep4Back">&larr; Zurück</button>
+                  <button class="btn hero-finish-btn" type="button" id="heroStep4Finish">
+                    <span data-i18n="find_schools_btn">Fahrschulen finden</span>
+                    <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <div class="v9-features">
+          <a class="v9-feat" href="/suche.html">
+            <span class="v9-feat-ic v9-ic-blue"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="14" r="11"/><circle cx="14" cy="14" r="3"/><path d="M3.5 12.5c3.5-1 7-1.5 10.5-1.5s7 .5 10.5 1.5M11 16.5 6 23M17 16.5l2 2.5"/><circle cx="23" cy="23" r="4.2"/><path d="m26 26 3.2 3.2"/></svg></span>
+            <h3><span>01</span>Fahrschule finden</h3>
+            <p>Vergleiche 8.708 Fahrschulen nach Preisen, B197, Motorrad &amp; Bewertungen.</p>
+            <span class="v9-feat-link">Fahrschulen suchen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
+          </a>
+          <a class="v9-feat" href="/kod95.html">
+            <span class="v9-feat-ic v9-ic-blue"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h16v14H3z"/><path d="M19 12h5.5l4.5 5v5H19z"/><circle cx="8.5" cy="24" r="2.6"/><circle cx="23.5" cy="24" r="2.6"/><path d="M3 18h16"/></svg></span>
+            <h3><span>02</span>Code 95</h3>
+            <p>Berufskraftfahrer Weiterbildung &amp; Module 1–5 für LKW &amp; Bus.</p>
+            <span class="v9-feat-link">Module vergleichen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
+          </a>
+          <a class="v9-feat" href="/dokumente.html">
+            <span class="v9-feat-ic v9-ic-green"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V7a2 2 0 0 1 2-2h6l3 3h9a2 2 0 0 1 2 2v2"/><path d="M3 12h22v13H5a2 2 0 0 1-2-2z"/><rect x="18" y="17" width="11" height="11" rx="2"/><path d="m20.8 22.5 2 2 3.6-3.8"/></svg></span>
+            <h3><span>03</span>Document Center</h3>
+            <p>Anträge, Prüfungsbögen, Sehtest &amp; Erste-Hilfe Checklisten.</p>
+            <span class="v9-feat-link">Zu den Downloads <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
+          </a>
+          <a class="v9-feat" href="/service-center.html">
+            <span class="v9-feat-ic v9-ic-violet"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 17v-3a10 10 0 0 1 20 0v3"/><rect x="3.5" y="16" width="5" height="8" rx="2"/><rect x="23.5" y="16" width="5" height="8" rx="2"/><path d="M26 24c0 3-3 4.5-7 4.5"/><circle cx="16" cy="15" r="5.5"/><path d="M13.8 16.8c1.2 1 3.2 1 4.4 0"/><path d="M14 13.5h.01M18 13.5h.01"/></svg></span>
+            <h3><span>04</span>Service Center</h3>
+            <p>Fahrlehrer-Wechsel, Kostenrechner &amp; persönliche Unterstützung.</p>
+            <span class="v9-feat-link">Beratung anfordern <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Student Subscription Tiers (Basic / Pro / Ultra) -->
+    <section>
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker">Mitgliedschaft für Fahrschüler (1, 2 oder 3 Monate)</div>
+            <h2>Basic, Pro &amp; Ultra — dein privater Begleiter</h2>
+          </div>
+          <a class="btn btn-soft btn-sm" href="/mein-bereich.html">Tarif im Bereich „Mein Bereich“ wählen &rarr;</a>
+        </div>
+
+        <div class="pricing-grid-3">
+          <div class="plan-card">
+            <div>
+              <div class="sec-kicker">Basic · ab 9 € / Monat</div>
+              <h3>Basic</h3>
+              <div class="plan-price" style="margin:8px 0;">9 € <small>/ 1 Mon. · 19 € / 3 Mon.</small></div>
+              <ul class="plan-list">
+                <li>&#10003; Privates Hintergrund-Profil</li>
+                <li>&#10003; Vergleich &amp; Angebotsanfrage über uns</li>
+                <li>&#10003; Wir sprechen Fahrschulen für dich an</li>
+              </ul>
+            </div>
+            <a class="btn btn-soft" href="/mein-bereich.html?plan=basic">Basic wählen &rarr;</a>
+          </div>
+
+          <div class="plan-card is-popular">
+            <div>
+              <div class="sec-kicker">Pro · Beliebt · ab 19 € / Monat</div>
+              <h3>Pro</h3>
+              <div class="plan-price" style="margin:8px 0;">19 € <small>/ 1 Mon. · 45 € / 3 Mon.</small></div>
+              <ul class="plan-list">
+                <li>&#10003; Alles aus Basic inklusive</li>
+                <li>&#10003; Persönlicher KI-Assistent (24/7) im Profil</li>
+                <li>&#10003; Document Center &amp; Wissensvideos</li>
+              </ul>
+            </div>
+            <a class="btn btn-primary" href="/mein-bereich.html?plan=pro">Pro aktivieren &rarr;</a>
+          </div>
+
+          <div class="plan-card is-ultra">
+            <div>
+              <span class="badge-featured">Ultra · KI + Mensch</span>
+              <h3 style="margin-top:8px;color:#fff;">Ultra</h3>
+              <div class="plan-price" style="margin:8px 0;color:#fff;">49 € <small>/ 1 Mon. · 119 € / 3 Mon.</small></div>
+              <ul class="plan-list">
+                <li>&#10003; Persönliche KI + zugewiesener Berater</li>
+                <li>&#10003; Direkte Abstimmung mit Fahrschule &amp; Amt</li>
+                <li>&#10003; Priorität bei Terminen &amp; Umschreibung</li>
+              </ul>
+            </div>
+            <a class="btn btn-coral" href="/mein-bereich.html?plan=ultra">Ultra starten &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1b: 4-Step Guided Process -->
+    <section>
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker">So funktioniert es</div>
+            <h2>In 4 klaren Schritten zum Führerschein</h2>
+          </div>
+          <a class="btn btn-soft btn-sm" href="/fuehrerschein.html">
+            <span>Zur Checkliste</span>
+            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+
+        <div class="process-grid">
+          <a class="card proc-card" href="/suche.html">
+            <div class="proc-top">
+              <span class="proc-num">01</span>
+              <span class="proc-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+            </div>
+            <h3>Fahrschule wählen</h3>
+            <p>Preise, Automatik B197, freie Plätze &amp; Unterrichtssprachen direkt vergleichen.</p>
+          </a>
+
+          <a class="card proc-card" href="/fuehrerschein.html">
+            <div class="proc-top">
+              <span class="proc-num">02</span>
+              <span class="proc-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/></svg></span>
+            </div>
+            <h3>Erste Hilfe &amp; Amt</h3>
+            <p>Sehtest, Erste-Hilfe-Kurse &amp; Führerscheinstelle direkt für deine Stadt.</p>
+          </a>
+
+          <a class="card proc-card" href="/platz-alarm.html">
+            <div class="proc-top">
+              <span class="proc-num">03</span>
+              <span class="proc-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 2L11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></span>
+            </div>
+            <h3>Bis zu 3 anfragen</h3>
+            <p>Unverbindlich direkt anfragen oder bei vollen Listen den Platz-Alarm nutzen.</p>
+          </a>
+
+          <a class="card proc-card" href="/kosten.html">
+            <div class="proc-top">
+              <span class="proc-num">04</span>
+              <span class="proc-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>
+            </div>
+            <h3>Kosten planen</h3>
+            <p>Alle 12 Pflicht-Sonderfahrten &amp; TÜV/DEKRA Gebühren vorab kalkulieren.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Filterable Live Partner Cards (2-Zone SVG Flag Concept) -->
+    <section>
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker">Direkt anfragbare Partner-Fahrschulen</div>
+            <h2>Aktive Fahrschulen mit Preisen &amp; freien Plätzen</h2>
+          </div>
+          <div class="filter-pills">
+            <button type="button" class="f-pill on" data-home-flt="all">Alle</button>
+            <button type="button" class="f-pill" data-home-flt="tr">Türkisch</button>
+            <button type="button" class="f-pill" data-home-flt="fast">Schnellstart</button>
+            <a class="btn btn-primary btn-sm" href="/suche.html">
+              <span>Alle 8.700+ vergleichen</span>
+              <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="school-grid" id="homePartnerGrid"></div>
+      </div>
+    </section>
+
+    <!-- Section 3: Interactive Live Calculator + Guide Split -->
+    <section>
+      <div class="container">
+        <div class="split-2">
+          <div class="card calc-card">
+            <div>
+              <div class="sec-kicker">Live-Rechner · Klasse B</div>
+              <div class="calc-top">
+                <h3 style="font-size:1.22rem;font-weight:800;">Geschätzte Gesamtkosten</h3>
+                <span class="calc-total" id="miniCalcTotal">2.615 €</span>
+              </div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:0.84rem;font-weight:700;margin-bottom:6px;">
+                <span>Normale Fahrstunden:</span>
+                <output id="miniCalcOut" style="font-variant-numeric:tabular-nums;color:var(--primary);">16 Stunden (65 €)</output>
+              </div>
+              <input type="range" id="miniCalcRange" min="10" max="40" value="16" />
+            </div>
+            <div class="calc-bars">
+              <div style="width:16%;background:#2563EB;"></div>
+              <div style="width:42%;background:#0EA5E9;"></div>
+              <div style="width:28%;background:#F97316;"></div>
+              <div style="width:14%;background:#059669;"></div>
+            </div>
+            <div class="calc-legend">
+              <span><i class="lg-dot" style="background:#2563EB;"></i>Grundgebühr 390 €</span>
+              <span><i class="lg-dot" style="background:#0EA5E9;"></i>Übungsstunden</span>
+              <span><i class="lg-dot" style="background:#F97316;"></i>12 Sonderfahrten</span>
+              <span><i class="lg-dot" style="background:#059669;"></i>TÜV/DEKRA</span>
+            </div>
+            <div>
+              <a class="btn btn-primary btn-sm" href="/kosten.html">
+                <span>Zum Kostenrechner</span>
+                <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="card guide-card">
+            <div>
+              <div class="sec-kicker">Dein Weg &amp; Checkliste</div>
+              <h3 style="font-size:1.22rem;font-weight:800;margin-bottom:10px;">Was du vor der ersten Stunde brauchst</h3>
+              <div class="check-mini">
+                <div class="cm-row"><span>1. Sehtest (Optiker / Augenarzt)</span><span style="color:var(--subtle);font-variant-numeric:tabular-nums;">6–10 €</span></div>
+                <div class="cm-row"><span>2. Erste-Hilfe-Kurs (9 UE)</span><span style="color:var(--subtle);font-variant-numeric:tabular-nums;">50–60 €</span></div>
+                <div class="cm-row"><span>3. Antrag bei der Führerscheinstelle</span><span style="color:var(--primary);font-weight:700;">Vor Ort / Online</span></div>
+              </div>
+            </div>
+            <div>
+              <a class="btn btn-soft btn-sm" href="/fuehrerschein.html">
+                <span>Checkliste &amp; Ämter öffnen</span>
+                <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: 3-Step Interactive Platz-Alarm Wizard -->
+    <section id="wizardSection">
+      <div class="container">
+        <div class="wizard-shell">
+          <div>
+            <div class="sec-kicker">Platz-Alarm &amp; Direktanfrage</div>
+            <h2>Schon überall gefragt und alles voll?</h2>
+            <p class="sec-desc" style="margin-top:8px;">Trag in 3 Schritten ein, was du suchst. Wir prüfen freie Plätze in deiner Stadt und melden uns, sobald eine Fahrschule Kapazität hat.</p>
+            <div class="step-list" id="stepNav">
+              <div class="step-item active"><span class="step-num">1</span><div><b>Führerscheinklasse</b><br><small style="color:var(--subtle);">B, B197 Automatik, Motorrad oder Umschreibung</small></div></div>
+              <div class="step-item"><span class="step-num">2</span><div><b>Startzeitpunkt</b><br><small style="color:var(--subtle);">Sofort starten oder frühzeitig planen</small></div></div>
+              <div class="step-item"><span class="step-num">3</span><div><b>Ort &amp; Kontakt</b><br><small style="color:var(--subtle);">An bis zu 3 passende Fahrschulen senden</small></div></div>
+            </div>
+          </div>
+          <div class="wizard-box" id="wizardBox"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Partner B2B Band (Business Basic / Pro / Ultra) -->
+    <section>
+      <div class="container">
+        <div class="partner-band">
+          <div>
+            <span class="badge" style="background:rgba(255,255,255,0.14);color:#BFDBFE;">Für Fahrschulen · Business Basic / Pro / Ultra</span>
+            <h2 style="margin-top:10px;color:#fff;">Selbst verkaufen. Monats-Reports &amp; Top-Platzierung nutzen.</h2>
+            <p>Ihre Fahrschule hat bereits eine Seite mit Kontaktdaten (Business Basic). Mit Business Pro &amp; Business Ultra pflegen Sie Preise, Galerie, Team, Intensivkurse &amp; Code 95 selbst im eigenen Portal, sehen monatliche Shortlist-Auswertungen (Rang 1/2/3) und zahlen Provision nur bei unterschriebenem Vertrag.</p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;">
+              <a class="btn btn-coral" href="/kurs-panel.html">
+                <span>Zum Fahrschul-Login &amp; Profil übernehmen</span>
+                <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+              </a>
+              <a class="btn btn-ghost-dark" href="/fahrschulen.html">Alle Business-Tarife ansehen</a>
+            </div>
+          </div>
+          <div class="pricing-mini">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;">
+              <span style="font-size:0.86rem;font-weight:700;color:#93C5FD;">Business Pro &amp; Ultra</span>
+              <strong style="font-variant-numeric:tabular-nums;font-size:1.45rem;">ab 49 € / Mon.</strong>
+            </div>
+            <ul>
+              <li>&#10003; Eigenes Login: Preise, Fotos, Video, Filialen &amp; Team selbst pflegen</li>
+              <li>&#10003; Monatsstatistik: Shortlist-Platz 1 / 2 / 3 &amp; direkte Anfragen</li>
+              <li>&#10003; Business Ultra: Hervorgehobene Top-Platzierung z. B. in Leverkusen</li>
+              <li>&#10003; Erfolgsprovision (%) nur bei tatsächlichem Vertragsabschluss</li>
+            </ul>
+            <small style="color:#94A3B8;">Gesponserte Business-Ultra-Empfehlungen werden für Schüler klar gekennzeichnet.</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: FAQ & Ratgeber Links -->
+    <section id="faq">
+      <div class="container">
+        <div class="sec-head">
+          <div><div class="sec-kicker">Kurz gefragt</div><h2>Häufige Fragen</h2></div>
+          <a href="/staedte.html" style="font-weight:700;color:var(--primary);">Alle 16 Bundesländer &amp; Städte &rarr;</a>
+        </div>
+        <div class="faq-grid">
+          <details class="faq-item" open>
+            <summary>Wie funktionieren Basic, Pro &amp; Ultra für Fahrschüler?</summary>
+            <p>Du wählst 1, 2 oder 3 Monate: Mit Basic holen wir Angebote für dich ein, mit Pro begleitet dich unser persönlicher KI-Assistent und mit Ultra steht dir zusätzlich ein persönlicher Fachberater zur Seite. Dein Profil bleibt rein intern (kein öffentliches Matching).</p>
+          </details>
+          <details class="faq-item">
+            <summary>Was bietet das Service Center zusätzlich?</summary>
+            <p>Wenn du über die laufende Beratung hinaus Hilfe brauchst — z. B. Begleitung zur Fahrschule, Übersetzungen oder komplette Behördenabwicklung — buchst du diese Leistungen einzeln im Service Center.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Kann ich auch Code 95 Kurse &amp; Dokumente finden?</summary>
+            <p>Ja! Unter Code 95 findest du Berufskraftfahrer-Kurse (5 Module &amp; IHK) und im Document Center alle wichtigen Anträge &amp; Checklisten zum Download.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Wie funktioniert Business Basic / Pro / Ultra für Fahrschulen?</summary>
+            <p>Mit Business Basic zeigen wir nur Kontaktdaten. Ab Business Pro bearbeiten Fahrschulen ihre Seite per eigenem Login selbst und erhalten monatliche Shortlist-Reports; Business Ultra hebt die Fahrschule in Wunschstädten prominent hervor. Provision fällt erst bei unterschriebenem Vertrag an.</p>
+          </details>
+        </div>
+        <p style="margin-top:22px;font-size:0.9rem;color:var(--muted);">
+          <b>Beliebte Ratgeber:</b>
+          <a href="/fuehrerschein-ab-wann.html" style="color:var(--primary);font-weight:600;">Ab wann Führerschein?</a> &middot;
+          <a href="/fuehrerschein-ab-16.html" style="color:var(--primary);font-weight:600;">Führerschein mit 16</a> &middot;
+          <a href="/fuehrerschein-mit-17.html" style="color:var(--primary);font-weight:600;">BF17 Begleitetes Fahren</a> &middot;
+          <a href="/fuehrerschein-dauer.html" style="color:var(--primary);font-weight:600;">Wie lange dauert es?</a> &middot;
+          <a href="/anhaenger-fuehrerschein.html" style="color:var(--primary);font-weight:600;">Anhänger B, B96 &amp; BE</a> &middot;
+          <a href="/pruefungsangst-fuehrerschein.html" style="color:var(--primary);font-weight:600;">Tipps gegen Prüfungsangst</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter"></footer>
+
+  <script src="/api/schools.js"></script>
+  <script src="/js/data.js"></script>
+  <script src="/js/i18n.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/fahrschulescope-demo/v10/shared/header.js" data-home="/fahrschulescope-demo/v10/"></script>
+  <script src="/js/wizard.js"></script>
+  <script>
+    const aiPrompt = document.getElementById("aiPrompt");
+    const gwGhost = document.getElementById("gwGhost");
+    const gwGhostText = document.getElementById("gwGhostText");
+    const gwSendBtn = document.getElementById("gwSendBtn");
+    const activeAiChips = new Set();
+
+    function getPromptPool() {
+      const l = window.FS_I18N ? window.FS_I18N.getLang() : "de";
+      if (l === "tr") {
+        return [
+          "Duisburg 47051'de Türkçe anlatan B197 kursu öner...",
+          "Berlin'de en hızlı boş kontenjan ve fiyatlar nasıl?",
+          "Ehliyet çevirme (Umschreibung) için adımlar ve ücretler neler?",
+          "München'de uygun fiyatlı sürücü kurslarını karşılaştır..."
+        ];
+      }
+      return [
+        "Suche B197 Automatik Fahrschule in Duisburg 47051 auf Türkisch...",
+        "Welche Fahrschulen in Berlin haben aktuell freie Plätze?",
+        "Was kostet Klasse B in München inkl. Sonderfahrten?",
+        "Wo mache ich Erste Hilfe & Antrag in Köln?"
+      ];
+    }
+
+    let pIdx = 0, cIdx = 0, deleting = false;
+    function tickTypewriter() {
+      if (!aiPrompt || !gwGhost) return;
+      if (document.activeElement === aiPrompt || aiPrompt.value.trim().length > 0) {
+        gwGhost.style.opacity = "0";
+        setTimeout(tickTypewriter, 350);
+        return;
+      }
+      gwGhost.style.opacity = "1";
+      const pool = getPromptPool();
+      const curStr = pool[pIdx % pool.length];
+      if (!deleting) {
+        cIdx++;
+        gwGhostText.textContent = curStr.slice(0, cIdx);
+        if (cIdx >= curStr.length) { deleting = true; setTimeout(tickTypewriter, 1900); return; }
+        setTimeout(tickTypewriter, 38);
+      } else {
+        cIdx--;
+        gwGhostText.textContent = curStr.slice(0, cIdx);
+        if (cIdx <= 0) { deleting = false; pIdx = (pIdx + 1) % pool.length; setTimeout(tickTypewriter, 300); return; }
+        setTimeout(tickTypewriter, 18);
+      }
+    }
+
+    function syncSendBtn() {
+      const hasInput = aiPrompt.value.trim().length > 0 || activeAiChips.size > 0;
+      gwSendBtn.disabled = !hasInput;
+      gwSendBtn.classList.toggle("ready", hasInput);
+      gwGhost.style.opacity = (document.activeElement === aiPrompt || aiPrompt.value.trim().length > 0) ? "0" : "1";
+    }
+
+    function toggleAiChip(btn, name) {
+      if (activeAiChips.has(name)) { activeAiChips.delete(name); btn.classList.remove("on"); }
+      else { activeAiChips.add(name); btn.classList.add("on"); }
+      syncSendBtn();
+    }
+
+    async function askAiAdvisor() {
+      const q = aiPrompt.value.trim() || [...activeAiChips].join(" ");
+      if (!q) return;
+      const lang = window.FS_I18N ? window.FS_I18N.getLang() : "de";
+      const box = document.getElementById("aiResultBox");
+      const ans = document.getElementById("aiAnswerText");
+      const cardsEl = document.getElementById("aiMatchCards");
+      const tag = document.getElementById("aiModelTag");
+      const openBtn = document.getElementById("aiOpenSearchBtn");
+
+      box.hidden = false;
+      tag.textContent = lang === "tr" ? "Fahrschulescope AI · gpt-6.2-sol yanıt hazırlıyor..." : "Fahrschulescope AI · gpt-6.2-sol sucht...";
+      ans.textContent = lang === "tr" ? "8.708 sürücü kursu taranıyor..." : "Durchsuche 8.708 Fahrschulen in Deutschland...";
+      cardsEl.innerHTML = "";
+      gwSendBtn.classList.add("loading");
+      gwSendBtn.disabled = true;
+
+      try {
+        const res = await fetch("/api/ai/recommend", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ query: q, chips: [...activeAiChips], lang })
+        });
+        const j = await res.json();
+        if (!res.ok || !j.ok) throw new Error(j.error || "API Fehler");
+        tag.textContent = `Fahrschulescope AI · ${j.model}${j.detectedCity ? " · " + j.detectedCity : ""}`;
+        ans.textContent = j.answer;
+        openBtn.href = j.searchUrl || "/suche.html";
+        cardsEl.innerHTML = (j.schools || []).map((s) =>
+          `<a class="ai-match-chip" href="/kurs.html?id=${encodeURIComponent(s.id)}">
+            <b>${window.FS.esc(s.name)}</b>
+            <span style="color:var(--primary);font-weight:700;">${s.lesson ? s.lesson + " €" : window.FS.esc(s.city)}</span>
+            ${s.slots > 0 ? `<span style="color:var(--emerald);font-weight:700;">· ${s.slots} frei</span>` : ""}
+          </a>`
+        ).join("");
+      } catch (err) {
+        ans.textContent = err.message || "Fehler bei der KI-Antwort.";
+      } finally {
+        gwSendBtn.classList.remove("loading");
+        syncSendBtn();
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const { DATA, attachGeoAutocomplete, wireLicensePicker, wireLanguagePicker, wireStage4Picker, saveSearchPrefs, renderSchoolCard, eur } = window.FS;
+      const boot = window.FS_BOOT || { partners: [], stats: { totalSchools: 8708 } };
+
+      const badge = document.getElementById("heroStatsBadge");
+      if (badge && boot.stats) {
+        badge.textContent = Number(boot.stats.totalSchools).toLocaleString("de-DE");
+      }
+
+      // Wire Hero 4-Step Search Capsule (Step 1 Location -> Step 2 Classes -> Step 3 Languages -> Step 4 Options)
+      const hBezel = document.getElementById("heroSearchBezel");
+      const hCard = document.getElementById("heroSearchCard");
+      const heroSearchForm = document.getElementById("heroSearchForm");
+      const heroStep2 = document.getElementById("heroStep2");
+      const heroStep3 = document.getElementById("heroStep3");
+      const heroStep4 = document.getElementById("heroStep4");
+      const heroStepSummary = document.getElementById("heroStepSummary");
+      const heroStep3Summary = document.getElementById("heroStep3Summary");
+      const heroStep4Summary = document.getElementById("heroStep4Summary");
+      const heroStep2Back = document.getElementById("heroStep2Back");
+      const heroStep2Next = document.getElementById("heroStep2Next");
+      const heroStep2Count = document.getElementById("heroStep2Count");
+      const heroStep2Err = document.getElementById("heroStep2Err");
+      const heroStep3Back = document.getElementById("heroStep3Back");
+      const heroStep3Next = document.getElementById("heroStep3Next");
+      const heroStep3Count = document.getElementById("heroStep3Count");
+      const heroStep4Back = document.getElementById("heroStep4Back");
+      const heroStep4Finish = document.getElementById("heroStep4Finish");
+      const hBl = document.getElementById("hBl");
+      const hCity = document.getElementById("hCity");
+      const hRadius = document.getElementById("hRadius");
+
+      const heroWizardState = {
+        step: 1,
+        bl: "",
+        stadt: "",
+        umkreis: "15",
+        classes: new Set(),
+        languages: new Set(),
+        step4: { antrag: "", getriebe: "", erstehilfe: "" }
+      };
+
+      const heroPicker = wireLicensePicker(document.getElementById("licList"), {
+        selectedSet: heroWizardState.classes,
+        countEl: heroStep2Count,
+        errEl: heroStep2Err
+      });
+
+      const heroLangPicker = wireLanguagePicker(document.getElementById("langList"), {
+        selectedSet: heroWizardState.languages,
+        countEl: heroStep3Count
+      });
+
+      const heroStage4Picker = wireStage4Picker(document.getElementById("heroStage4Opts"), {
+        stateObj: heroWizardState.step4
+      });
+
+      function syncStepSummary() {
+        const blLabel = hBl && hBl.selectedOptions && hBl.selectedOptions[0]
+          ? hBl.selectedOptions[0].textContent.trim()
+          : "";
+        const baseParts = [];
+        if (heroWizardState.stadt) baseParts.push(heroWizardState.stadt);
+        else if (blLabel) baseParts.push(blLabel);
+        if (heroWizardState.stadt && heroWizardState.bl) baseParts.unshift(heroWizardState.bl);
+        baseParts.push(`${heroWizardState.umkreis || "15"} km`);
+        const baseText = baseParts.filter(Boolean).join(" · ");
+        const clsList = [...heroWizardState.classes];
+        const clsText = clsList.length ? `${baseText} · ${clsList.join(", ")}` : baseText;
+        if (heroStepSummary) heroStepSummary.textContent = baseText;
+        if (heroStep3Summary) heroStep3Summary.textContent = clsText;
+        if (heroStep4Summary) {
+          const langList = [...heroWizardState.languages];
+          heroStep4Summary.textContent = langList.length ? `${clsText} · ${langList.join(", ")}` : clsText;
+        }
+      }
+
+      function setHeroStep(step) {
+        heroWizardState.step = step;
+        if (hCard) hCard.dataset.step = String(step);
+        if (hBezel) {
+          hBezel.classList.toggle("is-step-2", step === 2);
+          hBezel.classList.toggle("is-step-3", step === 3);
+          hBezel.classList.toggle("is-step-4", step === 4);
+        }
+        if (heroSearchForm) heroSearchForm.hidden = step !== 1;
+        if (heroStep2) heroStep2.hidden = step !== 2;
+        if (heroStep3) heroStep3.hidden = step !== 3;
+        if (heroStep4) heroStep4.hidden = step !== 4;
+        if (heroStep2Err) heroStep2Err.hidden = true;
+        if (step === 2) {
+          heroPicker.sync();
+          syncStepSummary();
+        } else if (step === 3) {
+          heroLangPicker.sync();
+          syncStepSummary();
+        } else if (step === 4) {
+          heroStage4Picker.sync();
+          syncStepSummary();
+        }
+      }
+
+      function goToHeroStep3() {
+        if (!heroWizardState.classes.size) {
+          if (heroStep2Err) heroStep2Err.hidden = false;
+          return;
+        }
+        setHeroStep(3);
+        if (window.FS.trackFunnel) window.FS.trackFunnel("hero_step_3", { klasse: [...heroWizardState.classes].join(",") });
+      }
+
+      function goToHeroStep4() {
+        setHeroStep(4);
+        if (window.FS.trackFunnel) window.FS.trackFunnel("hero_step_4", { sprache: [...heroWizardState.languages].join(",") });
+      }
+
+      function finishHeroWizard() {
+        const clsStr = [...heroWizardState.classes].join(",");
+        const langStr = [...heroWizardState.languages].join(",");
+        if (saveSearchPrefs) {
+          saveSearchPrefs({
+            stadt: heroWizardState.stadt,
+            bl: heroWizardState.bl,
+            umkreis: heroWizardState.umkreis || "15",
+            klasse: clsStr,
+            sprache: langStr,
+            antrag: heroWizardState.step4.antrag || "",
+            getriebe: heroWizardState.step4.getriebe || "",
+            erstehilfe: heroWizardState.step4.erstehilfe || ""
+          });
+        }
+        const p = new URLSearchParams();
+        if (heroWizardState.stadt) p.set("stadt", heroWizardState.stadt);
+        if (heroWizardState.bl) p.set("bl", heroWizardState.bl);
+        if (heroWizardState.umkreis) p.set("umkreis", heroWizardState.umkreis);
+        if (clsStr) p.set("klasse", clsStr);
+        if (langStr) p.set("sprache", langStr);
+        if (heroWizardState.step4.antrag === "ums") p.set("ums", "1");
+        else if (heroWizardState.step4.antrag === "neu") p.set("antrag", "neu");
+        if (heroWizardState.step4.getriebe === "automatik") p.set("automatik", "1");
+        else if (heroWizardState.step4.getriebe === "manuell") p.set("getriebe", "manuell");
+        if (heroWizardState.step4.erstehilfe) p.set("erstehilfe", heroWizardState.step4.erstehilfe);
+        location.href = "/suche.html?" + p.toString();
+      }
+
+      if (hBl && DATA && DATA.bundeslaender) {
+        Object.entries(DATA.bundeslaender).forEach(([k, v]) => {
+          const opt = document.createElement("option");
+          opt.value = k;
+          opt.textContent = v;
+          hBl.appendChild(opt);
+        });
+      }
+      if (hCity) {
+        attachGeoAutocomplete(hCity, () => {});
+      }
+
+      let ftMode = "auto";
+      const ftSubmitLbl = document.getElementById("ftSubmitLabel");
+      const setFtSubmitText = (deText) => {
+        if (!ftSubmitLbl) return;
+        ftSubmitLbl.textContent = (window.FS_I18N && window.FS_I18N.getLang() !== "de")
+          ? window.FS_I18N.translateText(deText, window.FS_I18N.getLang())
+          : deText;
+      };
+
+      document.querySelectorAll("#ftSearchTabs .ft-card-tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          ftMode = tab.dataset.ftMode === "kod95" ? "kod95" : "auto";
+          document.querySelectorAll("#ftSearchTabs .ft-card-tab").forEach((x) => {
+            const on = x === tab;
+            x.classList.toggle("is-active", on);
+            x.setAttribute("aria-selected", on ? "true" : "false");
+          });
+          setHeroStep(1);
+          setFtSubmitText(ftMode === "kod95" ? "Code 95 & LKW Kurse finden" : "Schritt 2: Klasse wählen");
+        });
+      });
+
+      document.querySelectorAll("#ftRadiusPills .ft-km-pill").forEach((pill) => {
+        pill.addEventListener("click", () => {
+          const km = pill.dataset.km || "15";
+          document.querySelectorAll("#ftRadiusPills .ft-km-pill").forEach((x) => x.classList.toggle("is-on", x === pill));
+          if (hRadius) hRadius.value = km;
+          heroWizardState.umkreis = km;
+          syncStepSummary();
+        });
+      });
+
+      if (heroSearchForm) {
+        heroSearchForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const stadtVal = hCity ? hCity.value.trim() : "";
+          if (ftMode === "kod95") {
+            const qp = stadtVal ? `?stadt=${encodeURIComponent(stadtVal)}` : "";
+            location.href = "/kod95.html" + qp;
+            return;
+          }
+          heroWizardState.bl = hBl ? hBl.value : "";
+          heroWizardState.stadt = stadtVal;
+          heroWizardState.umkreis = hRadius && hRadius.value ? hRadius.value : "15";
+          setHeroStep(2);
+          if (window.FS.trackFunnel) window.FS.trackFunnel("hero_step_2", { bl: heroWizardState.bl, umkreis: heroWizardState.umkreis });
+        });
+      }
+
+      if (heroStep2Back) heroStep2Back.addEventListener("click", () => setHeroStep(1));
+      if (heroStep2Next) heroStep2Next.addEventListener("click", goToHeroStep3);
+      if (heroStep3Back) heroStep3Back.addEventListener("click", () => setHeroStep(2));
+      if (heroStep3Next) heroStep3Next.addEventListener("click", goToHeroStep4);
+      if (heroStep4Back) heroStep4Back.addEventListener("click", () => setHeroStep(3));
+      if (heroStep4Finish) heroStep4Finish.addEventListener("click", finishHeroWizard);
+      window.addEventListener("fs:langchange", () => {
+        if (heroWizardState.step >= 2) syncStepSummary();
+      });
+
+      aiPrompt.addEventListener("input", () => {
+        aiPrompt.style.height = "auto";
+        aiPrompt.style.height = Math.min(120, Math.max(52, aiPrompt.scrollHeight)) + "px";
+        syncSendBtn();
+      });
+      aiPrompt.addEventListener("focus", syncSendBtn);
+      aiPrompt.addEventListener("blur", syncSendBtn);
+      aiPrompt.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); if (!gwSendBtn.disabled) askAiAdvisor(); }
+      });
+      document.getElementById("gwForm").addEventListener("submit", (e) => { e.preventDefault(); askAiAdvisor(); });
+
+      const gpsBtn = document.getElementById("heroGpsBtn");
+      if (gpsBtn && navigator.geolocation) {
+        gpsBtn.addEventListener("click", () => {
+          navigator.geolocation.getCurrentPosition(
+            (pos) => { location.href = `/suche.html?lat=${pos.coords.latitude.toFixed(5)}&lon=${pos.coords.longitude.toFixed(5)}&umkreis=15&klasse=B`; },
+            () => { location.href = "/suche.html"; },
+            { timeout: 8000 }
+          );
+        });
+      }
+
+      let homeFlt = "all";
+      function drawPartners() {
+        const grid = document.getElementById("homePartnerGrid");
+        if (!grid) return;
+        let list = boot.partners || [];
+        if (homeFlt === "tr") list = list.filter((s) => (s.languages || []).includes("Türkisch"));
+        else if (homeFlt === "fast") list = list.filter((s) => (s.start || 9) <= 2);
+        grid.innerHTML = list.slice(0, 6).map((s) => renderSchoolCard(s)).join("");
+        if (window.FS_I18N && window.FS_I18N.translateElement) window.FS_I18N.translateElement(grid);
+      }
+      document.querySelectorAll("[data-home-flt]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-home-flt]").forEach((x) => x.classList.remove("on"));
+          btn.classList.add("on");
+          homeFlt = btn.dataset.homeFlt;
+          drawPartners();
+        });
+      });
+      document.addEventListener("fs:selection-changed", drawPartners);
+      drawPartners();
+
+      const mr = document.getElementById("miniCalcRange");
+      if (mr) {
+        mr.addEventListener("input", () => {
+          const n = Number(mr.value);
+          const total = 390 + (n * 65) + (12 * 78) + 249;
+          document.getElementById("miniCalcOut").textContent = `${n} Stunden (65 €)`;
+          document.getElementById("miniCalcTotal").textContent = eur(total);
+        });
+      }
+
+      window.FS_WIZARD(document.getElementById("wizardBox"), document.getElementById("stepNav"));
+    });
+  </script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+  <script type="module">
+    const ok = (() => { try { return !!document.createElement("canvas").getContext("webgl2"); } catch { return false; } })();
+    if (ok) import("/fahrschulescope-demo/v10/fahrstunde/scene.js").catch((e) => console.warn("3D-Szene nicht geladen", e));
+    else document.getElementById("v10Scene").remove();
+  </script>
+</body>
+</html>
