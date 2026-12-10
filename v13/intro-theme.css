@@ -1,0 +1,6 @@
+/* v13 – Intro im Editorial-Papier-Stil */
+.v12-intro { background-color: #F6F3EB; background-image: radial-gradient(rgba(17,17,17,.05) 1px, transparent 0); background-size: 28px 28px; }
+.i-brand b { font-family: "Oswald", "Plus Jakarta Sans", sans-serif; text-transform: uppercase; letter-spacing: .01em; color: #111; }
+.i-brand span { border: 1.5px solid #18181B; background: #FFD400; color: #111; font-weight: 800; box-shadow: 3px 3px 0 #18181B; }
+.v12-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 42px; padding: 0 16px; border-radius: 10px; cursor: pointer; font-family: "Plus Jakarta Sans", sans-serif; font-size: .88rem; border: 1.5px solid #18181B !important; background: #FFFDF8 !important; color: #111 !important; box-shadow: 3px 3px 0 #18181B; font-weight: 800 !important; }
+.i-replay { bottom: 70px; }
