@@ -1,0 +1,9 @@
+/* v11 · Führerschein (pastell, hell) */
+.v11-fuehrerschein { --v11-bg: #f4f1fb; background: radial-gradient(70% 60% at 62% 70%, #fde4ef 0%, rgba(253, 228, 239, 0) 60%), radial-gradient(60% 60% at 30% 90%, #dbeafe 0%, rgba(219, 234, 254, 0) 60%), linear-gradient(180deg, #f8f7fd, #f1eefb); }
+.v11-fuehrerschein .v10-scrim { background: linear-gradient(90deg, rgba(248, 247, 253, 0.9) 0%, rgba(248, 247, 253, 0.5) 34%, rgba(248, 247, 253, 0) 56%); }
+.v11-fuehrerschein .v10-kicker { color: #7C3AED; }
+.v11-fuehrerschein .gw-composer, .v11-fuehrerschein .v9-hero .hm-item { background: rgba(255, 255, 255, 0.84); }
+body:has(.v11-fuehrerschein) .v11-feat-section { background: #f1eefb; }
+@media (max-width: 1080px) {
+  .v11-fuehrerschein .v10-scrim { background: linear-gradient(180deg, rgba(248, 247, 253, 0) 0%, rgba(248, 247, 253, 0) 22%, rgba(248, 247, 253, 0.9) 36%, rgba(248, 247, 253, 0.96) 100%); }
+}

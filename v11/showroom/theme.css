@@ -1,0 +1,12 @@
+/* v11 · Showroom */
+.v11-showroom { --v11-bg: #05080f; }
+body:has(.v11-showroom) .v11-feat-section { background: #05080f; }
+.v11-showroom .v10-scrim { background: linear-gradient(90deg, rgba(5, 8, 15, 0.9) 0%, rgba(5, 8, 15, 0.6) 34%, rgba(5, 8, 15, 0) 56%), linear-gradient(180deg, rgba(5, 8, 15, 0) 72%, rgba(5, 8, 15, 0.8) 100%); }
+.v11-showroom .v10-kicker { color: #93C5FD; }
+.v11-showroom .v9-hl { color: #93C5FD; }
+.v11-swatches { left: 56%; bottom: 36px; translate: -50% 0; opacity: 0; transition: opacity .6s; }
+.v11-swatches.ready { opacity: 1; }
+@media (max-width: 1080px) {
+  .v11-showroom .v10-scrim { background: linear-gradient(180deg, rgba(5, 8, 15, 0) 0%, rgba(5, 8, 15, 0) 24%, rgba(5, 8, 15, 0.85) 40%, rgba(5, 8, 15, 0.95) 100%); }
+  .v11-swatches { top: 272px; bottom: auto; left: 50%; translate: -50% 0; }
+}
