@@ -1,0 +1,127 @@
+/* v19 – Fahrschul-Karten nach Referenzbildern: Variante A (Collage) + Variante B (Verkehrsschild) */
+.kc { padding: 46px 0 56px; position: relative; }
+.kc .container { max-width: 1240px; }
+.kc-head { margin-bottom: 26px; }
+.kc-h2 { font-size: clamp(1.9rem, 3.4vw, 3.1rem); line-height: 1.04; margin: 0; }
+.kc-sub { margin-top: 8px; font-size: 1.08rem; color: #27272A; }
+.kc-bar { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 30px; }
+.kc-chips { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.kc-chip { display: inline-flex; align-items: center; gap: 7px; padding: 7px 16px; font: inherit; font-size: .98rem; color: #18181B; cursor: pointer; white-space: nowrap; }
+.kc-chip svg { width: 18px; height: 18px; }
+.kc-sort { position: relative; display: inline-flex; }
+.kc-sort select { appearance: none; -webkit-appearance: none; font: inherit; font-size: .98rem; color: #18181B; padding: 7px 38px 7px 16px; cursor: pointer;
+  background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='%2318181B'/%3E%3C/svg%3E") right 14px center / 11px no-repeat; }
+.kc-count { font-size: .98rem; color: #52525B; }
+.kc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px; }
+.kc-empty { grid-column: 1 / -1; padding: 30px; text-align: center; }
+.kc-more { text-align: center; margin-top: 34px; }
+.kc-arr { width: 18px; height: 18px; flex: none; }
+.kc .ic-b { display: none; }
+
+/* ---------- Variante A: Collage ---------- */
+[data-cards="a"] .kc-h2 { font-family: "Anton", "Oswald", sans-serif; font-weight: 400; text-transform: uppercase; letter-spacing: .005em; }
+[data-cards="a"] .kc-ul { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 40' preserveAspectRatio='none'%3E%3Cpath d='M4 16 C 80 10, 200 9, 296 13' stroke='%23FFD43B' stroke-width='11' fill='none' stroke-linecap='round'/%3E%3Cpath d='M40 30 C 140 25, 220 25, 290 27' stroke='%23FFD43B' stroke-width='5' fill='none' stroke-linecap='round' opacity='.8'/%3E%3C/svg%3E") 0 100% / 100% .32em no-repeat; padding-bottom: .04em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+[data-cards="a"] .kc-bar { padding: 14px 22px; background: #FCFAF4; border: 2.5px solid #18181B; box-shadow: 5px 5px 0 #18181B; }
+[data-cards="a"] .kc-chip, [data-cards="a"] .kc-sort select { border: 2px solid #18181B; border-radius: 999px; background-color: #FCFAF4; }
+[data-cards="a"] .kc-sort select { border-radius: 6px; }
+[data-cards="a"] .kc-chip.on { background: #FFD43B; }
+.kca { position: relative; display: flex; flex-direction: column; padding: 24px 24px 26px; background: #FCFAF4; border: 3px solid #18181B; box-shadow: 9px 9px 0 #18181B; }
+.kca-tag { align-self: flex-start; display: inline-flex; align-items: center; gap: 9px; padding: 4px 16px 4px 14px; margin-left: -4px; font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 700; font-size: .92rem; letter-spacing: .03em; text-transform: uppercase; color: #111;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' preserveAspectRatio='none'%3E%3Cpath fill='%2393D46A' d='M4 6 L60 2 L130 5 L196 1 L193 12 L199 20 L192 29 L197 38 L120 36 L60 39 L2 37 L7 28 L0 20 L6 12 Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+.kca-tag i { width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+.kca-b .kca-tag { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' preserveAspectRatio='none'%3E%3Cpath fill='%232B57D9' d='M4 6 L60 2 L130 5 L196 1 L193 12 L199 20 L192 29 L197 38 L120 36 L60 39 L2 37 L7 28 L0 20 L6 12 Z'/%3E%3C/svg%3E"); color: #fff; }
+.kca-r .kca-tag { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' preserveAspectRatio='none'%3E%3Cpath fill='%23E5484D' d='M4 6 L60 2 L130 5 L196 1 L193 12 L199 20 L192 29 L197 38 L120 36 L60 39 L2 37 L7 28 L0 20 L6 12 Z'/%3E%3C/svg%3E"); color: #fff; }
+.kca-art { margin: 10px -6px 6px; }
+.kca-svg { display: block; width: 100%; height: auto; aspect-ratio: 400 / 230; }
+.kca-name { font-family: "Anton", "Oswald", sans-serif; font-weight: 400; font-size: 1.95rem; line-height: 1.08; letter-spacing: .003em; margin: 4px 0 6px; }
+.kca-name a { color: #111; }
+.kca-rate { font-size: 1.02rem; color: #27272A; }
+.kca-rate span { margin: 0 4px; }
+.kca-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 18px; }
+.kca-tags li { padding: 2px 9px; border: 1.8px solid #3F3F46; border-radius: 4px; font-size: .94rem; background: #FCFAF4; }
+.kca-price { margin-top: auto; padding: 12px 16px; border: 2.5px solid #18181B; border-radius: 3px; background: #FCFAF4; font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 700; font-size: 1.05rem; }
+.kca-price b { font-size: 1.5rem; }
+.kca-price small { display: block; margin-top: 3px; font-family: "Plus Jakarta Sans", sans-serif; font-weight: 500; font-size: .94rem; }
+.kca-price span { white-space: nowrap; }
+.kca-btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; margin-top: 20px; padding: 12px 18px; border: 2.5px solid #18181B; border-radius: 3px; cursor: pointer;
+  font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 700; font-size: 1.12rem; letter-spacing: .05em; text-transform: uppercase; color: #111; background: #FFD43B; box-shadow: 6px 6px 0 #18181B; transition: transform .15s, box-shadow .15s; }
+.kca-btn:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 #18181B; }
+.kca-b .kca-btn { background: #2B57D9; color: #fff; }
+.kca-r .kca-btn { background: #111; color: #FFD43B; box-shadow: 6px 6px 0 #FFD43B; }
+.kca-r .kca-btn:hover { box-shadow: 8px 8px 0 #FFD43B; }
+[data-cards="a"] .kc::before { content: ""; position: absolute; right: 4%; top: 30px; width: 110px; height: 90px; pointer-events: none;
+  background: radial-gradient(circle, #222 2.6px, transparent 3px) 10px 10px / 46px 38px, radial-gradient(circle, #333 1.4px, transparent 1.8px) 30px 24px / 34px 30px; opacity: .55; }
+
+/* ---------- Variante B: Verkehrsschild ---------- */
+[data-cards="b"] .kc { background: #EEF2F7; background-image: linear-gradient(rgba(15,23,42,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(15,23,42,.045) 1px, transparent 1px); background-size: 64px 64px; border-top: 1px solid #DDE3EB; border-bottom: 1px solid #DDE3EB; }
+[data-cards="b"] .kc-h2 { text-transform: none; font-family: "Plus Jakarta Sans", sans-serif; font-weight: 800; letter-spacing: -.02em; color: #0F172A; }
+[data-cards="b"] .kc-sub { color: #475569; }
+[data-cards="b"] .ic-a { display: none; } [data-cards="b"] .ic-b { display: inline; }
+[data-cards="b"] .kc-chip, [data-cards="b"] .kc-sort select { border: 1.5px solid #CBD5E1; border-radius: 10px; background-color: #fff; box-shadow: 0 1px 2px rgba(15,23,42,.05); padding-top: 9px; padding-bottom: 9px; }
+[data-cards="b"] .kc-chip.on { border-color: #0A4FA3; background: #EAF1FB; color: #0A4FA3; }
+[data-cards="b"] .kc-count { padding: 6px 14px; border: 1.5px solid #CBD5E1; border-radius: 999px; background: #fff; color: #334155; }
+.kcb { display: flex; flex-direction: column; overflow: hidden; background: #fff; border: 1.5px solid #D6DDE6; border-radius: 14px; box-shadow: 0 10px 26px -14px rgba(15,23,42,.35); }
+.kcb-sign { display: flex; align-items: center; gap: 14px; padding: 14px 18px; margin: 6px 6px 0; border: 3px solid #fff; border-radius: 9px; color: #fff; box-shadow: 0 0 0 6px var(--sg); background: var(--sg); }
+.kcb-b { --sg: #0A4FA3; --pri: #0A4FA3; }
+.kcb-y { --sg: #FFD400; --pri: #1E2633; }
+.kcb-g { --sg: #149157; --pri: #149157; }
+.kcb-y .kcb-sign { color: #111; border-color: #111; }
+.kcb-ic { flex: none; width: 34px; height: 34px; } .kcb-ic svg { width: 100%; height: 100%; display: block; }
+.kcb-lbl { flex: 1; min-width: 0; font-weight: 800; font-size: 1rem; letter-spacing: 0; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kcb-turn { flex: none; width: 32px; height: 32px; }
+.kcb-b .kcb-lbl { text-transform: none; font-size: 1.14rem; }
+.kc-note { margin-top: 18px; font-size: .84rem; color: #52525B; text-align: center; }
+.kcb-body { display: flex; flex-direction: column; flex: 1; padding: 26px 24px 24px; }
+.kcb-name { font-family: "Plus Jakarta Sans", sans-serif; font-weight: 800; font-size: 1.32rem; letter-spacing: -.015em; line-height: 1.2; margin: 0 0 6px; }
+.kcb-name a { color: #0F172A; }
+.kcb-rate { font-size: .95rem; color: #334155; }
+.kcb-rate b { color: #0F172A; }
+.kcb-slot { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; margin: 14px 0 12px; padding: 4px 13px; border: 1.5px solid #86E0AC; border-radius: 999px; background: #E9F9F0; color: #11603A; font-weight: 600; font-size: .9rem; }
+.kcb-slot i { width: 9px; height: 9px; border-radius: 50%; background: #1FB866; }
+.kcb-slot.off { border-color: #F3C58B; background: #FFF6E8; color: #8A4B0B; } .kcb-slot.off i { background: #F59E0B; }
+.kcb-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.kcb-tags li { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border: 1.5px solid #D6DDE6; border-radius: 999px; font-size: .88rem; color: #1E293B; background: #F8FAFC; }
+.kcb-tags svg { width: 16px; height: 16px; color: #334155; }
+.kc-flag { width: 17px !important; height: 11px !important; border-radius: 1px; }
+.kcb-price { margin-top: auto; padding-top: 16px; border-top: 1.5px solid #E2E8F0; color: #0F172A; }
+.kcb-price span { font-size: 1.02rem; color: #334155; }
+.kcb-price b { font-size: 1.85rem; font-weight: 800; letter-spacing: -.02em; }
+.kcb-price em { font-style: normal; font-size: 1.02rem; color: #334155; margin-left: 4px; }
+.kcb-price small { display: block; margin-top: 2px; font-size: .84rem; color: #475569; }
+.kcb-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+.kcb-pri, .kcb-out { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; padding: 0 10px; border-radius: 8px; font: inherit; font-weight: 600; font-size: .95rem; white-space: nowrap; cursor: pointer; text-align: center; }
+.kcb-pri { border: 0; background: var(--pri); color: #fff; }
+.kcb-pri:hover { filter: brightness(1.08); }
+.kcb-out { border: 1.5px solid #CBD5E1; background: #fff; color: #0F172A; }
+.kcb-out:hover, .kcb-out.on { border-color: var(--pri); }
+.kcb-out.on { background: #F1F5F9; }
+
+@media (max-width: 1100px) { .kc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 720px) {
+  .kc { padding: 34px 0 40px; }
+  [data-cards="a"] .kc::before { display: none; }
+  .kc .container { padding-left: 18px; padding-right: 18px; }
+  .kc-grid { grid-template-columns: 1fr; gap: 24px; }
+  .kc-h2 { font-size: 2rem; }
+  .kc-sub { font-size: .98rem; }
+  .kc-bar { margin-bottom: 20px; gap: 10px; }
+  .kc-chips { gap: 8px; }
+  .kc-chip, .kc-sort select { font-size: .86rem; padding: 5px 11px; }
+  .kc-sort select { padding-right: 30px; background-position: right 10px center; }
+  .kc-count { width: 100%; font-size: .9rem; }
+  [data-cards="a"] .kc-bar { padding: 10px 12px; box-shadow: 4px 4px 0 #18181B; }
+  [data-cards="a"] .kc-count { order: 2; margin-top: 4px; }
+  .kca { padding: 18px 16px 20px; box-shadow: 7px 7px 0 #18181B; }
+  .kca-tag { font-size: .78rem; }
+  .kca-name { font-size: 1.6rem; }
+  .kca-rate { font-size: .92rem; }
+  .kca-tags { gap: 6px; margin: 10px 0 14px; } .kca-tags li { font-size: .82rem; padding: 1px 7px; }
+  .kca-price { padding: 10px 12px; font-size: .92rem; } .kca-price b { font-size: 1.25rem; } .kca-price small { font-size: .86rem; }
+  .kca-btn { font-size: .98rem; padding: 10px 12px; margin-top: 16px; }
+  [data-cards="b"] .kc-chip, [data-cards="b"] .kc-sort select { padding-top: 7px; padding-bottom: 7px; }
+  [data-cards="b"] .kc-count { border: 0; background: none; padding: 0; }
+  .kcb-sign { padding: 11px 14px; gap: 12px; } .kcb-ic { width: 28px; height: 28px; } .kcb-turn { width: 26px; height: 26px; } .kcb-lbl { font-size: .95rem; }
+  .kcb-body { padding: 20px 18px 20px; }
+  .kcb-name { font-size: 1.2rem; }
+  .kcb-price b { font-size: 1.55rem; }
+}
