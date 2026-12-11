@@ -10,8 +10,6 @@
 .k-mplans { display: none; }
 
 @media (max-width: 720px) {
-  main { display: flex; flex-direction: column; }
-  main > .k-top { order: -2; } main > .k-tarife { order: -1; }
 
   /* Header */
   .c-nav-in { height: 60px; gap: 12px; }

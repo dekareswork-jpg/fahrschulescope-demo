@@ -1,7 +1,4 @@
 /* v18 – Desktop 1:1 nach Referenzbild (baut auf v16/v17 auf) */
-/* Karten + Tarife auch am Desktop direkt unter dem Header, Collage folgt darunter */
-main { display: flex; flex-direction: column; }
-main > .k-top { order: -2; } main > .k-tarife { order: -1; }
 .k-sep { display: none; }
 
 @media (min-width: 721px) {
