@@ -12,10 +12,21 @@
   function swap(lang) {
     document.querySelectorAll("[data-tr],[data-trh]").forEach((el) => {
       if (!ORIG.has(el)) { ORIG.set(el, el.innerHTML); el.setAttribute("data-no-i18n", ""); }
-      if (lang !== "tr") el.innerHTML = ORIG.get(el); else if (el.hasAttribute("data-trh")) el.innerHTML = el.getAttribute("data-trh"); else el.textContent = el.getAttribute("data-tr");
+      if (lang === "tr") { if (el.hasAttribute("data-trh")) el.innerHTML = el.getAttribute("data-trh"); else el.textContent = el.getAttribute("data-tr"); return; }
+      el.innerHTML = ORIG.get(el);
+      // andere Sprachen: Originaltext durch i18n.js übersetzen lassen
+      if (lang && lang !== "de" && window.FS_I18N && window.FS_I18N.translateElement) { el.removeAttribute("data-no-i18n"); window.FS_I18N.translateElement(el); el.setAttribute("data-no-i18n", ""); }
     });
   }
   window.addEventListener("fs:langchange", (e) => swap(e.detail && e.detail.lang));
+  const LANGS = (window.FS_I18N && window.FS_I18N.LANGS) || [["de", "DE", "Deutsch"], ["tr", "TR", "Türkçe"]];
+  const short = (code) => { const l = LANGS.find((x) => x[0] === code); return l ? l[1] : "DE"; };
+  function langMenu(cur) {
+    return '<div class="c-lang lang-wrap" id="cLangWrap" data-no-i18n><button type="button" class="c-lang-btn" id="cLangBtn" aria-haspopup="true" aria-expanded="false" aria-label="Sprache wählen">' + short(cur) + ' <span aria-hidden="true">▾</span></button>' +
+      '<div class="lang-pop" id="cLangPop" hidden><div class="lang-grid">' +
+      LANGS.map(([code, sh, label]) => '<button type="button" class="lang-opt' + (code === cur ? " on" : "") + '" data-lang="' + code + '" lang="' + code + '"><span>' + sh + "</span> " + label + "</button>").join("") +
+      "</div></div></div>";
+  }
   function mount() {
     const host = document.getElementById("siteHeader"); if (!host) return;
     const lang = window.FS_I18N ? window.FS_I18N.getLang() : "de";
@@ -25,13 +36,25 @@
     host.innerHTML = '<div class="container c-nav-in">' +
       '<a class="c-brand" href="/fahrschulescope-demo/v19/">' + LOGO + '<span><b>Fahrschulescope</b><em>Vergleichsportal • DE</em></span></a>' +
       '<nav class="c-links" aria-label="Hauptnavigation">' + navLinks + '</nav>' +
-      '<div class="c-right"><span class="c-lang"><button type="button" data-l="de" class="' + (lang === "tr" ? "" : "on") + '">DE</button><i></i><button type="button" data-l="tr" class="' + (lang === "tr" ? "on" : "") + '">TR</button></span>' +
+      '<div class="c-right">' + langMenu(lang) +
       '<a class="c-icon" href="/suche.html" aria-label="Suche">' + SEARCH + '</a><a class="c-login" href="/mein-bereich.html">Anmelden</a>' +
       '<a class="c-cta" href="/suche.html">Kostenlos vergleichen ' + ARROW + '</a><button type="button" class="c-burger" id="cBurger" aria-label="Menü" aria-expanded="false">' + BURGER + '</button></div></div>' +
       '<nav class="k-chips" aria-label="Schnellnavigation"><a class="on" href="#tarife">' + SPARK + '<span data-no-i18n data-tr="Fiyatlar">Preise</span></a><a href="#bereiche"><span data-no-i18n data-tr="Hizmetler">Leistungen</span></a><a href="/suche.html"><span data-no-i18n data-tr="Kurs Bul">Kurs finden</span></a><a href="#bewertungen"><span data-no-i18n data-tr="Yorumlar">Bewertungen</span></a></nav>' + '<nav class="c-drawer" id="cDrawer">' + links + '<a href="/mein-bereich.html">Anmelden</a></nav><div class="c-torn" aria-hidden="true"></div>';
     const b = document.getElementById("cBurger"), d = document.getElementById("cDrawer");
     b.addEventListener("click", () => { const o = !d.classList.contains("open"); d.classList.toggle("open", o); b.setAttribute("aria-expanded", String(o)); b.innerHTML = o ? "✕" : BURGER; });
-    host.querySelectorAll("[data-l]").forEach((x) => x.addEventListener("click", () => { if (window.FS_I18N) window.FS_I18N.applyLang(x.dataset.l); swap(x.dataset.l); host.querySelectorAll("[data-l]").forEach((y) => y.classList.toggle("on", y === x)); }));
+    const lb = document.getElementById("cLangBtn"), lp = document.getElementById("cLangPop");
+    const closeLang = () => { lp.hidden = true; lb.setAttribute("aria-expanded", "false"); };
+    lb.addEventListener("click", (e) => { e.stopPropagation(); lp.hidden = !lp.hidden; lb.setAttribute("aria-expanded", String(!lp.hidden)); });
+    document.addEventListener("click", (e) => { if (!lp.hidden && !e.target.closest("#cLangWrap")) closeLang(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLang(); });
+    lp.querySelectorAll("[data-lang]").forEach((x) => x.addEventListener("click", () => {
+      const code = x.dataset.lang;
+      if (window.FS_I18N) window.FS_I18N.applyLang(code);
+      swap(code);
+      lp.querySelectorAll("[data-lang]").forEach((y) => y.classList.toggle("on", y === x));
+      lb.firstChild.textContent = short(code) + " ";
+      closeLang();
+    }));
     swap(lang);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount); else mount();

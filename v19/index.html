@@ -80,7 +80,7 @@
                     <div class="gw-composer" id="gwFormWrap">
                       <div class="c-ki-row">
                         <svg class="c-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M10 3l1.6 4.9L16.5 9.5l-4.9 1.6L10 16l-1.6-4.9L3.5 9.5l4.9-1.6z"/><path d="M18 13l.8 2.2 2.2.8-2.2.8L18 19l-.8-2.2-2.2-.8 2.2-.8z"/></svg>
-                        <div class="gw-input-wrap"><b class="c-ki-title">KI-Berater:</b><textarea id="aiPrompt" rows="1" aria-label="KI-Berater fragen" placeholder="z.B. „Fahrschule in Berlin mit B197 Automatik…“"></textarea><div class="gw-ph-ghost" id="gwGhost" hidden><span id="gwGhostText"></span></div></div>
+                        <div class="gw-input-wrap"><b class="c-ki-title">KI-Berater:</b><div class="c-ki-field"><textarea id="aiPrompt" rows="1" aria-label="KI-Berater fragen"></textarea><div class="gw-ph-ghost" id="gwGhost" aria-hidden="true"><span id="gwGhostText"></span><span class="caret"></span></div></div></div>
                         <button type="button" class="gw-send" id="gwSendBtn" disabled aria-label="KI-Berater fragen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></button>
                       </div>
                       <div class="gw-chips c-ki-chips">
@@ -798,6 +798,7 @@
         if (heroWizardState.step >= 2) syncStepSummary();
       });
 
+      tickTypewriter();
       aiPrompt.addEventListener("input", () => {
         aiPrompt.style.height = "auto";
         aiPrompt.style.height = Math.min(120, Math.max(52, aiPrompt.scrollHeight)) + "px";

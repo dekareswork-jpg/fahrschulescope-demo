@@ -125,3 +125,17 @@
   .kcb-name { font-size: 1.2rem; }
   .kcb-price b { font-size: 1.55rem; }
 }
+
+/* Sprachauswahl im Collage-Header (alle Sprachen aus i18n.js) */
+.c-lang-btn { display: inline-flex; align-items: center; gap: 5px; height: 34px; padding: 0 11px; border: 2px solid #18181B; border-radius: 4px; background: #FCFAF4; box-shadow: 2px 2px 0 #18181B; font: inherit; font-weight: 700; font-size: .9rem; color: #18181B; cursor: pointer; }
+.c-lang-btn:hover { background: #FFD43B; }
+.c-lang-btn span { font-size: .7rem; }
+.c-lang .lang-pop { border: 2px solid #18181B; border-radius: 6px; box-shadow: 4px 4px 0 #18181B; background: #FCFAF4; }
+.c-lang .lang-opt { font-family: "Plus Jakarta Sans", sans-serif; }
+.c-lang .lang-opt span { min-width: 34px; font-weight: 800; }
+.c-lang .lang-opt.on { background: #FFD43B; color: #111; }
+@media (max-width: 720px) { .c-lang-btn { height: 32px; padding: 0 8px; font-size: .82rem; } }
+
+/* KI-Berater: getippte Beispielfragen (Ghost-Text) */
+.c-ki-field { position: relative; }
+.c-ki .gw-ph-ghost { top: 2px; left: 0; right: 0; font-size: .86rem; line-height: 1.48; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #66666E; }
