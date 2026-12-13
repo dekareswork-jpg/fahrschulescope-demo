@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>[Demo v20] IHK-Prüfungsfinder – Grundqualifikation Lkw & Bus | Fahrschulescope</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="pro.css" />
+</head>
+<body data-page="ihk">
+  <header class="p-nav"><div class="wrap">
+    <a class="p-brand" href="index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4c8 4 17 4 26 1 2 12 2 23-1 33-4 11-13 18-25 22C20 56 11 49 7 38 4 28 4 17 6 5c9 3 18 3 26-1Z" fill="#1B4FD8" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M8.5 8c8 2.4 16 2 23.5-1.6C39.5 10 47.5 10.4 55.5 8l.2 9H8.3Z" fill="#E8512A"/><path d="M26 54 31 22h2.5L38 54Z" fill="#111" opacity=".85"/><path d="M30 54 32.6 22" stroke="#fff" stroke-width="1.6" stroke-dasharray="4 4"/><path d="M14 52c6-10 11-20 16-30M50 52c-6-10-10-20-14-30" stroke="#fff" stroke-width="2.4" fill="none"/></svg><span>Fahrschulescope<em>Finden. Vergleichen. Losfahren.</em></span></a>
+    <nav class="p-links">
+      <a href="index.html">Fahrschulen</a>
+      <a href="code95.html" class="keep">Code 95</a>
+      <a href="ihk.html" class="keep chip-ihk">IHK-Prüfung<i>NEU</i></a>
+    </nav></div></header>
+  <section class="ihk-hero">
+    <img class="bg" src="img/cab.webp" alt="" />
+    <div class="wrap">
+      <span class="kick">🎓 Berufskraftfahrer · BKrFQG · <span class="new">NEU</span></span>
+      <h1 class="disp">IHK-Prüfungs<span>finder</span></h1>
+      <p class="lead">Für alle, die nicht den Kurs, sondern den <b>Prüfungsplatz</b> suchen: Termine, Anmeldeschluss, Gebühren, Sprache und direkte Online-Anmeldung bei deiner IHK.</p>
+      <div class="hstats"><span><b>79</b> IHKs bundesweit</span><span><b id="nExams">–</b> Termine im Finder</span><span>Beschleunigt: <b>90 Min.</b> Theorie</span><span>Voll: <b>240 Min.</b> + Praxis</span></div>
+      <form class="finder" id="finder">
+        <div><label for="fQ">Stadt, Bundesland oder IHK</label><input id="fQ" placeholder="z. B. Duisburg, Bayern, Köln" autocomplete="off" /></div>
+        <div><label>Prüfungsart</label><div class="seg" id="fType"><button type="button" data-v="" class="on">Alle</button><button type="button" data-v="beschl">Beschleunigt</button><button type="button" data-v="gq">Voll-GQ</button></div></div>
+        <div><label for="fVeh">Fahrzeug</label><select id="fVeh"><option value="">Lkw & Bus</option><option value="Lkw">Lkw (C/CE)</option><option value="Bus">Bus (D/DE)</option></select></div>
+        <button class="btn-x btn-yel go" type="submit" style="height:48px">Termine zeigen <span class="arr">→</span></button>
+      </form>
+      <label class="toggle"><input type="checkbox" id="fOpen" checked /> Nur Termine mit offener Anmeldung</label>
+      <p style="margin:18px 0 0;font-size:14px;color:rgba(255,255,255,.8)" id="heroNext"></p>
+    </div>
+  </section>
+
+  <nav class="tabs" id="tabsBar"><div class="wrap">
+    <button class="on" data-p="pExams">📅 Prüfungstermine</button>
+    <button data-p="pCenters">🎓 140-Std.-Schulungsstätten <span class="n">6</span></button>
+    <button data-p="pTr">🇹🇷 Türkçe Sınav Hazırlık <span class="n">4</span></button>
+    <button data-p="pHow">🧭 So läuft's ab</button>
+  </div></nav>
+
+  <main>
+    <section class="pane on" id="pExams"><div class="wrap">
+      <div class="res-head"><h2 class="disp" id="resCount">Prüfungstermine</h2><small id="resInfo"></small></div>
+      <p class="demo-note" style="margin:0 0 16px">Beispieldaten · Termine und Gebühren legt jede IHK selbst fest</p>
+      <div class="tickets" id="tickets"></div>
+    </div></section>
+
+    <section class="pane" id="pCenters"><div class="wrap">
+      <div class="res-head"><h2 class="disp">140-Std.-Schulungsstätten</h2><small>Beschleunigte Grundqualifikation · anerkannte Ausbildungsstätten</small></div>
+      <p style="margin:-4px 0 18px;color:var(--muted)">Ohne Teilnahmebescheinigung über 140 Stunden (davon 10 Std. am Steuer) keine Zulassung zur IHK-Prüfung. Viele Kurse sind über Bildungsgutschein der Arbeitsagentur förderbar.</p>
+      <div class="cards" id="centers"></div>
+    </div></section>
+
+    <section class="pane" id="pTr"><div class="wrap">
+      <div class="tr-hero">
+        <div class="moon"></div>
+        <div>
+          <h3 class="disp">Sınav Almanca –<br>hazırlık Türkçe.</h3>
+          <p>IHK sınavı Almanca yapılır. Bu programlar sınav sorularını Almanca çalıştırır, açıklamaları Türkçe yapar – böylece terimleri gerçekten anlarsın.</p>
+        </div>
+        <div class="gloss" aria-label="Fachbegriffe Deutsch – Türkisch">
+          <div><b>Lenkzeit</b><span class="flip">Sürüş süresi</span></div>
+          <div><b>Ruhezeit</b><span class="flip">Dinlenme süresi</span></div>
+          <div><b>Ladungssicherung</b><span class="flip">Yük emniyeti</span></div>
+          <div><b>Fahrtenschreiber</b><span class="flip">Takograf</span></div>
+          <div><b>Achslast</b><span class="flip">Dingil yükü</span></div>
+        </div>
+      </div>
+      <div class="cards" id="trList"></div>
+    </div></section>
+
+    <section class="pane" id="pHow"><div class="wrap">
+      <div class="res-head"><h2 class="disp">Was du zur Anmeldung brauchst</h2></div>
+      <div class="check"><div>Personalausweis oder Reisepass</div><div>Teilnahmebescheinigung der Schulungsstätte (140 Std.)</div><div>Anmeldeformular deiner IHK</div><div>Prüfungsgebühr (Überweisung vorab)</div><div>Bei Bus: Führerschein D1/D oder Ausbildung läuft</div><div>Wohnsitz/Arbeitsort im IHK-Bezirk</div></div>
+    </div></section>
+  </main>
+
+  <section class="path">
+    <div class="wrap">
+      <h2 class="disp">Dein Weg zum Code 95</h2>
+      <div class="steps">
+        <div class="step"><div class="dot">1</div><div><b>Schulung</b><p>140 Std. an einer anerkannten Ausbildungsstätte</p></div></div>
+        <div class="step"><div class="dot">2</div><div><b>Bescheinigung</b><p>Teilnahmenachweis für die IHK</p></div></div>
+        <div class="step"><div class="dot">3</div><div><b>IHK-Anmeldung</b><p>Online vor dem Anmeldeschluss</p></div></div>
+        <div class="step"><div class="dot">4</div><div><b>Prüfung</b><p>Theorie 90 Min. (beschleunigt)</p></div></div>
+        <div class="step"><div class="dot">5</div><div><b>Code 95</b><p>Eintrag durch die Fahrerlaubnisbehörde</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="cross">
+      <div><h3 class="disp">Schon Profi? Dann brauchst du Code 95.</h3><p style="margin:6px 0 0;color:rgba(255,255,255,.75)">Weiterbildung alle 5 Jahre – ohne Prüfung, separat im Code-95-Bereich.</p></div>
+      <a class="btn-x btn-yel" href="code95.html">Zur Code-95-Weiterbildung <span class="arr">→</span></a>
+    </div>
+  </div>
+  <footer class="p-foot"><div class="wrap">
+    <p><b>Demo v20</b> · Alle Termine, Fristen, Gebühren und Anbieter sind <b>Beispieldaten</b>. IHK-Namen und Website-Links sind echt – vor dem Livegang werden echte Termine je IHK eingepflegt.</p>
+    <p>Fotos (Wikimedia Commons): Fahrschul-Lkw-Cockpit – KoeppiK, CC BY-SA 4.0 · MAN TGX 18.500 & Mercedes-Benz Actros 2655 – JoachimKohler-HB, CC BY-SA 4.0 · Setra S 315 GT-HD – Kev22, CC BY-SA 4.0 · Digitaler Tachograph – gemeinfrei · Mautbrücke Autobahn – Politikaner, CC BY-SA 3.0 · Fahrschulbus DVB – Lupus in Saxonia, CC BY-SA 4.0 · <a href="img/credits.json">Quellen</a></p>
+  </div></footer>
+  <script src="pro.js"></script>
+</body>
+</html>
